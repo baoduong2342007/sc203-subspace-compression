@@ -30,7 +30,12 @@ from torch.nn import functional as F
 from sc203_bplus import PROTOCOL_VERSION
 from sc203_bplus.ablation_heads import nested_subsample_indices, run_v3_system_ablation_variant
 from sc203_bplus.checkpointing import AtomicDriveCheckpoint
-from sc203_bplus.datasets_extra import DATASET_SOURCES, load_locked_manifest_split
+from sc203_bplus.datasets_extra import (
+    DATASET_SOURCES,
+    expected_mask_geometry,
+    load_locked_manifest_split,
+    validate_npz_mask_geometry,
+)
 from sc203_bplus.features import extract_single_pass_features, load_dinov2_encoder
 from sc203_bplus.metrics import ExtendedLocalization, evaluate_predictions, paired_image_bootstrap
 from sc203_bplus.subspace_codec import (
@@ -146,12 +151,13 @@ def process_category(
     ckpt: AtomicDriveCheckpoint,
 ) -> dict:
     pp = DATASET_SOURCES[dataset]["preprocessing"]
-    split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224))
+    split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224), preprocessing=pp)
     build_paths = split["splits"]["build"]["paths"]
     cal_paths = split["splits"]["calibration"]["paths"]
     test_paths = split["splits"]["test"]["paths"]
     labels = split["labels"]
     masks_224 = split["masks"]
+    valid_loc = split["valid_loc"]
 
     key_spec = {
         "protocol": PROTOCOL_VERSION,
@@ -164,13 +170,22 @@ def process_category(
         "backbone": "dinov2-b14-reg4",
         "scales": [392, 784],
     }
+    if pp != "full-frame":
+        key_spec["mask_preprocessing"] = pp
     unit_id = f"dev/{dataset}__{category}"
     maps_npz_path = maps_cache_dir / f"{dataset}__{category}_maps.npz"
 
     cached = ckpt.load(unit_id, key_spec)
     if cached is not None and maps_npz_path.exists():
-        print(f"[SKIP DONE] {dataset}/{category}", flush=True)
-        return cached
+        npz_ok = True
+        try:
+            with np.load(maps_npz_path, allow_pickle=False) as z_chk:
+                validate_npz_mask_geometry(z_chk, dataset, maps_npz_path)
+        except ValueError:
+            npz_ok = False
+        if npz_ok:
+            print(f"[SKIP DONE] {dataset}/{category}", flush=True)
+            return cached
 
     t0 = perf_counter()
     print(f"\n>>> [RUN] {dataset}/{category} (build={len(build_paths)}, cal={len(cal_paths)}, test={len(test_paths)})", flush=True)
@@ -185,7 +200,14 @@ def process_category(
     extract_sec = perf_counter() - t0
     print(f"    1-pass extraction (SSD memmap) done in {extract_sec:.1f}s", flush=True)
 
-    ev224 = ExtendedLocalization(masks_224, min_small_area=0).on_device(device)
+    ev224 = ExtendedLocalization(masks_224[valid_loc] if not valid_loc.all() else masks_224, min_small_area=0).on_device(device)
+    crop_aud = split["mask_crop_audit"]
+    if crop_aud["n_clipped_by_crop"] > 0 or crop_aud["n_emptied_by_crop"] > 0:
+        print(
+            f"    [mask_crop_audit] pp={pp} clipped={crop_aud['n_clipped_by_crop']}/{crop_aud['n_defect_with_mask']} "
+            f"emptied={crop_aud['n_emptied_by_crop']}/{crop_aud['n_defect_with_mask']}",
+            flush=True,
+        )
 
     # 2. Fit exact two-pass float64 PCA spectra on FULL build_paths for blocks (5..8) and (5..9)
     sp_sub_392 = fit_pca_spectrum(bf["sub_392"], device=device, ev_threshold=0.99)
@@ -446,11 +468,20 @@ def process_category(
 
     # Persist compact float16 anomaly maps locally for paired image-cluster bootstrap
     maps_cache_dir.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(maps_npz_path, masks=masks_224, **saved_maps)
+    np.savez_compressed(
+        maps_npz_path,
+        masks=masks_224,
+        labels=labels.astype(np.int64),
+        valid_loc=valid_loc.astype(bool),
+        mask_geometry=np.asarray(expected_mask_geometry(dataset)),
+        **saved_maps,
+    )
 
     result = {
         "dataset": dataset,
         "category": category,
+        "preprocessing": pp,
+        "mask_crop_audit": crop_aud,
         "extract_sec": extract_sec,
         "total_sec": perf_counter() - t0,
         "k_top_392": sp_sub_392.k_top,
@@ -483,13 +514,20 @@ def _summarize_bootstrap_pair(
     for ds in ("mvtec_ad", "visa"):
         items = []
         for cat in DATASET_SOURCES[ds]["categories"]:
-            with np.load(maps_cache_dir / f"{ds}__{cat}_maps.npz", allow_pickle=False) as z:
-                items.append({
+            npz_p = maps_cache_dir / f"{ds}__{cat}_maps.npz"
+            with np.load(npz_p, allow_pickle=False) as z:
+                validate_npz_mask_geometry(z, ds, npz_p)
+                item = {
                     "category": cat,
                     "masks": z["masks"].astype(bool),
                     "maps_a": z[key_a].astype(np.float32),
                     "maps_b": z[key_b].astype(np.float32),
-                })
+                }
+                if "valid_loc" in z:
+                    item["valid_loc"] = z["valid_loc"].astype(bool)
+                elif "labels" in z:
+                    item["labels"] = z["labels"].astype(np.int64)
+                items.append(item)
         ds_boots[ds] = paired_image_bootstrap(items, n_resamples=n_resamples, fpr_cap=0.05, seed=0)
 
     # Dev macro = equal average of MVTec AD and VisA macro replicates

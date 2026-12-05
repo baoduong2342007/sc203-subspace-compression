@@ -39,10 +39,13 @@ from .codec_and_bank import (
     score_single_scale_tokens,
 )
 from .datasets import (
+    DATASET_SOURCES,
+    expected_mask_geometry,
     load_locked_manifest_split,
     make_nested_subsets,
     make_resplit_indices,
     split_cal_fit_and_threshold,
+    validate_npz_mask_geometry,
 )
 from .features import ensure_category_feature_cache, load_dinov2_encoder
 from .metrics import (
@@ -151,7 +154,8 @@ def _prepare_category_assets(
     batch_size: int = 8,
 ) -> tuple[dict, dict, ExtendedLocalization]:
     mpath = manifests_root / dataset / f"{category}.json"
-    split = load_locked_manifest_split(mpath, dataset_roots[dataset], mask_size=(224, 224))
+    pp = DATASET_SOURCES[dataset]["preprocessing"] if dataset in DATASET_SOURCES else "full-frame"
+    split = load_locked_manifest_split(mpath, dataset_roots[dataset], mask_size=(224, 224), preprocessing=pp)
     cache = ensure_category_feature_cache(
         split,
         encoder,
@@ -160,7 +164,8 @@ def _prepare_category_assets(
         arch=arch,
         batch_size=batch_size,
     )
-    evaluator = ExtendedLocalization(split["masks"]).on_device(device)
+    vloc = split["valid_loc"]
+    evaluator = ExtendedLocalization(split["masks"][vloc] if not vloc.all() else split["masks"]).on_device(device)
     return split, cache, evaluator
 
 
@@ -637,8 +642,21 @@ def run_tier2_dev27_decision(
         for ds, cat in items:
             item_key = f"{ds}/{cat}"
             map_npz = maps_dir / f"{ds}__{cat}.npz"
-            if item_key in done_map and (not save_maps_for_offline_boot or map_npz.exists()):
-                continue
+            expected_pp = DATASET_SOURCES[ds]["preprocessing"] if ds in DATASET_SOURCES else "full-frame"
+            cached_entry = done_map.get(item_key)
+            cached_pp = cached_entry.get("mask_preprocessing", "full-frame") if cached_entry is not None else None
+            if cached_entry is not None and cached_pp == expected_pp:
+                if not save_maps_for_offline_boot:
+                    continue
+                if map_npz.exists():
+                    npz_ok = True
+                    try:
+                        with np.load(map_npz, allow_pickle=False) as z_chk:
+                            validate_npz_mask_geometry(z_chk, ds, map_npz)
+                    except ValueError:
+                        npz_ok = False
+                    if npz_ok:
+                        continue
 
             split, cache, ev = _prepare_category_assets(
                 ds, cat, dataset_roots=dataset_roots, manifests_root=manifests_root,
@@ -660,6 +678,8 @@ def run_tier2_dev27_decision(
             saved_arrays: dict[str, np.ndarray] = {
                 "labels": split["labels"],
                 "masks": split["masks"],
+                "valid_loc": split["valid_loc"].astype(bool),
+                "mask_geometry": np.asarray(expected_mask_geometry(ds)),
             }
             prof_rows = []
 
@@ -751,7 +771,13 @@ def run_tier2_dev27_decision(
             if save_maps_for_offline_boot:
                 np.savez_compressed(map_npz, **saved_arrays)
 
-            done_map[item_key] = {"rows": cat_rows, "r4_rows": r4_rows, "prof_rows": prof_rows}
+            done_map[item_key] = {
+                "mask_preprocessing": split["preprocessing"],
+                "mask_crop_audit": split["mask_crop_audit"],
+                "rows": cat_rows,
+                "r4_rows": r4_rows,
+                "prof_rows": prof_rows,
+            }
             write_json_atomic(ckpt_path, done_map)
     finally:
         if own_enc:
@@ -774,21 +800,28 @@ def run_tier2_dev27_decision(
         for ds, cat in items:
             npz_p = maps_dir / f"{ds}__{cat}.npz"
             if npz_p.exists():
-                z = np.load(npz_p)
-                boot_items.append({
-                    "dataset": ds,
-                    "category": cat,
-                    "labels": z["labels"],
-                    "masks": z["masks"],
-                    "scores_a": z["scores_cal_256"],
-                    "scores_b": z["scores_bplus_256"],
-                    "maps_a": z["maps_cal_256"].astype(np.float32),
-                    "maps_b": z["maps_bplus_256"].astype(np.float32),
-                })
+                with np.load(npz_p, allow_pickle=False) as z:
+                    validate_npz_mask_geometry(z, ds, npz_p)
+                    boot_items.append({
+                        "dataset": ds,
+                        "category": cat,
+                        "labels": z["labels"],
+                        "masks": z["masks"],
+                        "scores_a": z["scores_cal_256"],
+                        "scores_b": z["scores_bplus_256"],
+                        "maps_a": z["maps_cal_256"].astype(np.float32),
+                        "maps_b": z["maps_bplus_256"].astype(np.float32),
+                    })
         if boot_items:
             boot_res = paired_stratified_image_bootstrap(boot_items, n_resamples=n_bootstrap, seed=0)
             verdict = evaluate_promotion_gate(all_rows, boot_res)
             write_json_atomic(out_dir / "tier2_promotion_verdict.json", verdict)
+    elif (out_dir / "tier2_promotion_verdict.json").exists():
+        print(
+            "[WARNING] save_maps_for_offline_boot=False (or n_bootstrap=0); existing tier2_promotion_verdict.json "
+            "was NOT refreshed and may be stale relative to newly written CSVs.",
+            flush=True,
+        )
 
     return {"rows": all_rows, "r4_rows": all_r4, "prof_rows": all_prof, "verdict": verdict}
 
@@ -1231,24 +1264,37 @@ def run_tier3_r5_offline_bootstrap(
     if not ckpt_path.exists():
         raise FileNotFoundError(f"Run Tier 2 first: missing {ckpt_path}")
     done_map = json.loads(ckpt_path.read_text(encoding="utf-8"))
-    all_rows = [r for k in (f"{d}/{c}" for d, c in items) if k in done_map for r in done_map[k]["rows"]]
-
+    all_rows = []
     boot_items = []
     for ds, cat in items:
+        item_key = f"{ds}/{cat}"
+        expected_pp = DATASET_SOURCES[ds]["preprocessing"] if ds in DATASET_SOURCES else "full-frame"
+        entry = done_map.get(item_key)
+        if entry is None:
+            raise ValueError(f"Missing Tier 2 checkpoint entry for {item_key} in {ckpt_path}")
+        actual_pp = entry.get("mask_preprocessing", "full-frame")
+        if actual_pp != expected_pp:
+            raise ValueError(
+                f"Stale Tier 2 checkpoint entry for {item_key}: mask_preprocessing={actual_pp!r}, "
+                f"expected {expected_pp!r}. Re-run Tier 2 for {ds} first."
+            )
+        all_rows.extend(entry["rows"])
+
         npz_p = maps_dir / f"{ds}__{cat}.npz"
         if not npz_p.exists():
             raise FileNotFoundError(f"Missing saved Tier 2 maps: {npz_p}")
-        z = np.load(npz_p)
-        boot_items.append({
-            "dataset": ds,
-            "category": cat,
-            "labels": z["labels"],
-            "masks": z["masks"],
-            "scores_a": z["scores_cal_256"],
-            "scores_b": z["scores_bplus_256"],
-            "maps_a": z["maps_cal_256"].astype(np.float32),
-            "maps_b": z["maps_bplus_256"].astype(np.float32),
-        })
+        with np.load(npz_p, allow_pickle=False) as z:
+            validate_npz_mask_geometry(z, ds, npz_p)
+            boot_items.append({
+                "dataset": ds,
+                "category": cat,
+                "labels": z["labels"],
+                "masks": z["masks"],
+                "scores_a": z["scores_cal_256"],
+                "scores_b": z["scores_bplus_256"],
+                "maps_a": z["maps_cal_256"].astype(np.float32),
+                "maps_b": z["maps_bplus_256"].astype(np.float32),
+            })
 
     boot_res = paired_stratified_image_bootstrap(boot_items, n_resamples=n_resamples, seed=seed)
     verdict = evaluate_promotion_gate(all_rows, boot_res)

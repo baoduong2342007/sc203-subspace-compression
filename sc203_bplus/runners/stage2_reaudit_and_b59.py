@@ -23,7 +23,11 @@ import numpy as np
 import torch
 
 from sc203_bplus.checkpointing import AtomicDriveCheckpoint
-from sc203_bplus.datasets_extra import DATASET_SOURCES, load_locked_manifest_split
+from sc203_bplus.datasets_extra import (
+    DATASET_SOURCES,
+    load_locked_manifest_split,
+    validate_npz_mask_geometry,
+)
 from sc203_bplus.features import extract_single_pass_features, load_dinov2_encoder
 from sc203_bplus.metrics import ExtendedLocalization, evaluate_predictions, paired_image_bootstrap
 from sc203_bplus.subspace_codec import (
@@ -96,9 +100,12 @@ def _run_bootstrap_pair(
             main_p = maps_cache_dir / f"{ds}__{cat}_maps.npz"
             extra_p = (extra_maps_dir / f"{ds}__{cat}_extra64.npz") if extra_maps_dir is not None else None
             with np.load(main_p, allow_pickle=False) as z_main:
+                validate_npz_mask_geometry(z_main, ds, main_p)
                 masks = z_main["masks"].astype(bool)
                 maps_a = z_main[key_a].astype(np.float32) if key_a in z_main else None
                 maps_b = z_main[key_b].astype(np.float32) if key_b in z_main else None
+                valid_loc = z_main["valid_loc"].astype(bool) if "valid_loc" in z_main else None
+                labels_z = z_main["labels"].astype(np.int64) if "labels" in z_main else None
             if (maps_a is None or maps_b is None) and extra_p is not None and extra_p.is_file():
                 with np.load(extra_p, allow_pickle=False) as z_ext:
                     if maps_a is None and key_a in z_ext:
@@ -107,7 +114,12 @@ def _run_bootstrap_pair(
                         maps_b = z_ext[key_b].astype(np.float32)
             if maps_a is None or maps_b is None:
                 raise KeyError(f"Missing map key(s) for {pair_name} ({key_a}, {key_b}) in {ds}/{cat}")
-            items.append({"category": cat, "masks": masks, "maps_a": maps_a, "maps_b": maps_b})
+            item = {"category": cat, "masks": masks, "maps_a": maps_a, "maps_b": maps_b}
+            if valid_loc is not None:
+                item["valid_loc"] = valid_loc
+            elif labels_z is not None:
+                item["labels"] = labels_z
+            items.append(item)
         ds_boots[ds] = paired_image_bootstrap(items, n_resamples=n_resamples, fpr_cap=0.05, seed=0)
 
     dev_samples = 0.5 * (ds_boots["mvtec_ad"]["macro_samples_pp"] + ds_boots["visa"]["macro_samples_pp"])
@@ -160,6 +172,8 @@ def run_dev_b59_control_and_64k_maps(
         for cat in DATASET_SOURCES[ds]["categories"]:
             uid = f"stage2_b59_control/{ds}__{cat}"
             kspec = {"ds": ds, "cat": cat, "v": 1}
+            if pp != "full-frame":
+                kspec["mask_preprocessing"] = pp
             extra_p = extra_maps_dir / f"{ds}__{cat}_extra64.npz"
             cached = ckpt.load(uid, kspec)
             if cached is not None and extra_p.is_file():
@@ -167,13 +181,14 @@ def run_dev_b59_control_and_64k_maps(
                 continue
 
             print(f"  [B59+64k] {ds}/{cat}...", flush=True)
-            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds)
+            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds, preprocessing=pp)
             tmp_mm = Path("/content/tmp_b59_mm") / f"{ds}__{cat}"
             if tmp_mm.exists():
                 shutil.rmtree(tmp_mm, ignore_errors=True)
             bf = extract_single_pass_features(sp["splits"]["build"]["paths"], encoder, device, pp, batch_size=4, include_v1_v2=True, memmap_dir=tmp_mm / "build")
             tf = extract_single_pass_features(sp["splits"]["test"]["paths"], encoder, device, pp, batch_size=4, include_v1_v2=True, memmap_dir=tmp_mm / "test")
-            ev = ExtendedLocalization(sp["masks"]).on_device(device)
+            vloc = sp["valid_loc"]
+            ev = ExtendedLocalization(sp["masks"][vloc] if not vloc.all() else sp["masks"]).on_device(device)
 
             # (a) Matched blocks 5..9 control (4 codecs, head-free, blur k=3 sigma=4.0)
             sps_59 = [fit_pca_spectrum(bf["v2_392"], device=device), fit_pca_spectrum(bf["v2_784"], device=device)]
@@ -243,6 +258,12 @@ def main() -> None:
     if args.run_b59_dev:
         print("=== Running Dev-Only Matched blocks 5..9 Control + 64 KiB Bootstrap Maps ===", flush=True)
         b59_rows = run_dev_b59_control_and_64k_maps(drive_out, args.datasets_dir, args.manifests_dir, extra_maps_dir)
+    elif (drive_out / "stage2_dev_blocks5to9_matched.csv").is_file():
+        print(
+            "[WARNING] --run-b59-dev was not passed; existing stage2_dev_blocks5to9_matched.csv was NOT refreshed "
+            "and may reflect pre-fix MVTec masks.",
+            flush=True,
+        )
 
     exact_map = _load_exact_csv_macro_map(drive_out)
 
@@ -287,9 +308,9 @@ def main() -> None:
     )
 
     lines = [
-        "# STAGE 1 BOOTSTRAP RE-AUDIT (Fixed Multi-Zone Quantile Evaluator vs Old Artifact)",
+        "# STAGE 1 BOOTSTRAP RE-AUDIT (Fixed Multi-Zone Quantile Evaluator & Aligned MVTec Mask Geometry vs Old Backup)",
         "",
-        "> Reason for evaluator update prior to Blind lock: original `_fast_aupro_curve_per_image` stopped at `fpr_cap * 1.15` (5.75% FPR), causing tail truncation on skewed resamples (up to 0.354 pp drift at H2-64k). Fixed evaluator covers `[0, 15%]` densely, `[15%, 40%]` at medium density, and down to `min(score)` (`fpr=1.0`), verified against an all-unique-threshold reference evaluator.",
+        "> Reason for re-audit: (1) original `_fast_aupro_curve_per_image` stopped at `fpr_cap * 1.15` (5.75% FPR), causing tail truncation on skewed resamples; fixed evaluator covers `[0, 15%]` densely, `[15%, 40%]` at medium density, and down to `min(score)` (`fpr=1.0`); (2) `mvtec_ad` masks now match `center-crop` (`8/7x -> crop`) image geometry with `valid_loc` empty-mask filtering. `Old CI95` / `Old Verdict` come from `stage1_bootstrap_verdicts_v1_old.json` (pre-fix backup).",
         "",
         "| Contrast | Exact CSV Δ (pp) | Old CI95 (pp) | New Boot Δ (pp) | New CI95 (pp) | Old Verdict | **New Verdict** |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",

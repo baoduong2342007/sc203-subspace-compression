@@ -236,10 +236,17 @@ def evaluate_predictions(
     img_auroc, img_ap = binary_auroc_and_ap(labels, scores_np)
     valid_loc = ~((labels == 1) & (~masks.reshape(len(labels), -1).any(axis=1)))
     if not valid_loc.all():
-        ev = ExtendedLocalization(masks[valid_loc], min_small_area=min_small_area).on_device(device)
+        valid_masks = masks[valid_loc]
+        if evaluator is not None and evaluator.masks.shape == valid_masks.shape and np.array_equal(evaluator.masks, valid_masks):
+            ev = evaluator
+        else:
+            ev = ExtendedLocalization(valid_masks, min_small_area=min_small_area).on_device(device)
         loc = ev.evaluate_device(maps_t[torch.as_tensor(valid_loc, device=maps_t.device)])
     else:
-        ev = evaluator if evaluator is not None else ExtendedLocalization(masks, min_small_area=min_small_area).on_device(device)
+        if evaluator is not None and evaluator.masks.shape == masks.shape and np.array_equal(evaluator.masks, masks):
+            ev = evaluator
+        else:
+            ev = ExtendedLocalization(masks, min_small_area=min_small_area).on_device(device)
         loc = ev.evaluate_device(maps_t)
     return {"image_auroc": img_auroc, "image_ap": img_ap, **loc}
 
@@ -432,9 +439,29 @@ def paired_image_bootstrap(
         masks = np.asarray(item["masks"], dtype=bool)
         maps_a = np.asarray(item["maps_a"], dtype=np.float32)
         maps_b = np.asarray(item["maps_b"], dtype=np.float32)
-        n_imgs = masks.shape[0]
         if maps_a.shape != masks.shape or maps_b.shape != masks.shape:
             raise ValueError(f"Shape mismatch in category {item['category']}")
+
+        # Exclude defective images with empty masks identically to evaluate_predictions (valid_loc)
+        valid_loc: np.ndarray | None = None
+        if item.get("valid_loc") is not None:
+            valid_loc = np.asarray(item["valid_loc"], dtype=bool).ravel()
+        elif item.get("labels") is not None:
+            lbls = np.asarray(item["labels"], dtype=np.int64).ravel()
+            if lbls.shape[0] != masks.shape[0]:
+                raise ValueError(f"Label count mismatch in category {item['category']}")
+            valid_loc = ~((lbls == 1) & (~masks.reshape(len(lbls), -1).any(axis=1)))
+        if valid_loc is not None:
+            if valid_loc.shape[0] != masks.shape[0]:
+                raise ValueError(f"valid_loc count mismatch in category {item['category']}")
+            if not valid_loc.all():
+                masks = masks[valid_loc]
+                maps_a = maps_a[valid_loc]
+                maps_b = maps_b[valid_loc]
+
+        n_imgs = masks.shape[0]
+        if n_imgs == 0:
+            raise ValueError(f"No valid localization images remaining in category {item['category']}")
 
         bg_a, tot_a, ov_a, rc_a = _fast_aupro_curve_per_image(masks, maps_a, fpr_cap=fpr_cap, n_bins=n_bins)
         bg_b, tot_b, ov_b, rc_b = _fast_aupro_curve_per_image(masks, maps_b, fpr_cap=fpr_cap, n_bins=n_bins)

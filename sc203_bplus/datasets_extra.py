@@ -13,6 +13,36 @@ import numpy as np
 from PIL import Image
 
 IMG_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
+MASK_GEOMETRY_BY_PREPROCESSING = {
+    "full-frame": "full-frame-v1",
+    "center-crop": "center-crop-v1",
+}
+
+
+def expected_mask_geometry(dataset: str) -> str:
+    """Return canonical mask geometry tag for a dataset (e.g. 'center-crop-v1' for mvtec_ad)."""
+    pp = DATASET_SOURCES[dataset]["preprocessing"] if dataset in DATASET_SOURCES else "full-frame"
+    return MASK_GEOMETRY_BY_PREPROCESSING[pp]
+
+
+def validate_npz_mask_geometry(z, dataset: str, path: Path) -> None:
+    """Reject stale pre-patch MVTec AD `.npz` caches while keeping legacy full-frame VisA/blind caches valid."""
+    expected = expected_mask_geometry(dataset)
+    actual = str(z["mask_geometry"].item()) if "mask_geometry" in z else None
+    if expected == "center-crop-v1":
+        if actual != expected:
+            raise ValueError(
+                f"Stale or untagged MVTec AD cache {path}: mask_geometry={actual!r}, expected {expected!r}. "
+                "Re-run Stage 1 (with patched MVTec center-crop masks) before running bootstrap/re-audit."
+            )
+        if "valid_loc" not in z and "labels" not in z:
+            raise ValueError(
+                f"Missing valid_loc/labels metadata in {path} for {dataset}; re-generate cache."
+            )
+    elif actual is not None and actual != expected:
+        raise ValueError(
+            f"Unexpected mask_geometry in {path} for {dataset}: got {actual!r}, expected {expected!r}."
+        )
 
 # Verified HTTP-200 direct download URLs (tested 2026-12-04)
 DATASET_SOURCES = {
@@ -166,19 +196,70 @@ def ensure_dataset(name: str, datasets_root: Path, *, delete_archive: bool = Tru
     return ds_dir
 
 
-def _resize_mask_with_fallback(mask_path: Path, size_hw: tuple[int, int]) -> tuple[np.ndarray, float]:
-    """Load binary mask, resize with NEAREST + coverage fallback, and return (resized_mask, orig_area_frac)."""
-    h, w = size_hw
+def preprocess_pil_image(
+    im: Image.Image,
+    size_hw: tuple[int, int],
+    preprocessing: str = "full-frame",
+    *,
+    resample: Image.Resampling = Image.Resampling.BICUBIC,
+) -> Image.Image:
+    """Apply exact deterministic spatial geometry matching `features.build_transform`."""
+    h, w = int(size_hw[0]), int(size_hw[1])
+    if preprocessing == "full-frame":
+        return im.resize((w, h), resample)
+    if preprocessing == "center-crop":
+        res_h = round(h * 8 / 7)
+        res_w = round(w * 8 / 7)
+        resized = im.resize((res_w, res_h), resample)
+        top = int(round((res_h - h) / 2.0))
+        left = int(round((res_w - w) / 2.0))
+        return resized.crop((left, top, left + w, top + h))
+    raise ValueError(f"Unknown preprocessing: {preprocessing}")
+
+
+def _resize_mask_with_fallback(
+    mask_path: Path,
+    size_hw: tuple[int, int],
+    *,
+    preprocessing: str = "full-frame",
+) -> tuple[np.ndarray, float, bool]:
+    """Load binary mask, apply exact image spatial geometry + pre-crop tiny-defect fallback.
+
+    For `center-crop`, resizes to `round(size * 8/7)`, applies the tiny-defect coverage
+    fallback in that pre-crop frame, and ONLY THEN applies `CenterCrop(size_hw)` so
+    out-of-crop border defects remain empty instead of being resurrected inside the crop.
+
+    Returns `(mask_bool, orig_area_frac, was_clipped_by_crop)`.
+    """
+    if preprocessing not in ("full-frame", "center-crop"):
+        raise ValueError(f"Unknown preprocessing: {preprocessing}")
+    h, w = int(size_hw[0]), int(size_hw[1])
     with Image.open(mask_path) as m_img:
-        raw_arr = np.asarray(m_img.convert("L")) > 0
+        gray = m_img.convert("L")
+        raw_arr = np.asarray(gray) > 0
         orig_frac = float(raw_arr.mean())
-        resized = np.asarray(m_img.convert("L").resize((w, h), Image.Resampling.NEAREST)) > 0
-    if raw_arr.any() and not resized.any():
-        pixels = np.zeros((h, w), dtype=bool)
-        ys, xs = np.nonzero(raw_arr)
-        pixels[ys * h // raw_arr.shape[0], xs * w // raw_arr.shape[1]] = True
-        resized = pixels
-    return resized, orig_frac
+        if preprocessing == "full-frame":
+            resized = np.asarray(gray.resize((w, h), Image.Resampling.NEAREST)) > 0
+            if raw_arr.any() and not resized.any():
+                pixels = np.zeros((h, w), dtype=bool)
+                ys, xs = np.nonzero(raw_arr)
+                pixels[ys * h // raw_arr.shape[0], xs * w // raw_arr.shape[1]] = True
+                resized = pixels
+            return resized, orig_frac, False
+
+        res_h = round(h * 8 / 7)
+        res_w = round(w * 8 / 7)
+        resized_pre = np.asarray(gray.resize((res_w, res_h), Image.Resampling.NEAREST)) > 0
+        if raw_arr.any() and not resized_pre.any():
+            pixels = np.zeros((res_h, res_w), dtype=bool)
+            ys, xs = np.nonzero(raw_arr)
+            pixels[ys * res_h // raw_arr.shape[0], xs * res_w // raw_arr.shape[1]] = True
+            resized_pre = pixels
+        top = int(round((res_h - h) / 2.0))
+        left = int(round((res_w - w) / 2.0))
+        cropped = np.ascontiguousarray(resized_pre[top : top + h, left : left + w])
+        clipped = bool(int(resized_pre.sum()) > int(cropped.sum()))
+        return cropped, orig_frac, clipped
 
 
 def load_locked_manifest_split(
@@ -186,11 +267,20 @@ def load_locked_manifest_split(
     raw_root: Path,
     *,
     mask_size: tuple[int, int] = (224, 224),
+    preprocessing: str | None = None,
 ) -> dict:
     """Load an existing locked SC203 manifest (MVTec AD, VisA, BTAD) preserving exact SHA-256 & split."""
     doc = json.loads(manifest_path.read_text(encoding="utf-8"))
     fingerprint = sha256(manifest_path.read_bytes()).hexdigest()
     records = doc["records"]
+    ds_name = str(doc.get("dataset", "unknown"))
+    pp = (
+        preprocessing
+        if preprocessing is not None
+        else (DATASET_SOURCES[ds_name]["preprocessing"] if ds_name in DATASET_SOURCES else "full-frame")
+    )
+    if pp not in ("full-frame", "center-crop"):
+        raise ValueError(f"Unknown preprocessing: {pp}")
 
     def _resolve(rel: str) -> Path:
         p = raw_root / rel
@@ -216,20 +306,45 @@ def load_locked_manifest_split(
     labels = np.asarray([int(r.get("label", 0)) for r in test_recs], dtype=np.int64)
     masks = np.zeros((len(test_recs), mask_size[0], mask_size[1]), dtype=bool)
     orig_mask_paths: list[Path | None] = [None] * len(test_recs)
+    n_defect_with_mask = 0
+    n_defect_missing_mask = 0
+    n_emptied_by_crop = 0
+    n_clipped_by_crop = 0
 
     for idx, r in enumerate(test_recs):
-        if labels[idx] == 1 and r.get("mask"):
-            mp = _resolve(r["mask"])
-            orig_mask_paths[idx] = mp
-            masks[idx], _ = _resize_mask_with_fallback(mp, mask_size)
+        if labels[idx] == 1:
+            if r.get("mask"):
+                mp = _resolve(r["mask"])
+                orig_mask_paths[idx] = mp
+                m_arr, orig_frac, clipped = _resize_mask_with_fallback(mp, mask_size, preprocessing=pp)
+                masks[idx] = m_arr
+                n_defect_with_mask += 1
+                if clipped:
+                    n_clipped_by_crop += 1
+                if orig_frac > 0.0 and not m_arr.any():
+                    n_emptied_by_crop += 1
+            else:
+                n_defect_missing_mask += 1
+
+    valid_loc = ~((labels == 1) & (~masks.reshape(len(labels), -1).any(axis=1)))
 
     return {
-        "dataset": doc.get("dataset", "unknown"),
+        "dataset": ds_name,
         "category": doc["category"],
+        "preprocessing": pp,
+        "mask_geometry": MASK_GEOMETRY_BY_PREPROCESSING[pp],
         "manifest_sha256": fingerprint,
         "splits": splits,
         "labels": labels,
         "masks": masks,
+        "valid_loc": valid_loc,
+        "mask_crop_audit": {
+            "preprocessing": pp,
+            "n_defect_with_mask": n_defect_with_mask,
+            "n_defect_missing_mask": n_defect_missing_mask,
+            "n_clipped_by_crop": n_clipped_by_crop,
+            "n_emptied_by_crop": n_emptied_by_crop,
+        },
         "orig_mask_paths": orig_mask_paths,
     }
 
@@ -311,6 +426,7 @@ def load_mvtec_loco_split(
     defect_types: list[str] = []
     masks_list: list[np.ndarray] = []
 
+    n_missing_gt_folders = 0
     for sub_name in ("good", "structural_anomalies", "logical_anomalies"):
         sub_dir = cat_dir / "test" / sub_name
         if not sub_dir.is_dir():
@@ -326,22 +442,32 @@ def load_mvtec_loco_split(
                 union_mask = np.zeros(mask_size, dtype=bool)
                 if gt_folder.is_dir():
                     for mp in sorted(p for p in gt_folder.iterdir() if p.suffix.lower() in IMG_EXTS):
-                        rm, _ = _resize_mask_with_fallback(mp, mask_size)
+                        rm, _, _ = _resize_mask_with_fallback(mp, mask_size, preprocessing="full-frame")
                         union_mask |= rm
+                else:
+                    n_missing_gt_folders += 1
                 masks_list.append(union_mask)
             else:
                 masks_list.append(np.zeros(mask_size, dtype=bool))
 
+    labels_arr = np.asarray(labels_list, dtype=np.int64)
+    masks_arr = np.stack(masks_list, axis=0)
+    valid_loc = ~((labels_arr == 1) & (~masks_arr.reshape(len(labels_arr), -1).any(axis=1)))
+
     return {
         "dataset": "mvtec_loco",
         "category": category,
+        "preprocessing": "full-frame",
+        "mask_geometry": MASK_GEOMETRY_BY_PREPROCESSING["full-frame"],
+        "n_missing_gt_folders": n_missing_gt_folders,
         "splits": {
             "build": {"paths": train_paths, "ids": [p.name for p in train_paths]},
             "calibration": {"paths": val_paths, "ids": [p.name for p in val_paths]},
             "test": {"paths": test_paths, "ids": [f"{dt}/{p.name}" for dt, p in zip(defect_types, test_paths)]},
         },
-        "labels": np.asarray(labels_list, dtype=np.int64),
-        "masks": np.stack(masks_list, axis=0),
+        "labels": labels_arr,
+        "masks": masks_arr,
+        "valid_loc": valid_loc,
         "defect_types": defect_types,
     }
 
@@ -368,14 +494,16 @@ def load_mvtec_ad2_split(
         cand = gt_bad_dir / f"{img_p.stem}_mask.png"
         if not cand.exists():
             cand = gt_bad_dir / img_p.name
-        pub_masks[len(pub_good) + idx], _ = _resize_mask_with_fallback(cand, mask_size)
+        pub_masks[len(pub_good) + idx], _, _ = _resize_mask_with_fallback(cand, mask_size, preprocessing="full-frame")
 
     priv_paths = sorted(p for p in (cat_dir / "test_private").rglob("*") if p.is_file() and p.suffix.lower() in IMG_EXTS) if (cat_dir / "test_private").is_dir() else []
     priv_mixed_paths = sorted(p for p in (cat_dir / "test_private_mixed").rglob("*") if p.is_file() and p.suffix.lower() in IMG_EXTS) if (cat_dir / "test_private_mixed").is_dir() else []
+    valid_loc = ~((pub_labels == 1) & (~pub_masks.reshape(len(pub_labels), -1).any(axis=1)))
 
     return {
         "dataset": "mvtec_ad2",
         "category": category,
+        "preprocessing": "full-frame",
         "splits": {
             "build": {"paths": train_paths},
             "calibration": {"paths": val_paths},
@@ -385,6 +513,7 @@ def load_mvtec_ad2_split(
         },
         "labels": pub_labels,
         "masks": pub_masks,
+        "valid_loc": valid_loc,
     }
 
 

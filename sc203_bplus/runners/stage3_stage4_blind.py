@@ -37,11 +37,14 @@ from sc203_bplus.checkpointing import AtomicDriveCheckpoint
 from sc203_bplus.datasets_extra import (
     DATASET_SOURCES,
     ensure_dataset,
+    expected_mask_geometry,
     export_mvtec_ad2_tiff_maps,
     load_locked_manifest_split,
     load_mpdd_split,
     load_mvtec_ad2_split,
     load_mvtec_loco_split,
+    preprocess_pil_image,
+    validate_npz_mask_geometry,
 )
 from sc203_bplus.features import build_transform, extract_single_pass_features, load_dinov2_encoder
 from sc203_bplus.metrics import ExtendedLocalization, evaluate_predictions, paired_image_bootstrap
@@ -203,14 +206,20 @@ def _run_dataset_bootstrap(
             if not npz_p.is_file():
                 continue
             with np.load(npz_p, allow_pickle=False) as z:
+                validate_npz_mask_geometry(z, dataset_label, npz_p)
                 if m_a not in z or m_b not in z:
                     continue
-                items.append({
+                item = {
                     "category": cat,
                     "masks": z["masks"].astype(bool),
                     "maps_a": z[m_a].astype(np.float32),
                     "maps_b": z[m_b].astype(np.float32),
-                })
+                }
+                if "valid_loc" in z:
+                    item["valid_loc"] = z["valid_loc"].astype(bool)
+                elif "labels" in z:
+                    item["labels"] = z["labels"].astype(np.int64)
+                items.append(item)
         if not items:
             continue
         boot = paired_image_bootstrap(items, n_resamples=n_resamples, fpr_cap=0.05, seed=0)
@@ -250,7 +259,7 @@ def _generate_qualitative_heatmaps(
     fig, axes = plt.subplots(len(examples), 2 + len(model_specs), figsize=(15, 10.4), dpi=150)
     for row_i, (ds, cat) in enumerate(examples):
         pp = DATASET_SOURCES[ds]["preprocessing"]
-        sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds)
+        sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds, preprocessing=pp)
         tmp_mm = Path("/content/tmp_hm_mm") / f"{ds}__{cat}"
         if tmp_mm.exists():
             shutil.rmtree(tmp_mm, ignore_errors=True)
@@ -284,7 +293,7 @@ def _generate_qualitative_heatmaps(
             cy, cx = float(ys.mean()), float(xs.mean())
 
         with Image.open(pick_path) as im:
-            rgb = np.asarray(im.convert("RGB").resize((224, 224)))
+            rgb = np.asarray(preprocess_pil_image(im.convert("RGB"), (224, 224), pp))
         axes[row_i, 0].imshow(rgb)
         axes[row_i, 0].set_ylabel(f"{ds}\n{cat}\n[0, {vmax:.1f}z]", fontsize=8.5, fontweight="bold")
         axes[row_i, 1].imshow(gt_mask, cmap="gray")
@@ -325,6 +334,8 @@ def run_stage3(
     drive_out: Path,
     datasets_dir: Path,
     manifests_dir: Path,
+    *,
+    skip_profile: bool = False,
 ) -> None:
     device = torch.device("cuda:0")
     ckpt = AtomicDriveCheckpoint(drive_out / "checkpoints")
@@ -347,18 +358,21 @@ def run_stage3(
         for cat in DATASET_SOURCES[ds]["categories"]:
             uid = f"stage3_nbuild_v2/{ds}__{cat}"
             kspec = {"ds": ds, "cat": cat, "v": 2}
+            if pp != "full-frame":
+                kspec["mask_preprocessing"] = pp
             cached = ckpt.load(uid, kspec)
             if cached is not None:
                 nbuild_rows.extend(cached)
                 continue
             print(f"  [3A N_build] {ds}/{cat}...", flush=True)
-            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds)
+            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds, preprocessing=pp)
             tmp_mm = Path("/content/tmp_s3a_mm") / f"{ds}__{cat}"
             if tmp_mm.exists():
                 shutil.rmtree(tmp_mm, ignore_errors=True)
             bf = extract_single_pass_features(sp["splits"]["build"]["paths"], enc_b14, device, pp, batch_size=4, include_v1_v2=False, memmap_dir=tmp_mm / "build")
             tf = extract_single_pass_features(sp["splits"]["test"]["paths"], enc_b14, device, pp, batch_size=4, include_v1_v2=False, memmap_dir=tmp_mm / "test")
-            ev = ExtendedLocalization(sp["masks"]).on_device(device)
+            vloc = sp["valid_loc"]
+            ev = ExtendedLocalization(sp["masks"][vloc] if not vloc.all() else sp["masks"]).on_device(device)
             cat_rows = []
             for seed in (0, 1, 2):
                 subs = nested_subsample_indices(len(sp["splits"]["build"]["paths"]), (128, 64, 16), seed=seed)
@@ -389,87 +403,90 @@ def run_stage3(
     write_csv(drive_out / "stage3_nbuild.csv", nbuild_rows)
 
     # 3B: L4 Batch-1 End-to-End Profiling (warm-up + sync + clean load breakdown + batch1 vs batch2 check)
-    print("\n=== [Stage 3B] L4 Batch-1 Profiling (Warm-up + Load Breakdown + Batch1 vs Batch2) ===", flush=True)
-    gpu_name = torch.cuda.get_device_name(0)
-    prof_models = [
-        ("top_fp16_full", SubspaceCodecConfig("top", "fp16")),
-        ("top_int8_full", SubspaceCodecConfig("top", "int8")),
-        ("adaptive_int8_full", SubspaceCodecConfig("adaptive", "int8")),
-        ("adaptive_int8_256k", SubspaceCodecConfig("adaptive", "int8", budget_bytes=256 * 1024)),
-        ("top_int8_256k", SubspaceCodecConfig("top", "int8", budget_bytes=256 * 1024)),
-        ("adaptive_int4_dct_full", SubspaceCodecConfig("adaptive", "int4_dct")),
-        ("adaptive_int4_dct_64k", SubspaceCodecConfig("adaptive", "int4_dct", budget_bytes=64 * 1024)),
-    ]
-    prof_rows: list[dict] = []
-    for ds, cat in [("mvtec_ad", "bottle"), ("visa", "candle")]:
-        pp = DATASET_SOURCES[ds]["preprocessing"]
-        sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds)
-        bf = extract_single_pass_features(sp["splits"]["build"]["paths"], enc_b14, device, pp, batch_size=4, include_v1_v2=False)
-        sps = [fit_pca_spectrum(bf["sub_392"], device=device), fit_pca_spectrum(bf["sub_784"], device=device)]
-        tf392, tf784 = build_transform(392, pp), build_transform(784, pp)
-        test_sample = sp["splits"]["test"]["paths"][:30]
+    if skip_profile:
+        print("\n=== [Stage 3B] Skipping L4 profiling (--skip-profile set) ===", flush=True)
+    else:
+        print("\n=== [Stage 3B] L4 Batch-1 Profiling (Warm-up + Load Breakdown + Batch1 vs Batch2) ===", flush=True)
+        gpu_name = torch.cuda.get_device_name(0)
+        prof_models = [
+            ("top_fp16_full", SubspaceCodecConfig("top", "fp16")),
+            ("top_int8_full", SubspaceCodecConfig("top", "int8")),
+            ("adaptive_int8_full", SubspaceCodecConfig("adaptive", "int8")),
+            ("adaptive_int8_256k", SubspaceCodecConfig("adaptive", "int8", budget_bytes=256 * 1024)),
+            ("top_int8_256k", SubspaceCodecConfig("top", "int8", budget_bytes=256 * 1024)),
+            ("adaptive_int4_dct_full", SubspaceCodecConfig("adaptive", "int4_dct")),
+            ("adaptive_int4_dct_64k", SubspaceCodecConfig("adaptive", "int4_dct", budget_bytes=64 * 1024)),
+        ]
+        prof_rows: list[dict] = []
+        for ds, cat in [("mvtec_ad", "bottle"), ("visa", "candle")]:
+            pp = DATASET_SOURCES[ds]["preprocessing"]
+            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds, preprocessing=pp)
+            bf = extract_single_pass_features(sp["splits"]["build"]["paths"], enc_b14, device, pp, batch_size=4, include_v1_v2=False)
+            sps = [fit_pca_spectrum(bf["sub_392"], device=device), fit_pca_spectrum(bf["sub_784"], device=device)]
+            tf392, tf784 = build_transform(392, pp), build_transform(784, pp)
+            test_sample = sp["splits"]["test"]["paths"][:30]
 
-        for mname, cfg in prof_models:
-            e = encode_class_bank(sps, cfg)
-            # Warm-up load 3x, then measure 10x median breakdown with compute_diagnostics=False
-            for _ in range(3):
-                _ = load_class_bank(e["payload"], device, compute_diagnostics=False)
-            bds = [load_class_bank(e["payload"], device, compute_diagnostics=False)["load_breakdown_ms"] for _ in range(10)]
-            ld = load_class_bank(e["payload"], device, compute_diagnostics=False)
+            for mname, cfg in prof_models:
+                e = encode_class_bank(sps, cfg)
+                # Warm-up load 3x, then measure 10x median breakdown with compute_diagnostics=False
+                for _ in range(3):
+                    _ = load_class_bank(e["payload"], device, compute_diagnostics=False)
+                bds = [load_class_bank(e["payload"], device, compute_diagnostics=False)["load_breakdown_ms"] for _ in range(10)]
+                ld = load_class_bank(e["payload"], device, compute_diagnostics=False)
 
-            @torch.no_grad()
-            def infer_batch(img_ps: list[Path]):
-                xs392, xs784 = [], []
-                for p in img_ps:
-                    with Image.open(p) as im:
-                        rgb = im.convert("RGB")
-                        xs392.append(tf392(rgb))
-                        xs784.append(tf784(rgb))
-                x392 = torch.stack(xs392, dim=0).to(device, dtype=torch.float16)
-                x784 = torch.stack(xs784, dim=0).to(device, dtype=torch.float16)
-                t0 = sum(t.float() for t in enc_b14.forward_intermediates(x392, indices=[5, 6, 7, 8], norm=False, stop_early=True, output_fmt="NLC", intermediates_only=True)) / 4.0
-                t1 = sum(t.float() for t in enc_b14.forward_intermediates(x784, indices=[5, 6, 7, 8], norm=False, stop_early=True, output_fmt="NLC", intermediates_only=True)) / 4.0
-                sc, mp = score_multiscale_bank([t0, t1], ld, device)
-                return sc.cpu(), mp.cpu()
+                @torch.no_grad()
+                def infer_batch(img_ps: list[Path]):
+                    xs392, xs784 = [], []
+                    for p in img_ps:
+                        with Image.open(p) as im:
+                            rgb = im.convert("RGB")
+                            xs392.append(tf392(rgb))
+                            xs784.append(tf784(rgb))
+                    x392 = torch.stack(xs392, dim=0).to(device, dtype=torch.float16)
+                    x784 = torch.stack(xs784, dim=0).to(device, dtype=torch.float16)
+                    t0 = sum(t.float() for t in enc_b14.forward_intermediates(x392, indices=[5, 6, 7, 8], norm=False, stop_early=True, output_fmt="NLC", intermediates_only=True)) / 4.0
+                    t1 = sum(t.float() for t in enc_b14.forward_intermediates(x784, indices=[5, 6, 7, 8], norm=False, stop_early=True, output_fmt="NLC", intermediates_only=True)) / 4.0
+                    sc, mp = score_multiscale_bank([t0, t1], ld, device)
+                    return sc.cpu(), mp.cpu()
 
-            # Verify batch=1 vs batch=2 numerical consistency (0 NaN/Inf)
-            sc1_a, mp1_a = infer_batch([test_sample[0]])
-            sc1_b, mp1_b = infer_batch([test_sample[1]])
-            sc2, mp2 = infer_batch(test_sample[:2])
-            b12_diff = float(max(
-                (mp2[0] - mp1_a[0]).abs().max().item(),
-                (mp2[1] - mp1_b[0]).abs().max().item(),
-            ))
-            finite_ok = bool(torch.isfinite(mp2).all().item() and torch.isfinite(sc2).all().item())
+                # Verify batch=1 vs batch=2 numerical consistency (0 NaN/Inf)
+                sc1_a, mp1_a = infer_batch([test_sample[0]])
+                sc1_b, mp1_b = infer_batch([test_sample[1]])
+                sc2, mp2 = infer_batch(test_sample[:2])
+                b12_diff = float(max(
+                    (mp2[0] - mp1_a[0]).abs().max().item(),
+                    (mp2[1] - mp1_b[0]).abs().max().item(),
+                ))
+                finite_ok = bool(torch.isfinite(mp2).all().item() and torch.isfinite(sc2).all().item())
 
-            for p in test_sample[:5]:
-                infer_batch([p])
-            torch.cuda.synchronize(device)
-            torch.cuda.reset_peak_memory_stats(device)
-            times = []
-            for p in test_sample:
-                t_s = perf_counter()
-                infer_batch([p])
+                for p in test_sample[:5]:
+                    infer_batch([p])
                 torch.cuda.synchronize(device)
-                times.append((perf_counter() - t_s) * 1000.0)
+                torch.cuda.reset_peak_memory_stats(device)
+                times = []
+                for p in test_sample:
+                    t_s = perf_counter()
+                    infer_batch([p])
+                    torch.cuda.synchronize(device)
+                    times.append((perf_counter() - t_s) * 1000.0)
 
-            prof_rows.append(dict(
-                gpu=gpu_name, dataset=ds, category=cat, model=mname,
-                raw_kib=e["raw_bytes"] / 1024.0, zip_kib=e["zip_bytes"] / 1024.0,
-                load_deserialize_ms=float(np.median([x["deserialize_ms"] for x in bds])),
-                load_dequant_dct_ms=float(np.median([x["dequant_dct_ms"] for x in bds])),
-                load_qr_ms=float(np.median([x["qr_ms"] for x in bds])),
-                load_total_ms=float(np.median([x["total_ms"] for x in bds])),
-                q_vram_kib=ld["q_vram_bytes"] / 1024.0,
-                e2e_p50_ms=float(np.median(times)),
-                e2e_p95_ms=float(np.percentile(times, 95)),
-                peak_vram_mib=torch.cuda.max_memory_allocated(device) / (1024 ** 2),
-                batch1_vs_batch2_max_diff=b12_diff,
-                all_finite=int(finite_ok),
-            ))
-        del bf
-        torch.cuda.empty_cache()
-    write_csv(drive_out / "stage3_l4_profile.csv", prof_rows)
+                prof_rows.append(dict(
+                    gpu=gpu_name, dataset=ds, category=cat, model=mname,
+                    raw_kib=e["raw_bytes"] / 1024.0, zip_kib=e["zip_bytes"] / 1024.0,
+                    load_deserialize_ms=float(np.median([x["deserialize_ms"] for x in bds])),
+                    load_dequant_dct_ms=float(np.median([x["dequant_dct_ms"] for x in bds])),
+                    load_qr_ms=float(np.median([x["qr_ms"] for x in bds])),
+                    load_total_ms=float(np.median([x["total_ms"] for x in bds])),
+                    q_vram_kib=ld["q_vram_bytes"] / 1024.0,
+                    e2e_p50_ms=float(np.median(times)),
+                    e2e_p95_ms=float(np.percentile(times, 95)),
+                    peak_vram_mib=torch.cuda.max_memory_allocated(device) / (1024 ** 2),
+                    batch1_vs_batch2_max_diff=b12_diff,
+                    all_finite=int(finite_ok),
+                ))
+            del bf
+            torch.cuda.empty_cache()
+        write_csv(drive_out / "stage3_l4_profile.csv", prof_rows)
 
     # 3D: Qualitative Heatmaps (while B/14 is still loaded!)
     _generate_qualitative_heatmaps(drive_out, datasets_dir, manifests_dir, enc_b14, device)
@@ -486,18 +503,21 @@ def run_stage3(
         for cat in DATASET_SOURCES[ds]["categories"]:
             uid = f"stage3_s14_v2/{ds}__{cat}"
             kspec = {"ds": ds, "cat": cat, "arch": "s14", "v": 2}
+            if pp != "full-frame":
+                kspec["mask_preprocessing"] = pp
             cached = ckpt.load(uid, kspec)
             if cached is not None:
                 s14_rows.extend(cached)
                 continue
             print(f"  [3C S/14] {ds}/{cat}...", flush=True)
-            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds)
+            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds, preprocessing=pp)
             tmp_mm = Path("/content/tmp_s3c_mm") / f"{ds}__{cat}"
             if tmp_mm.exists():
                 shutil.rmtree(tmp_mm, ignore_errors=True)
             bf = extract_single_pass_features(sp["splits"]["build"]["paths"], enc_s14, device, pp, batch_size=8, include_v1_v2=False, memmap_dir=tmp_mm / "build")
             tf = extract_single_pass_features(sp["splits"]["test"]["paths"], enc_s14, device, pp, batch_size=8, include_v1_v2=False, memmap_dir=tmp_mm / "test")
-            ev = ExtendedLocalization(sp["masks"]).on_device(device)
+            vloc = sp["valid_loc"]
+            ev = ExtendedLocalization(sp["masks"][vloc] if not vloc.all() else sp["masks"]).on_device(device)
             sps = [fit_pca_spectrum(bf["sub_392"], device=device), fit_pca_spectrum(bf["sub_784"], device=device)]
             cat_rows = []
             for mname, cfg in s14_matrix:
@@ -515,7 +535,53 @@ def run_stage3(
     write_csv(drive_out / "stage3_s14.csv", s14_rows)
     del enc_s14
     torch.cuda.empty_cache()
+
+    # Regenerate STAGE3_STAGE4_FINAL_REPORT.md so updated S/14 numbers appear without re-running Stage 4
+    blind_boot_path = drive_out / "stage4_blind_bootstrap_verdicts.json"
+    existing_blind_boots = (
+        json.loads(blind_boot_path.read_text(encoding="utf-8"))
+        if blind_boot_path.is_file()
+        else []
+    )
+    _write_stage3_stage4_summary_report(drive_out, existing_blind_boots)
     print("[STAGE 3 COMPLETE]", flush=True)
+
+
+def _check_or_prepare_stage4_lock(drive_out: Path, *, overwrite_lock: bool = False) -> tuple[bool, dict[str, str]]:
+    """Guard against accidentally overwriting an existing Stage 4 lock manifest.
+
+    Returns `(should_write_lock, current_code_hashes)`:
+      - If no lock exists yet -> `(True, hashes)`
+      - If lock exists with IDENTICAL `code_sha256` -> `(False, hashes)` (safe resume without mutating lock)
+      - If lock exists with DIFFERENT `code_sha256` and `not overwrite_lock` -> raises `SystemExit`
+      - If `overwrite_lock=True` -> backs up existing lock and returns `(True, hashes)`
+    """
+    lock_path = drive_out / "stage4_lock_manifest.json"
+    code_hashes = _hash_package_code()
+    if not lock_path.exists():
+        return True, code_hashes
+
+    try:
+        existing = json.loads(lock_path.read_text(encoding="utf-8"))
+    except Exception:
+        existing = {}
+    if existing.get("code_sha256") == code_hashes and not overwrite_lock:
+        print(
+            f"[RESUME LOCK] Existing {lock_path.name} matches current code_sha256; preserving original lock untouched.",
+            flush=True,
+        )
+        return False, code_hashes
+
+    if not overwrite_lock:
+        raise SystemExit(
+            f"REFUSED TO OVERWRITE EXISTING LOCK: {lock_path} already exists with different code_sha256. "
+            "Use --stage 3 for Dev/robustness re-runs, or pass --overwrite-lock only if intentionally re-locking Stage 4."
+        )
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    backup_p = drive_out / f"stage4_lock_manifest.backup_{ts}.json"
+    shutil.copy2(lock_path, backup_p)
+    print(f"[LOCK BACKUP] Preserved previous lock at {backup_p.name}", flush=True)
+    return True, code_hashes
 
 
 def run_stage4_blind(
@@ -526,43 +592,46 @@ def run_stage4_blind(
     run_loco: bool = True,
     run_ad2: bool = True,
     n_bootstrap: int = 10_000,
+    overwrite_lock: bool = False,
 ) -> None:
+    should_write_lock, code_hashes = _check_or_prepare_stage4_lock(drive_out, overwrite_lock=overwrite_lock)
+
     device = torch.device("cuda:0")
     ckpt = AtomicDriveCheckpoint(drive_out / "checkpoints")
     blind_maps_dir = drive_out / "blind_maps_cache"
     blind_maps_dir.mkdir(parents=True, exist_ok=True)
     matrix = _locked_blind_matrix()
 
-    # Sign & persist SHA-256 lock manifest BEFORE reading any blind dataset!
-    code_hashes = _hash_package_code()
-    lock_doc = {
-        "locked_at_utc": datetime.now(timezone.utc).isoformat(),
-        "protocol_version": PROTOCOL_VERSION,
-        "locked_pipeline": {
-            "backbone": "vit_base_patch14_dinov2.lvd142m",
-            "scales": [392, 784],
-            "blocks": [5, 6, 7, 8],
-            "head_free": True,
-            "alpha": None,
-            "use_context": False,
-            "global_mode": "none",
-            "blur_ksize": 3,
-            "blur_sigma": 4.0,
-            "allocation_mode": "equal",
-            "minor_strategy": "contiguous",
-            "primary_method": "adaptive_int8_256k (and adaptive_int8_full for H1)",
-            "ultra_compact_method": "adaptive_int4_dct_64k (and adaptive_int4_dct_full for H4)",
-        },
-        "locked_models": [m for m, _ in matrix],
-        "locked_contrasts": [c[0] for c in LOCKED_BLIND_CONTRASTS],
-        "ad2_submission_priority": list(AD2_SUBMISSION_MODELS),
-        "ad2_threshold_rule": "99.5th percentile of validation/good continuous anomaly maps",
-        "code_sha256": code_hashes,
-    }
-    lock_bytes = (json.dumps(lock_doc, indent=2) + "\n").encode("utf-8")
-    lock_doc["lock_manifest_sha256"] = sha256(lock_bytes).hexdigest()
-    (drive_out / "stage4_lock_manifest.json").write_text(json.dumps(lock_doc, indent=2) + "\n", encoding="utf-8")
-    print(f"[LOCKED] stage4_lock_manifest.json SHA-256 = {lock_doc['lock_manifest_sha256']}", flush=True)
+    # Sign & persist SHA-256 lock manifest BEFORE reading any blind dataset (unless resuming matching lock)!
+    if should_write_lock:
+        lock_doc = {
+            "locked_at_utc": datetime.now(timezone.utc).isoformat(),
+            "protocol_version": PROTOCOL_VERSION,
+            "locked_pipeline": {
+                "backbone": "vit_base_patch14_reg4_dinov2.lvd142m",
+                "scales": [392, 784],
+                "blocks": [5, 6, 7, 8],
+                "head_free": True,
+                "alpha": None,
+                "use_context": False,
+                "global_mode": "none",
+                "blur_ksize": 3,
+                "blur_sigma": 4.0,
+                "allocation_mode": "equal",
+                "minor_strategy": "contiguous",
+                "primary_method": "adaptive_int8_256k (and adaptive_int8_full for H1)",
+                "ultra_compact_method": "adaptive_int4_dct_64k (and adaptive_int4_dct_full for H4)",
+            },
+            "locked_models": [m for m, _ in matrix],
+            "locked_contrasts": [c[0] for c in LOCKED_BLIND_CONTRASTS],
+            "ad2_submission_priority": list(AD2_SUBMISSION_MODELS),
+            "ad2_threshold_rule": "99.5th percentile of validation/good continuous anomaly maps",
+            "code_sha256": code_hashes,
+        }
+        lock_bytes = (json.dumps(lock_doc, indent=2) + "\n").encode("utf-8")
+        lock_doc["lock_manifest_sha256"] = sha256(lock_bytes).hexdigest()
+        (drive_out / "stage4_lock_manifest.json").write_text(json.dumps(lock_doc, indent=2) + "\n", encoding="utf-8")
+        print(f"[LOCKED] stage4_lock_manifest.json SHA-256 = {lock_doc['lock_manifest_sha256']}", flush=True)
 
     enc_b14 = load_dinov2_encoder("b14", device, max_block=9)
     all_blind_boots: list[dict] = []
@@ -644,7 +713,12 @@ def run_stage4_blind(
         sps = [fit_pca_spectrum(bf["sub_392"], device=device), fit_pca_spectrum(bf["sub_784"], device=device)]
 
         cat_rows = []
-        saved_maps: dict[str, np.ndarray] = {"masks": sp["masks"].astype(np.uint8)}
+        saved_maps: dict[str, np.ndarray] = {
+            "masks": sp["masks"].astype(np.uint8),
+            "labels": sp["labels"].astype(np.int64),
+            "valid_loc": sp["valid_loc"].astype(bool),
+            "mask_geometry": np.asarray(expected_mask_geometry("mpdd")),
+        }
         for mname, cfg in matrix:
             e = encode_class_bank(sps, cfg)
             ld = load_class_bank(e["payload"], device, true_bases=e["true_bases"])
@@ -694,7 +768,15 @@ def run_stage4_blind(
                 ("logical", (dtypes == "good") | (dtypes == "logical_anomalies"), npz_log),
             ]
             evs = {sname: ExtendedLocalization(sp["masks"][km]).on_device(device) for sname, km, _ in subsets}
-            saved_by_sub = {sname: {"masks": sp["masks"][km].astype(np.uint8)} for sname, km, _ in subsets}
+            saved_by_sub = {
+                sname: {
+                    "masks": sp["masks"][km].astype(np.uint8),
+                    "labels": sp["labels"][km].astype(np.int64),
+                    "valid_loc": sp["valid_loc"][km].astype(bool),
+                    "mask_geometry": np.asarray(expected_mask_geometry("mvtec_loco")),
+                }
+                for sname, km, _ in subsets
+            }
             cat_rows = []
 
             for mname, cfg in matrix:
@@ -750,7 +832,12 @@ def run_stage4_blind(
             sps = [fit_pca_spectrum(bf["sub_392"], device=device), fit_pca_spectrum(bf["sub_784"], device=device)]
             ev = ExtendedLocalization(sp["masks"]).on_device(device)
             cat_rows = []
-            saved_maps = {"masks": sp["masks"].astype(np.uint8)}
+            saved_maps = {
+                "masks": sp["masks"].astype(np.uint8),
+                "labels": sp["labels"].astype(np.int64),
+                "valid_loc": sp["valid_loc"].astype(bool),
+                "mask_geometry": np.asarray(expected_mask_geometry("mvtec_ad2")),
+            }
 
             for mname, cfg in matrix:
                 e = encode_class_bank(sps, cfg)
@@ -807,7 +894,14 @@ def run_stage4_blind(
 def _write_stage3_stage4_summary_report(drive_out: Path, blind_boots: list[dict]) -> None:
     lines = ["# STAGE 3 & STAGE 4 — FINAL BLIND & ROBUSTNESS SUMMARY", ""]
 
-    def _summarize_csv(title: str, fn: str, group_col: str = "model", filter_col: str | None = None, filter_val: str | None = None):
+    def _summarize_csv(
+        title: str,
+        fn: str,
+        group_col: str = "model",
+        filter_col: str | None = None,
+        filter_val: str | None = None,
+        equal_dataset_macro: bool = False,
+    ):
         p = drive_out / fn
         if not p.is_file():
             return
@@ -822,18 +916,34 @@ def _write_stage3_stage4_summary_report(drive_out: Path, blind_boots: list[dict]
             "| Model | Raw KiB (Mean / Max) | Top-Side Used | AUPRO@0.05 (%) | Pixel AP (%) | Image AUROC (%) |",
             "| :--- | :---: | :---: | :---: | :---: | :---: |",
         ])
+
+        def _agg(sub_rows: list[dict], col: str) -> float:
+            if not equal_dataset_macro or "dataset" not in sub_rows[0]:
+                vals = [float(r[col]) for r in sub_rows if r.get(col) not in ("", None)]
+                return float(np.mean(vals)) if vals else float("nan")
+            ds_means = []
+            for ds_k in list(dict.fromkeys(r["dataset"] for r in sub_rows)):
+                vals = [float(r[col]) for r in sub_rows if r["dataset"] == ds_k and r.get(col) not in ("", None)]
+                if vals:
+                    ds_means.append(float(np.mean(vals)))
+            return float(np.mean(ds_means)) if ds_means else float("nan")
+
         for m in list(dict.fromkeys(r[group_col] for r in rows)):
             sub = [r for r in rows if r[group_col] == m]
-            rk_m = np.mean([float(r["raw_kib"]) for r in sub])
+            rk_m = _agg(sub, "raw_kib")
             rk_x = np.max([float(r["raw_kib"]) for r in sub])
             tu = f"{int(sum(int(r['top_used_any']) for r in sub))}/{len(sub)}" if "top_used_any" in sub[0] and sub[0]["top_used_any"] != "" else "—"
-            ap5 = np.mean([float(r["aupro_05_pct"]) for r in sub])
-            pap = np.mean([float(r["pixel_ap_pct"]) for r in sub]) if "pixel_ap_pct" in sub[0] and sub[0]["pixel_ap_pct"] != "" else float("nan")
-            iau = np.mean([float(r["image_auroc_pct"]) for r in sub if r.get("image_auroc_pct") not in ("", None)])
+            ap5 = _agg(sub, "aupro_05_pct")
+            pap = _agg(sub, "pixel_ap_pct") if "pixel_ap_pct" in sub[0] and sub[0]["pixel_ap_pct"] != "" else float("nan")
+            iau = _agg(sub, "image_auroc_pct")
             lines.append(f"| `{m}` | {rk_m:.1f} / {rk_x:.1f} | {tu} | **{ap5:.2f}%** | {pap:.2f}% | {iau:.2f}% |")
         lines.append("")
 
-    _summarize_csv("Stage 3C — Secondary Backbone DINOv2-S/14 (MVTec + VisA)", "stage3_s14.csv")
+    _summarize_csv(
+        "Stage 3C — Secondary Backbone DINOv2-S/14 (Equal-Dataset Macro: 0.5*MVTec + 0.5*VisA)",
+        "stage3_s14.csv",
+        equal_dataset_macro=True,
+    )
     _summarize_csv("Stage 4A — BTAD Re-Check (3 classes, incl. v1)", "stage4_btad.csv")
     _summarize_csv("Stage 4B — Blind Holdout MPDD (6 metal classes)", "stage4_mpdd.csv")
     _summarize_csv("Stage 4C — Blind Holdout MVTec LOCO AD (All)", "stage4_loco.csv", filter_col="subset", filter_val="all")
@@ -869,14 +979,29 @@ def main():
     ap.add_argument("--bootstrap", type=int, default=10_000)
     ap.add_argument("--skip-loco", action="store_true")
     ap.add_argument("--skip-ad2", action="store_true")
+    ap.add_argument("--skip-profile", action="store_true", help="Skip Stage 3B L4 profiling (preserves existing stage3_l4_profile.csv)")
+    ap.add_argument("--overwrite-lock", action="store_true", help="Explicitly allow overwriting an existing stage4_lock_manifest.json")
     # Backward-compatible optional flags (ignored since dual-codec locked matrix is fixed post-Stage-2)
     ap.add_argument("--v3-codec", default="int8", help="Deprecated/compat flag; dual-codec matrix is locked")
     ap.add_argument("--v3-budget-kib", type=int, default=256, help="Deprecated/compat flag; multi-cap matrix is locked")
     args = ap.parse_args()
     if not args.approve_v3_lock:
         raise SystemExit("BLOCKED BY SCIENTIFIC CHECKPOINT: Review STAGE2_CHECKPOINT_REPORT.md + STAGE1_BOOTSTRAP_REAUDIT.md then pass --approve-v3-lock.")
+    # Fail fast BEFORE running Stage 3 if --stage both would collide with an existing Stage 4 lock!
+    if args.stage in ("4", "both"):
+        lock_path = args.drive_out / "stage4_lock_manifest.json"
+        if lock_path.exists() and not args.overwrite_lock:
+            try:
+                existing_lock = json.loads(lock_path.read_text(encoding="utf-8"))
+            except Exception:
+                existing_lock = {}
+            if existing_lock.get("code_sha256") != _hash_package_code():
+                raise SystemExit(
+                    f"REFUSED TO OVERWRITE EXISTING LOCK: {lock_path} already exists with different code_sha256. "
+                    "Use --stage 3 for Dev/robustness re-runs, or pass --overwrite-lock only if intentionally re-locking Stage 4."
+                )
     if args.stage in ("3", "both"):
-        run_stage3(args.drive_out, args.datasets_dir, args.manifests_dir)
+        run_stage3(args.drive_out, args.datasets_dir, args.manifests_dir, skip_profile=args.skip_profile)
     if args.stage in ("4", "both"):
         run_stage4_blind(
             args.drive_out,
@@ -885,6 +1010,7 @@ def main():
             run_loco=not args.skip_loco,
             run_ad2=not args.skip_ad2,
             n_bootstrap=args.bootstrap,
+            overwrite_lock=args.overwrite_lock,
         )
 
 

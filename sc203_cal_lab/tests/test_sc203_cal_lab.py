@@ -330,3 +330,155 @@ def test_nested_subsets_resplit_bootstrap_and_promotion_gate_smoke():
     verdict = evaluate_promotion_gate(dev_rows, boot)
     assert verdict["overall_verdict"] in ("PROMOTE_TO_BLIND", "HOLD_OR_INCONCLUSIVE", "FAIL")
     assert verdict["criteria"]["systems_budget_and_finite_pass"] is True
+
+
+def test_cal_lab_mvtec_center_crop_masks_and_valid_loc_consistency(tmp_path: Path):
+    """Verify sc203_cal_lab aligns MVTec AD center-crop masks, filters empty defect masks, and rejects stale MVTec R5 caches."""
+    from PIL import Image
+    from sc203_cal_lab.datasets import (
+        _resize_mask_with_fallback,
+        expected_mask_geometry,
+        load_locked_manifest_split,
+        validate_npz_mask_geometry,
+    )
+    from sc203_cal_lab.runners import run_tier3_r5_offline_bootstrap
+
+    h_orig, w_orig = 512, 512
+    mask_inner = np.zeros((h_orig, w_orig), dtype=np.uint8)
+    mask_inner[160:240, 200:280] = 255
+    inner_p = tmp_path / "inner.png"
+    Image.fromarray(mask_inner, mode="L").save(inner_p)
+
+    mask_border = np.zeros((h_orig, w_orig), dtype=np.uint8)
+    mask_border[4:16, 4:16] = 255
+    border_p = tmp_path / "border.png"
+    Image.fromarray(mask_border, mode="L").save(border_p)
+
+    good_p = tmp_path / "good.png"
+    Image.fromarray(np.zeros((64, 64, 3), dtype=np.uint8)).save(good_p)
+
+    # Border defect becomes empty under mvtec_ad center-crop, remains non-empty under visa full-frame
+    m_b_cc, _, clip_cc = _resize_mask_with_fallback(border_p, (224, 224), preprocessing="center-crop")
+    m_b_ff, _, clip_ff = _resize_mask_with_fallback(border_p, (224, 224), preprocessing="full-frame")
+    assert clip_cc is True and not m_b_cc.any()
+    assert clip_ff is False and m_b_ff.any()
+
+    man = {
+        "dataset": "mvtec_ad",
+        "category": "bottle",
+        "records": [
+            {"image_id": "b0", "path": "good.png", "split": "build"},
+            {"image_id": "c0", "path": "good.png", "split": "calibration"},
+            {"image_id": "t0", "path": "good.png", "split": "test", "label": 0, "mask": None},
+            {"image_id": "t1", "path": "good.png", "split": "test", "label": 1, "mask": "inner.png"},
+            {"image_id": "t2", "path": "good.png", "split": "test", "label": 1, "mask": "border.png"},
+        ],
+    }
+    mp = tmp_path / "mvtec_bottle.json"
+    mp.write_text(json.dumps(man), encoding="utf-8")
+    sp = load_locked_manifest_split(mp, tmp_path, mask_size=(224, 224))
+    assert sp["preprocessing"] == "center-crop"
+    assert sp["mask_geometry"] == "center-crop-v1"
+    assert sp["valid_loc"].tolist() == [True, True, False]
+    assert sp["mask_crop_audit"]["n_emptied_by_crop"] == 1
+
+    # Verify evaluate_predictions and paired_stratified_image_bootstrap exclude index 5 (label=1, empty mask) from localization
+    device = torch.device("cpu")
+    rng = np.random.default_rng(55)
+    labels = np.array([0, 0, 1, 1, 1, 1], dtype=np.int64)
+    masks = np.zeros((6, 32, 32), dtype=bool)
+    masks[2, 8:14, 8:14] = True
+    masks[3, 10:16, 10:16] = True
+    masks[4, 12:18, 12:18] = True
+    valid_loc = np.array([True, True, True, True, True, False], dtype=bool)
+
+    maps_a = rng.normal(0.0, 0.5, size=(6, 32, 32)).astype(np.float32)
+    maps_b = maps_a.copy()
+    maps_a[masks] += 3.0
+    maps_b[masks] += 1.5
+    scores_a = np.array([0.1, 0.2, 2.0, 2.5, 3.0, 2.2], dtype=np.float32)
+    scores_b = np.array([0.1, 0.2, 1.5, 1.8, 2.0, 1.6], dtype=np.float32)
+
+    maps_a_corrupt = maps_a.copy()
+    maps_a_corrupt[5] = 999.0
+
+    ev_v = ExtendedLocalization(masks[valid_loc]).on_device(device)
+    m_clean = evaluate_predictions(labels, masks, scores_a, maps_a, device, evaluator=ev_v)
+    m_corrupt = evaluate_predictions(labels, masks, scores_a, maps_a_corrupt, device, evaluator=ev_v)
+    assert m_clean["n_valid_loc_images"] == 5
+    assert abs(m_clean["aupro_05"] - m_corrupt["aupro_05"]) < 1e-12
+    assert abs(m_clean["pixel_ap"] - m_corrupt["pixel_ap"]) < 1e-12
+
+    b_clean = paired_stratified_image_bootstrap(
+        [{"dataset": "mvtec_ad", "category": "c", "labels": labels, "masks": masks, "scores_a": scores_a, "scores_b": scores_b, "maps_a": maps_a, "maps_b": maps_b}],
+        n_resamples=200,
+        seed=9,
+    )
+    b_corrupt = paired_stratified_image_bootstrap(
+        [{"dataset": "mvtec_ad", "category": "c", "labels": labels, "masks": masks, "scores_a": scores_a, "scores_b": scores_b, "maps_a": maps_a_corrupt, "maps_b": maps_b}],
+        n_resamples=200,
+        seed=9,
+    )
+    for mkey in ("pixel_ap", "aupro_05", "image_auroc"):
+        assert abs(b_clean["equal_dataset_macro"][mkey]["delta_mean_pp"] - b_corrupt["equal_dataset_macro"][mkey]["delta_mean_pp"]) < 1e-12
+
+    # Verify R5 offline bootstrap rejects stale MVTec checkpoints AND untagged MVTec npz, while accepting legacy VisA
+    r5_dir = tmp_path / "r5_test"
+    maps_dir = r5_dir / "tier2_saved_maps"
+    maps_dir.mkdir(parents=True)
+    dummy_row = [{"variant": "3_cal_A5_256", "raw_bytes": 200000, "all_finite": 1}]
+    # Legacy VisA npz (no mask_geometry) + legacy VisA checkpoint (no mask_preprocessing) -> valid
+    np.savez(maps_dir / "visa__pcb2.npz", labels=labels, masks=masks, scores_cal_256=scores_a, scores_bplus_256=scores_b, maps_cal_256=maps_a, maps_bplus_256=maps_b)
+    with np.load(maps_dir / "visa__pcb2.npz", allow_pickle=False) as z_v:
+        validate_npz_mask_geometry(z_v, "visa", maps_dir / "visa__pcb2.npz")
+
+    # Stale MVTec checkpoint (missing mask_preprocessing) -> rejected by R5
+    (r5_dir / "tier2_dev27_checkpoint.json").write_text(
+        json.dumps({"mvtec_ad/bottle": {"rows": dummy_row}, "visa/pcb2": {"rows": dummy_row}}),
+        encoding="utf-8",
+    )
+    np.savez(maps_dir / "mvtec_ad__bottle.npz", labels=labels, masks=masks, scores_cal_256=scores_a, scores_bplus_256=scores_b, maps_cal_256=maps_a, maps_bplus_256=maps_b)
+    with pytest.raises(ValueError, match="Stale Tier 2 checkpoint entry"):
+        run_tier3_r5_offline_bootstrap(out_dir=r5_dir, items=(("mvtec_ad", "bottle"), ("visa", "pcb2")), n_resamples=20)
+
+    # Fresh MVTec checkpoint but stale untagged MVTec npz -> rejected by R5
+    (r5_dir / "tier2_dev27_checkpoint.json").write_text(
+        json.dumps({"mvtec_ad/bottle": {"mask_preprocessing": "center-crop", "rows": dummy_row}, "visa/pcb2": {"rows": dummy_row}}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Stale or untagged MVTec AD cache"):
+        run_tier3_r5_offline_bootstrap(out_dir=r5_dir, items=(("mvtec_ad", "bottle"), ("visa", "pcb2")), n_resamples=20)
+
+    # Fresh MVTec npz with mask_geometry -> R5 succeeds cleanly (even alongside legacy VisA)
+    np.savez(
+        maps_dir / "mvtec_ad__bottle.npz",
+        labels=labels,
+        masks=masks,
+        valid_loc=valid_loc,
+        mask_geometry=np.asarray(expected_mask_geometry("mvtec_ad")),
+        scores_cal_256=scores_a,
+        scores_bplus_256=scores_b,
+        maps_cal_256=maps_a,
+        maps_bplus_256=maps_b,
+    )
+    verdict = run_tier3_r5_offline_bootstrap(out_dir=r5_dir, items=(("mvtec_ad", "bottle"), ("visa", "pcb2")), n_resamples=40)
+    assert verdict["overall_verdict"] in ("PROMOTE_TO_BLIND", "HOLD_OR_INCONCLUSIVE", "FAIL")
+
+
+def test_cal_lab_mask_loader_matches_sc203_bplus_if_installed(tmp_path: Path):
+    """Cross-package exact parity check (isolated so standalone cal_lab bundle never skips other assertions)."""
+    from PIL import Image
+    from sc203_cal_lab.datasets import _resize_mask_with_fallback
+
+    bplus_ds = pytest.importorskip("sc203_bplus.datasets_extra")
+    mask_inner = np.zeros((512, 512), dtype=np.uint8)
+    mask_inner[160:240, 200:280] = 255
+    inner_p = tmp_path / "inner.png"
+    Image.fromarray(mask_inner, mode="L").save(inner_p)
+
+    for pp in ("center-crop", "full-frame"):
+        m_cal, f_cal, c_cal = _resize_mask_with_fallback(inner_p, (224, 224), preprocessing=pp)
+        m_bp, f_bp, c_bp = bplus_ds._resize_mask_with_fallback(inner_p, (224, 224), preprocessing=pp)
+        assert np.array_equal(m_cal, m_bp)
+        assert abs(f_cal - f_bp) < 1e-12
+        assert c_cal == c_bp

@@ -432,3 +432,221 @@ def test_calibrated_heatmap_scale_invariance_across_top_and_minor():
     outlier = z_top * 100.0
     vmax = shared_calibrated_vmax([z_top, z_min, z_min, outlier], min_vmax=2.0, max_vmax=8.0)
     assert 2.0 <= vmax <= 8.0
+
+
+def test_mvtec_center_crop_mask_matches_image_geometry_and_full_frame_invariant(tmp_path: Path):
+    """Verify MVTec AD center-crop mask matches build_transform geometry, border-only defects stay empty, and VisA full-frame is unchanged."""
+    import json
+    from PIL import Image
+    from sc203_bplus.datasets_extra import (
+        _resize_mask_with_fallback,
+        load_locked_manifest_split,
+        preprocess_pil_image,
+    )
+    from sc203_bplus.features import build_transform
+
+    # 1. Exact spatial match between center-crop mask, preprocess_pil_image, and torchvision build_transform
+    h_orig, w_orig = 512, 512
+    mask_inner = np.zeros((h_orig, w_orig), dtype=np.uint8)
+    mask_inner[160:240, 200:280] = 255
+    inner_p = tmp_path / "inner_mask.png"
+    Image.fromarray(mask_inner, mode="L").save(inner_p)
+
+    m_cc, orig_f, clipped = _resize_mask_with_fallback(inner_p, (224, 224), preprocessing="center-crop")
+    assert clipped is False
+    assert abs(orig_f - (80 * 80) / (512 * 512)) < 1e-6
+
+    # Compare against PIL preprocess_pil_image (NEAREST) and torchvision CenterCrop(224) on Resize(256)
+    with Image.open(inner_p) as im_m:
+        pil_cc = np.asarray(preprocess_pil_image(im_m, (224, 224), "center-crop", resample=Image.Resampling.NEAREST)) > 0
+    assert np.array_equal(m_cc, pil_cc)
+
+    # Verify image transform (RGB with white square at exact same coords) aligns with cropped mask centroid & bounds
+    rgb_arr = np.zeros((h_orig, w_orig, 3), dtype=np.uint8)
+    rgb_arr[160:240, 200:280] = 255
+    tf_cc = build_transform(224, "center-crop")
+    t_img = tf_cc(Image.fromarray(rgb_arr, mode="RGB"))
+    # Positive pixels after ImageNet normalization correspond to white square
+    img_fg = (t_img[0] > 0.5).numpy()
+    iou = float((img_fg & m_cc).sum()) / float((img_fg | m_cc).sum())
+    assert iou > 0.95
+
+    # 2. Border-only defect (strictly in outer < 6.25% margin, i.e. x,y < 32 in 512px) MUST stay empty after center-crop!
+    mask_border = np.zeros((h_orig, w_orig), dtype=np.uint8)
+    mask_border[4:16, 4:16] = 255
+    border_p = tmp_path / "border_mask.png"
+    Image.fromarray(mask_border, mode="L").save(border_p)
+
+    m_border_cc, orig_bf, clipped_b = _resize_mask_with_fallback(border_p, (224, 224), preprocessing="center-crop")
+    assert orig_bf > 0.0
+    assert clipped_b is True
+    assert not m_border_cc.any()
+
+    # Same border-only defect under full-frame (VisA/BTAD/etc.) MUST remain non-empty and match legacy NEAREST resize
+    m_border_ff, _, clipped_ff = _resize_mask_with_fallback(border_p, (224, 224), preprocessing="full-frame")
+    assert clipped_ff is False
+    with Image.open(border_p) as im_b:
+        expected_ff = np.asarray(im_b.convert("L").resize((224, 224), Image.Resampling.NEAREST)) > 0
+    assert np.array_equal(m_border_ff, expected_ff)
+    assert m_border_ff.any()
+
+    # 3. Tiny 1x1 interior defect survives pre-crop fallback and lands inside cropped mask
+    mask_tiny = np.zeros((1024, 1024), dtype=np.uint8)
+    mask_tiny[512, 512] = 255
+    tiny_p = tmp_path / "tiny_mask.png"
+    Image.fromarray(mask_tiny, mode="L").save(tiny_p)
+    m_tiny_cc, _, _ = _resize_mask_with_fallback(tiny_p, (224, 224), preprocessing="center-crop")
+    assert m_tiny_cc.any()
+    ys, xs = np.nonzero(m_tiny_cc)
+    assert all(108 <= y <= 116 and 108 <= x <= 116 for y, x in zip(ys, xs))
+
+    # 4. load_locked_manifest_split auto-selects center-crop for mvtec_ad, full-frame for visa, and tracks valid_loc
+    good_img = tmp_path / "good.png"
+    Image.fromarray(np.zeros((64, 64, 3), dtype=np.uint8)).save(good_img)
+    for ds_name, expected_pp, expect_border_valid in [("mvtec_ad", "center-crop", False), ("visa", "full-frame", True)]:
+        man = {
+            "dataset": ds_name,
+            "category": "dummy",
+            "records": [
+                {"image_id": "b0", "path": "good.png", "split": "build"},
+                {"image_id": "c0", "path": "good.png", "split": "calibration"},
+                {"image_id": "t0", "path": "good.png", "split": "test", "label": 0, "mask": None},
+                {"image_id": "t1", "path": "good.png", "split": "test", "label": 1, "mask": "inner_mask.png"},
+                {"image_id": "t2", "path": "good.png", "split": "test", "label": 1, "mask": "border_mask.png"},
+            ],
+        }
+        mp = tmp_path / f"{ds_name}.json"
+        mp.write_text(json.dumps(man), encoding="utf-8")
+        sp = load_locked_manifest_split(mp, tmp_path, mask_size=(224, 224))
+        assert sp["preprocessing"] == expected_pp
+        assert sp["valid_loc"].tolist() == [True, True, expect_border_valid]
+        assert sp["mask_crop_audit"]["n_emptied_by_crop"] == (0 if expect_border_valid else 1)
+
+
+def test_bootstrap_and_evaluate_predictions_share_valid_loc_and_stage4_lock_guard(tmp_path: Path):
+    """Verify empty-mask defective images are excluded identically by evaluate_predictions & paired_image_bootstrap, and Stage 4 refuses to overwrite an existing lock."""
+    from sc203_bplus.runners.stage3_stage4_blind import run_stage4_blind
+
+    dev = torch.device("cpu")
+    rng = np.random.default_rng(123)
+    # 6 images: 2 good, 3 valid defect, 1 defect with empty mask (index 5)
+    labels = np.array([0, 0, 1, 1, 1, 1], dtype=np.int64)
+    masks = np.zeros((6, 32, 32), dtype=bool)
+    masks[2, 8:14, 8:14] = True
+    masks[3, 10:16, 10:16] = True
+    masks[4, 12:18, 12:18] = True
+    # index 5 has label=1 but empty mask!
+    valid_loc = np.array([True, True, True, True, True, False], dtype=bool)
+
+    maps_a = rng.normal(0.0, 0.5, size=(6, 32, 32)).astype(np.float32)
+    maps_b = maps_a.copy()
+    maps_a[masks] += 3.0
+    maps_b[masks] += 1.5
+
+    # Corrupt index 5 wildly in maps_a ONLY; if excluded properly, results must be invariant!
+    maps_a_corrupt = maps_a.copy()
+    maps_a_corrupt[5] = 999.0
+
+    ev_valid = ExtendedLocalization(masks[valid_loc]).on_device(dev)
+    res_clean = evaluate_predictions(labels, masks, maps_a.max(axis=(1, 2)), maps_a, dev, evaluator=ev_valid)
+    res_corrupt = evaluate_predictions(labels, masks, maps_a_corrupt.max(axis=(1, 2)), maps_a_corrupt, dev, evaluator=ev_valid)
+    assert abs(res_clean["aupro_05"] - res_corrupt["aupro_05"]) < 1e-12
+    assert abs(res_clean["pixel_ap"] - res_corrupt["pixel_ap"]) < 1e-12
+
+    boot_clean = paired_image_bootstrap(
+        [{"category": "c", "masks": masks, "maps_a": maps_a, "maps_b": maps_b, "labels": labels}],
+        n_resamples=300,
+        seed=7,
+    )
+    boot_corrupt_lbl = paired_image_bootstrap(
+        [{"category": "c", "masks": masks, "maps_a": maps_a_corrupt, "maps_b": maps_b, "labels": labels}],
+        n_resamples=300,
+        seed=7,
+    )
+    boot_corrupt_vloc = paired_image_bootstrap(
+        [{"category": "c", "masks": masks, "maps_a": maps_a_corrupt, "maps_b": maps_b, "valid_loc": valid_loc}],
+        n_resamples=300,
+        seed=7,
+    )
+    assert abs(boot_clean["macro_delta_mean_pp"] - boot_corrupt_lbl["macro_delta_mean_pp"]) < 1e-12
+    assert abs(boot_clean["macro_delta_mean_pp"] - boot_corrupt_vloc["macro_delta_mean_pp"]) < 1e-12
+
+    # Stage 4 lock-overwrite guard: refuses when hashes differ, resumes without rewrite when hashes match, backs up on overwrite
+    from sc203_bplus.runners.stage3_stage4_blind import (
+        _check_or_prepare_stage4_lock,
+        _hash_package_code,
+        _write_stage3_stage4_summary_report,
+    )
+    import json
+
+    lock_p = tmp_path / "stage4_lock_manifest.json"
+    lock_p.write_text(json.dumps({"locked": True, "code_sha256": {"fake.py": "deadbeef"}}) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="REFUSED TO OVERWRITE EXISTING LOCK"):
+        run_stage4_blind(tmp_path, tmp_path, tmp_path, overwrite_lock=False)
+
+    # Matching code_sha256 -> resumes cleanly without rewriting lock
+    lock_p.write_text(json.dumps({"locked": True, "code_sha256": _hash_package_code()}) + "\n", encoding="utf-8")
+    should_write, _ = _check_or_prepare_stage4_lock(tmp_path, overwrite_lock=False)
+    assert should_write is False
+
+    # Explicit overwrite_lock=True -> creates timestamped backup and returns True
+    should_write_ow, _ = _check_or_prepare_stage4_lock(tmp_path, overwrite_lock=True)
+    assert should_write_ow is True
+    assert any(tmp_path.glob("stage4_lock_manifest.backup_*.json"))
+
+    # Verify stale MVTec npz rejection vs legacy VisA npz acceptance
+    from sc203_bplus.datasets_extra import expected_mask_geometry, validate_npz_mask_geometry
+
+    stale_mvtec_p = tmp_path / "mvtec_stale.npz"
+    np.savez(stale_mvtec_p, masks=masks)
+    with np.load(stale_mvtec_p, allow_pickle=False) as z:
+        with pytest.raises(ValueError, match="Stale or untagged MVTec AD cache"):
+            validate_npz_mask_geometry(z, "mvtec_ad", stale_mvtec_p)
+        # Legacy VisA without mask_geometry stays accepted
+        validate_npz_mask_geometry(z, "visa", stale_mvtec_p)
+
+    fresh_mvtec_p = tmp_path / "mvtec_fresh.npz"
+    np.savez(fresh_mvtec_p, masks=masks, valid_loc=valid_loc, mask_geometry=np.asarray(expected_mask_geometry("mvtec_ad")))
+    with np.load(fresh_mvtec_p, allow_pickle=False) as z:
+        validate_npz_mask_geometry(z, "mvtec_ad", fresh_mvtec_p)
+
+    # Verify MVTec checkpoint key invalidates stale pre-fix cache while VisA key stays identical
+    ckpt = AtomicDriveCheckpoint(tmp_path / "ckpt_geom")
+    base_mvtec_key = {"ds": "mvtec_ad", "cat": "bottle", "v": 2}
+    base_visa_key = {"ds": "visa", "cat": "candle", "v": 2}
+    ckpt.save("stage3_s14_v2/mvtec_ad__bottle", base_mvtec_key, {"old": True})
+    ckpt.save("stage3_s14_v2/visa__candle", base_visa_key, {"old": True})
+    assert ckpt.load("stage3_s14_v2/mvtec_ad__bottle", {**base_mvtec_key, "mask_preprocessing": "center-crop"}) is None
+    assert ckpt.load("stage3_s14_v2/visa__candle", base_visa_key) == {"old": True}
+
+    # Verify S/14 summary report uses equal-dataset macro (0.5*MVTec + 0.5*VisA), not unweighted class mean
+    s14_csv = tmp_path / "stage3_s14.csv"
+    s14_csv.write_text(
+        "dataset,category,model,raw_kib,top_used_any,aupro_05_pct,pixel_ap_pct,image_auroc_pct\n"
+        "mvtec_ad,c1,adaptive_int8_full,70.0,0,60.0,50.0,98.0\n"
+        "mvtec_ad,c2,adaptive_int8_full,70.0,0,60.0,50.0,98.0\n"
+        "mvtec_ad,c3,adaptive_int8_full,70.0,0,60.0,50.0,98.0\n"
+        "visa,v1,adaptive_int8_full,80.0,0,80.0,60.0,96.0\n",
+        encoding="utf-8",
+    )
+    _write_stage3_stage4_summary_report(tmp_path, [])
+    rep_txt = (tmp_path / "STAGE3_STAGE4_FINAL_REPORT.md").read_text(encoding="utf-8")
+    # Unweighted mean would be 65.00%, equal-dataset macro = 0.5*(60 + 80) = 70.00%
+    assert "Equal-Dataset Macro" in rep_txt
+    assert "**70.00%**" in rep_txt
+
+    # Odd & non-square center-crop size matches torchvision CenterCrop exact geometry
+    from PIL import Image
+    from sc203_bplus.datasets_extra import _resize_mask_with_fallback
+    from torchvision.transforms.v2 import CenterCrop, InterpolationMode, Resize
+
+    odd_mask = np.zeros((300, 260), dtype=np.uint8)
+    odd_mask[100:180, 90:170] = 255
+    odd_p = tmp_path / "odd_mask.png"
+    Image.fromarray(odd_mask, mode="L").save(odd_p)
+    m_odd, _, _ = _resize_mask_with_fallback(odd_p, (225, 223), preprocessing="center-crop")
+    with Image.open(odd_p) as im_o:
+        tv_res = Resize((round(225 * 8 / 7), round(223 * 8 / 7)), interpolation=InterpolationMode.NEAREST)(im_o.convert("L"))
+        tv_cc = np.asarray(CenterCrop((225, 223))(tv_res)) > 0
+    assert m_odd.shape == (225, 223)
+    assert np.array_equal(m_odd, tv_cc)

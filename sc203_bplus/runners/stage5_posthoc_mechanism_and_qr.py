@@ -45,6 +45,7 @@ from sc203_bplus.datasets_extra import (
     _find_category_dir,
     load_locked_manifest_split,
     load_mvtec_ad2_split,
+    validate_npz_mask_geometry,
 )
 from sc203_bplus.metrics import ExtendedLocalization, evaluate_predictions, paired_image_bootstrap
 from sc203_bplus.subspace_codec import (
@@ -319,10 +320,16 @@ def run_part1_fidelity_bootstrap(drive_out: Path, n_resamples: int = 10_000) -> 
                         ok = False
                         break
                     with np.load(p, allow_pickle=False) as z:
+                        validate_npz_mask_geometry(z, ds, p)
                         if ka not in z or kb not in z:
                             ok = False
                             break
-                        items.append({"category": cat, "masks": z["masks"].astype(bool), "maps_a": z[ka].astype(np.float32), "maps_b": z[kb].astype(np.float32)})
+                        item = {"category": cat, "masks": z["masks"].astype(bool), "maps_a": z[ka].astype(np.float32), "maps_b": z[kb].astype(np.float32)}
+                        if "valid_loc" in z:
+                            item["valid_loc"] = z["valid_loc"].astype(bool)
+                        elif "labels" in z:
+                            item["labels"] = z["labels"].astype(np.int64)
+                        items.append(item)
                 if not ok:
                     break
                 ds_boots[ds] = paired_image_bootstrap(items, n_resamples=n_resamples, fpr_cap=0.05, seed=0)
@@ -357,9 +364,15 @@ def run_part1_fidelity_bootstrap(drive_out: Path, n_resamples: int = 10_000) -> 
                     if not p.is_file():
                         continue
                     with np.load(p, allow_pickle=False) as z:
+                        validate_npz_mask_geometry(z, ds_lbl, p)
                         if ka not in z or kb not in z:
                             continue
-                        items.append({"category": cat, "masks": z["masks"].astype(bool), "maps_a": z[ka].astype(np.float32), "maps_b": z[kb].astype(np.float32)})
+                        item = {"category": cat, "masks": z["masks"].astype(bool), "maps_a": z[ka].astype(np.float32), "maps_b": z[kb].astype(np.float32)}
+                        if "valid_loc" in z:
+                            item["valid_loc"] = z["valid_loc"].astype(bool)
+                        elif "labels" in z:
+                            item["labels"] = z["labels"].astype(np.int64)
+                        items.append(item)
                 if len(items) == len(cats):
                     b = paired_image_bootstrap(items, n_resamples=n_resamples, fpr_cap=0.05, seed=0)
                     lo, hi = b["macro_ci95_low_pp"], b["macro_ci95_high_pp"]
@@ -558,19 +571,22 @@ def run_part3_dev_qr_ablation(
         for cat in DATASET_SOURCES[ds]["categories"]:
             uid = f"stage5_dev_qr/{ds}__{cat}"
             kspec = {"ds": ds, "cat": cat, "v": 1}
+            if pp != "full-frame":
+                kspec["mask_preprocessing"] = pp
             cached = ckpt.load(uid, kspec)
             if cached is not None:
                 rows.extend(cached)
                 continue
             print(f"  [Dev QR] {ds}/{cat}...", flush=True)
-            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds)
+            sp = load_locked_manifest_split(manifests_dir / ds / f"{cat}.json", datasets_dir / ds, preprocessing=pp)
             tmp_mm = Path("/content/tmp_s5_qr") / f"{ds}__{cat}"
             if tmp_mm.exists():
                 shutil.rmtree(tmp_mm, ignore_errors=True)
             bf = extract_single_pass_features(sp["splits"]["build"]["paths"], encoder, device, pp, batch_size=4, include_v1_v2=False, memmap_dir=tmp_mm / "build")
             tf = extract_single_pass_features(sp["splits"]["test"]["paths"], encoder, device, pp, batch_size=4, include_v1_v2=False, memmap_dir=tmp_mm / "test")
             sps = [fit_pca_spectrum(bf["sub_392"], device=device), fit_pca_spectrum(bf["sub_784"], device=device)]
-            ev = ExtendedLocalization(sp["masks"]).on_device(device)
+            vloc = sp["valid_loc"]
+            ev = ExtendedLocalization(sp["masks"][vloc] if not vloc.all() else sp["masks"]).on_device(device)
             cat_rows = []
             for qtag, qcfg in qr_specs:
                 e = encode_class_bank(sps, qcfg)
@@ -757,14 +773,18 @@ def main() -> None:
     ap.add_argument("--datasets-dir", type=Path, default=Path("/content/datasets"))
     ap.add_argument("--manifests-dir", type=Path, default=Path("/content/work/manifests"))
     ap.add_argument("--bootstrap", type=int, default=10_000)
+    ap.add_argument("--part1-only", action="store_true", help="Only refresh Part 1 post-hoc fidelity bootstrap (0s GPU)")
     ap.add_argument("--qr-dev", action="store_true", help="Also run QR ablation on Dev MVTec AD (15) + VisA (12)")
     args = ap.parse_args()
 
-    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-    ckpt = AtomicDriveCheckpoint(args.drive_out / "checkpoints")
-
     # Part 1: Post-hoc Fidelity Bootstrap CIs (0s GPU)
     fid_boots = run_part1_fidelity_bootstrap(args.drive_out, n_resamples=args.bootstrap)
+    if args.part1_only:
+        print("[STAGE 5 PART 1 COMPLETE]", flush=True)
+        return
+
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    ckpt = AtomicDriveCheckpoint(args.drive_out / "checkpoints")
 
     # Part 2: AD 2 Exact 3-Quantity Mechanism Decomposition + AD 2 QR Ablation
     from sc203_bplus.features import load_dinov2_encoder
@@ -777,6 +797,17 @@ def main() -> None:
     if args.qr_dev:
         dev_qr = run_part3_dev_qr_ablation(args.drive_out, args.datasets_dir, args.manifests_dir, encoder, device, ckpt)
         qr_rows.extend(dev_qr)
+    else:
+        existing_qr = args.drive_out / "posthoc_qr_ablation.csv"
+        if existing_qr.is_file():
+            with existing_qr.open("r", encoding="utf-8") as f:
+                prev_non_ad2 = [r for r in csv.DictReader(f) if r.get("dataset") != "mvtec_ad2"]
+            if prev_non_ad2:
+                print(
+                    f"[WARNING] Existing {existing_qr.name} had {len(prev_non_ad2)} non-AD2 rows that are omitted "
+                    "because --qr-dev was not passed.",
+                    flush=True,
+                )
 
     _write_csv(args.drive_out / "posthoc_qr_ablation.csv", qr_rows)
     write_summary_report(args.drive_out, fid_boots, mech_rows, qr_rows)

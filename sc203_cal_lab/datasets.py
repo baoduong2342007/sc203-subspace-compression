@@ -32,6 +32,33 @@ DATASET_SOURCES = {
     },
 }
 
+MASK_GEOMETRY_BY_PREPROCESSING = {
+    "full-frame": "full-frame-v1",
+    "center-crop": "center-crop-v1",
+}
+
+
+def expected_mask_geometry(dataset: str) -> str:
+    """Return canonical mask geometry tag for a dataset (e.g. 'center-crop-v1' for mvtec_ad)."""
+    pp = DATASET_SOURCES[dataset]["preprocessing"] if dataset in DATASET_SOURCES else "full-frame"
+    return MASK_GEOMETRY_BY_PREPROCESSING[pp]
+
+
+def validate_npz_mask_geometry(z, dataset: str, path: Path) -> None:
+    """Reject stale pre-patch MVTec AD `.npz` caches while keeping legacy full-frame VisA caches valid."""
+    expected = expected_mask_geometry(dataset)
+    actual = str(z["mask_geometry"].item()) if "mask_geometry" in z else None
+    if expected == "center-crop-v1":
+        if actual != expected:
+            raise ValueError(
+                f"Stale or untagged MVTec AD cache {path}: mask_geometry={actual!r}, expected {expected!r}. "
+                "Re-run Tier 2 for MVTec AD (with patched center-crop masks) before running bootstrap/R5."
+            )
+    elif actual is not None and actual != expected:
+        raise ValueError(
+            f"Unexpected mask_geometry in {path} for {dataset}: got {actual!r}, expected {expected!r}."
+        )
+
 
 def file_sha256(path: Path) -> str:
     with path.open("rb") as f:
@@ -131,19 +158,47 @@ def ensure_dataset(
     return ds_dir
 
 
-def _resize_mask_with_fallback(mask_path: Path, size_hw: tuple[int, int]) -> tuple[np.ndarray, float]:
-    """Load binary mask, resize with NEAREST + tiny-defect coverage fallback, matching SC203."""
-    h, w = size_hw
+def _resize_mask_with_fallback(
+    mask_path: Path,
+    size_hw: tuple[int, int],
+    *,
+    preprocessing: str = "full-frame",
+) -> tuple[np.ndarray, float, bool]:
+    """Load binary mask, apply exact image spatial geometry + pre-crop tiny-defect fallback.
+
+    Matches `sc203_bplus/datasets_extra.py`: for `center-crop`, resizes to `round(size * 8/7)`,
+    runs tiny-defect coverage fallback in that pre-crop frame, and ONLY THEN applies CenterCrop
+    so out-of-crop border defects remain empty instead of being resurrected inside the crop.
+    """
+    if preprocessing not in ("full-frame", "center-crop"):
+        raise ValueError(f"Unknown preprocessing: {preprocessing}")
+    h, w = int(size_hw[0]), int(size_hw[1])
     with Image.open(mask_path) as m_img:
-        raw_arr = np.asarray(m_img.convert("L")) > 0
+        gray = m_img.convert("L")
+        raw_arr = np.asarray(gray) > 0
         orig_frac = float(raw_arr.mean())
-        resized = np.asarray(m_img.convert("L").resize((w, h), Image.Resampling.NEAREST)) > 0
-    if raw_arr.any() and not resized.any():
-        pixels = np.zeros((h, w), dtype=bool)
-        ys, xs = np.nonzero(raw_arr)
-        pixels[ys * h // raw_arr.shape[0], xs * w // raw_arr.shape[1]] = True
-        resized = pixels
-    return resized, orig_frac
+        if preprocessing == "full-frame":
+            resized = np.asarray(gray.resize((w, h), Image.Resampling.NEAREST)) > 0
+            if raw_arr.any() and not resized.any():
+                pixels = np.zeros((h, w), dtype=bool)
+                ys, xs = np.nonzero(raw_arr)
+                pixels[ys * h // raw_arr.shape[0], xs * w // raw_arr.shape[1]] = True
+                resized = pixels
+            return resized, orig_frac, False
+
+        res_h = round(h * 8 / 7)
+        res_w = round(w * 8 / 7)
+        resized_pre = np.asarray(gray.resize((res_w, res_h), Image.Resampling.NEAREST)) > 0
+        if raw_arr.any() and not resized_pre.any():
+            pixels = np.zeros((res_h, res_w), dtype=bool)
+            ys, xs = np.nonzero(raw_arr)
+            pixels[ys * res_h // raw_arr.shape[0], xs * res_w // raw_arr.shape[1]] = True
+            resized_pre = pixels
+        top = int(round((res_h - h) / 2.0))
+        left = int(round((res_w - w) / 2.0))
+        cropped = np.ascontiguousarray(resized_pre[top : top + h, left : left + w])
+        clipped = bool(int(resized_pre.sum()) > int(cropped.sum()))
+        return cropped, orig_frac, clipped
 
 
 def load_locked_manifest_split(
@@ -151,12 +206,20 @@ def load_locked_manifest_split(
     raw_root: Path,
     *,
     mask_size: tuple[int, int] = (224, 224),
+    preprocessing: str | None = None,
 ) -> dict:
     """Load locked SC203 manifest preserving exact SHA-256 and build/calibration/test splits."""
     doc = json.loads(manifest_path.read_text(encoding="utf-8"))
     fingerprint = sha256(manifest_path.read_bytes()).hexdigest()
     records = doc["records"]
     ds_name = str(doc.get("dataset", "unknown"))
+    pp = (
+        preprocessing
+        if preprocessing is not None
+        else (DATASET_SOURCES[ds_name]["preprocessing"] if ds_name in DATASET_SOURCES else "full-frame")
+    )
+    if pp not in ("full-frame", "center-crop"):
+        raise ValueError(f"Unknown preprocessing: {pp}")
 
     # Build a fast path resolver cache for nested extracted roots
     nested_root: Path | None = None
@@ -197,21 +260,45 @@ def load_locked_manifest_split(
     labels = np.asarray([int(r.get("label", 0)) for r in test_recs], dtype=np.int64)
     masks = np.zeros((len(test_recs), mask_size[0], mask_size[1]), dtype=bool)
     orig_mask_paths: list[Path | None] = [None] * len(test_recs)
+    n_defect_with_mask = 0
+    n_defect_missing_mask = 0
+    n_emptied_by_crop = 0
+    n_clipped_by_crop = 0
 
     for idx, r in enumerate(test_recs):
-        if labels[idx] == 1 and r.get("mask"):
-            mp = _resolve(r["mask"])
-            orig_mask_paths[idx] = mp
-            masks[idx], _ = _resize_mask_with_fallback(mp, mask_size)
+        if labels[idx] == 1:
+            if r.get("mask"):
+                mp = _resolve(r["mask"])
+                orig_mask_paths[idx] = mp
+                m_arr, orig_frac, clipped = _resize_mask_with_fallback(mp, mask_size, preprocessing=pp)
+                masks[idx] = m_arr
+                n_defect_with_mask += 1
+                if clipped:
+                    n_clipped_by_crop += 1
+                if orig_frac > 0.0 and not m_arr.any():
+                    n_emptied_by_crop += 1
+            else:
+                n_defect_missing_mask += 1
+
+    valid_loc = ~((labels == 1) & (~masks.reshape(len(labels), -1).any(axis=1)))
 
     return {
         "dataset": ds_name,
         "category": str(doc["category"]),
-        "preprocessing": DATASET_SOURCES[ds_name]["preprocessing"] if ds_name in DATASET_SOURCES else "full-frame",
+        "preprocessing": pp,
+        "mask_geometry": MASK_GEOMETRY_BY_PREPROCESSING[pp],
         "manifest_sha256": fingerprint,
         "splits": splits,
         "labels": labels,
         "masks": masks,
+        "valid_loc": valid_loc,
+        "mask_crop_audit": {
+            "preprocessing": pp,
+            "n_defect_with_mask": n_defect_with_mask,
+            "n_defect_missing_mask": n_defect_missing_mask,
+            "n_clipped_by_crop": n_clipped_by_crop,
+            "n_emptied_by_crop": n_emptied_by_crop,
+        },
         "orig_mask_paths": orig_mask_paths,
     }
 

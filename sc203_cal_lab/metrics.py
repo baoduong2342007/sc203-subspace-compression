@@ -214,14 +214,28 @@ def evaluate_predictions(
         raise ValueError("Non-finite anomaly scores or maps detected")
 
     img_m = binary_image_metrics(labels, scores_np)
-    ev = evaluator if evaluator is not None else ExtendedLocalization(masks).on_device(device)
-    loc = ev.evaluate_device(maps_t, include_pixel_metrics=True)
+    labels_arr = np.asarray(labels, dtype=np.int64).ravel()
+    valid_loc = ~((labels_arr == 1) & (~masks.reshape(len(labels_arr), -1).any(axis=1)))
+    if not valid_loc.all():
+        valid_masks = masks[valid_loc]
+        if evaluator is not None and evaluator.masks.shape == valid_masks.shape and np.array_equal(evaluator.masks, valid_masks):
+            ev = evaluator
+        else:
+            ev = ExtendedLocalization(valid_masks).on_device(device)
+        loc = ev.evaluate_device(maps_t[torch.as_tensor(valid_loc, device=maps_t.device)], include_pixel_metrics=True)
+    else:
+        if evaluator is not None and evaluator.masks.shape == masks.shape and np.array_equal(evaluator.masks, masks):
+            ev = evaluator
+        else:
+            ev = ExtendedLocalization(masks).on_device(device)
+        loc = ev.evaluate_device(maps_t, include_pixel_metrics=True)
     return {
         **img_m,
         **loc,
         "n_test_images": int(len(labels)),
-        "n_test_good": int((np.asarray(labels) == 0).sum()),
-        "n_test_bad": int((np.asarray(labels) == 1).sum()),
+        "n_test_good": int((labels_arr == 0).sum()),
+        "n_test_bad": int((labels_arr == 1).sum()),
+        "n_valid_loc_images": int(valid_loc.sum()),
         "all_finite": 1,
     }
 
@@ -307,18 +321,29 @@ def _precompute_per_image_curves(
     masks: np.ndarray,
     maps: np.ndarray,
     *,
+    valid_loc: np.ndarray | None = None,
     fpr_cap: float = 0.05,
     small_area_frac: float = 0.005,
     n_bins: int = 384,
 ) -> dict[str, np.ndarray]:
-    """Precompute per-image cumulative curves on a dense multi-zone threshold grid for exact fast bootstrap."""
+    """Precompute per-image cumulative curves on a dense multi-zone threshold grid for exact fast bootstrap.
+
+    When `valid_loc` is supplied, defective images with empty masks (`valid_loc[i] == False`) are
+    excluded from both threshold estimation and per-image background/foreground tallies so pixel
+    localization matches `evaluate_predictions` while remaining paired with image-level weights.
+    """
     masks_b = np.asarray(masks, dtype=bool)
     maps_f = np.asarray(maps, dtype=np.float64)
     n_imgs, h, w = masks_b.shape
     img_pixels = float(h * w)
+    vloc = np.ones(n_imgs, dtype=bool) if valid_loc is None else np.asarray(valid_loc, dtype=bool).ravel()
+    if vloc.shape[0] != n_imgs:
+        raise ValueError(f"valid_loc length mismatch: {vloc.shape[0]} vs {n_imgs}")
 
-    bg_flat = maps_f[~masks_b]
-    fg_flat = maps_f[masks_b]
+    valid_masks = masks_b[vloc]
+    valid_maps = maps_f[vloc]
+    bg_flat = valid_maps[~valid_masks]
+    fg_flat = valid_maps[valid_masks]
     if bg_flat.size == 0 or fg_flat.size == 0:
         raise ValueError("Bootstrap requires both foreground and background pixels")
 
@@ -334,7 +359,7 @@ def _precompute_per_image_curves(
     thresholds = np.concatenate([
         np.quantile(bg_flat, bg_q),
         np.quantile(fg_flat, fg_q),
-        [float(maps_f.max()), float(maps_f.min())],
+        [float(valid_maps.max()), float(valid_maps.min())],
     ])
     thresholds = np.unique(thresholds)[::-1]
     t_len = len(thresholds)
@@ -349,6 +374,8 @@ def _precompute_per_image_curves(
     rc_small = np.zeros(n_imgs, dtype=np.float64)
 
     for i in range(n_imgs):
+        if not vloc[i]:
+            continue
         m_i = masks_b[i]
         s_i = maps_f[i]
         bg_v = s_i[~m_i]
@@ -532,8 +559,9 @@ def paired_stratified_image_bootstrap(
             p_b = np.full(bad_idx.size, 1.0 / bad_idx.size, dtype=np.float64)
             weights[:, bad_idx] = rng.multinomial(bad_idx.size, p_b, size=n_resamples)
 
-        cur_a = _precompute_per_image_curves(masks, item["maps_a"], fpr_cap=fpr_cap, n_bins=n_bins)
-        cur_b = _precompute_per_image_curves(masks, item["maps_b"], fpr_cap=fpr_cap, n_bins=n_bins)
+        valid_loc = ~((labels == 1) & (~masks.reshape(n_imgs, -1).any(axis=1)))
+        cur_a = _precompute_per_image_curves(masks, item["maps_a"], valid_loc=valid_loc, fpr_cap=fpr_cap, n_bins=n_bins)
+        cur_b = _precompute_per_image_curves(masks, item["maps_b"], valid_loc=valid_loc, fpr_cap=fpr_cap, n_bins=n_bins)
         pro_a, sm_a, ap_a = _batch_pro_and_ap(cur_a, weights, fpr_cap=fpr_cap)
         pro_b, sm_b, ap_b = _batch_pro_and_ap(cur_b, weights, fpr_cap=fpr_cap)
         auc_a, fpr95_a = _batch_image_metrics_weighted(labels, item["scores_a"], weights)
