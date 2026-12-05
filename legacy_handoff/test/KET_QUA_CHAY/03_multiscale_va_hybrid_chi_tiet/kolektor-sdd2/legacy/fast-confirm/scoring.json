@@ -1,0 +1,41 @@
+{
+  "candidate": "decoded",
+  "results": [
+    {
+      "category": "kolektor",
+      "mode": "previous",
+      "exact": true,
+      "p50_ms": 4.269700002623722,
+      "p95_ms": 6.749914995816653,
+      "resident_bytes": 348672,
+      "score_peak_bytes": 4627968
+    },
+    {
+      "category": "kolektor",
+      "mode": "norms",
+      "exact": true,
+      "p50_ms": 4.1242999977839645,
+      "p95_ms": 13.926510001692805,
+      "resident_bytes": 354304,
+      "score_peak_bytes": 4631552
+    },
+    {
+      "category": "kolektor",
+      "mode": "decoded",
+      "exact": true,
+      "p50_ms": 4.285900002287235,
+      "p95_ms": 5.752530004247092,
+      "resident_bytes": 2956800,
+      "score_peak_bytes": 6185472
+    },
+    {
+      "category": "kolektor",
+      "mode": "tiled",
+      "exact": false,
+      "p50_ms": 5.323449997376883,
+      "p95_ms": 7.424565001565493,
+      "resident_bytes": 354304,
+      "score_peak_bytes": 3024896
+    }
+  ]
+}

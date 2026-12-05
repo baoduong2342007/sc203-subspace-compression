@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "protocol_sha256": "d4d439052ba586dbb8dd88e87d7568a7342219d5456d73cc3ebfe2248f9c3bd1",
+  "gpu_name": "NVIDIA L4",
+  "vram_gib": 22.03,
+  "mvtec_dir": "/content/datasets/mvtec_ad",
+  "visa_dir": "/content/datasets/visa",
+  "dev_manifests_verified": 27
+}

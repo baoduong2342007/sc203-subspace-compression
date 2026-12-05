@@ -1,0 +1,50 @@
+{
+  "dataset": "KolektorSDD2",
+  "category": "kolektor",
+  "synthetic": false,
+  "feature_signature": "58a8953611689a1429b9ec3d863f226e72d2f72f8dfccde7d936effa5a37db3b",
+  "extractor": {
+    "extractor_version": 1,
+    "backbone": "resnet18",
+    "weights": "IMAGENET1K_V1",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "resize_short_edge": 224,
+    "center_crop": 224,
+    "normalization": "ImageNet mean/std",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "local_pool": "avg3-stride1-pad1",
+    "fusion": "bilinear-layer3-to-layer2-then-concat",
+    "random_weight_seed": null
+  },
+  "manifest_sha256": "5075a5757a5db1bebfff03f71c288880714d16d93c5f4d7367c2f6ee0e7d13b1",
+  "benchmark_eligible_weights": true,
+  "seconds": 15.375176900000952,
+  "device": "cuda:0",
+  "batch_size": 8,
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 24,
+    "git_commit": null,
+    "versions": {
+      "numpy": "1.26.4",
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "Pillow": "13.0.0",
+      "patchcore-memory-allocation": "0.1.0"
+    },
+    "numpy": "1.26.4",
+    "thread_environment": {
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "memory_note": "Caches are accumulated per split in RAM; not an out-of-core extractor"
+}

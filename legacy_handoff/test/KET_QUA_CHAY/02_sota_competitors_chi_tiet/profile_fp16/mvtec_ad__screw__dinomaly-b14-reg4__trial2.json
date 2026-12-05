@@ -1,0 +1,22 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "screw",
+  "model": "dinomaly-b14-reg4",
+  "precision": "fp16",
+  "trial": 2,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 245595149,
+  "encoder_vram_bytes": 173164032,
+  "head_or_bank_vram_bytes": 122781696,
+  "fwd_p50_ms": 18.751600058749318,
+  "fwd_p95_ms": 19.118955038720742,
+  "fwd_mean_ms": 18.6823120014742,
+  "fwd_throughput_ips": 53.526565658527225,
+  "fwd_vram_peak_bytes": 376295424,
+  "e2e_p50_ms": 34.192549996078014,
+  "e2e_p95_ms": 36.05606002965942,
+  "e2e_mean_ms": 34.33972199680284,
+  "e2e_throughput_ips": 29.12079486529052,
+  "infer_vram_peak_bytes": 377217536,
+  "infer_rss_peak_bytes": 1603895296
+}

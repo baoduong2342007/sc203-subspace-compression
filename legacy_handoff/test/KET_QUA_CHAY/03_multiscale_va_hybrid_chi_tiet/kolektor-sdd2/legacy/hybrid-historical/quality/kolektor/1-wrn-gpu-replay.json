@@ -1,0 +1,1 @@
+{"category": "kolektor", "seed": 1, "method": "wrn-gpu-replay", "images": 1004, "manifest_sha256": "5075a5757a5db1bebfff03f71c288880714d16d93c5f4d7367c2f6ee0e7d13b1", "artifact_bytes": 346969, "image_auroc": 0.9499999999999975, "aupro_05": 0.8551680995530837, "aupro_30": 0.9336566474994884, "small_aupro_05": 0.8146183769179673, "regions": 120, "small_regions": 30}

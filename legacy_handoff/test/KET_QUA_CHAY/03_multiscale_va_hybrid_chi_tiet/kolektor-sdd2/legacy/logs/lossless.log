@@ -1,0 +1,27 @@
+Compressed and reconstructed kolektor across 5 seeds
+{
+  "codec": "lzma-planes3",
+  "formats": {
+    "original": {
+      "mean_bytes": 350742.0,
+      "median_load_ms": 0.7298999989870936
+    },
+    "deflate-int4": {
+      "mean_bytes": 233764.8,
+      "median_load_ms": 2.7630999975372106
+    },
+    "lzma-int4": {
+      "mean_bytes": 211986.4,
+      "median_load_ms": 14.734000003954861
+    },
+    "deflate-planes3": {
+      "mean_bytes": 207654.0,
+      "median_load_ms": 4.635900004359428
+    },
+    "lzma-planes3": {
+      "mean_bytes": 196441.2,
+      "median_load_ms": 16.315399996528868
+    }
+  }
+}
+Verified exact predictions for kolektor across 5 seeds

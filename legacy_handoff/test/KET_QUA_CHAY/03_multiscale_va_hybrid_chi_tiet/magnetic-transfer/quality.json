@@ -1,0 +1,360 @@
+{
+  "manifest_sha256": "d2354d695a5b39f783e98bdd1d27c8a328a2d94a4f6708b9dcfe2aa9bbd6f553",
+  "build_images": 610,
+  "calibration_images": 152,
+  "test_images": 582,
+  "defective": 392,
+  "localization_images": 578,
+  "empty_mask_paths": [
+    "MT_Uneven/Imgs/exp3_num_45042.jpg",
+    "MT_Uneven/Imgs/exp4_num_124690.jpg",
+    "MT_Uneven/Imgs/exp4_num_352527.jpg",
+    "MT_Uneven/Imgs/exp4_num_45057.jpg"
+  ],
+  "build_measurements": {
+    "build": {
+      "rss_start_bytes": 755781632,
+      "vram_start_bytes": 53357568,
+      "vram_peak_bytes": 229549056,
+      "vram_reserved_peak_bytes": 478150656,
+      "seconds": 6.585559699997248,
+      "rss_peak_bytes": 2264391680
+    },
+    "clustering": [
+      {
+        "head": "coarse",
+        "centers": 512,
+        "fitter": "ema",
+        "patches": 32768,
+        "rss_start_bytes": 1974165504,
+        "vram_start_bytes": 221562880,
+        "vram_peak_bytes": 234496512,
+        "vram_reserved_peak_bytes": 478150656,
+        "seconds": 0.16113770000083605,
+        "rss_peak_bytes": 2176438272
+      },
+      {
+        "head": "coarse",
+        "centers": 512,
+        "fitter": "lloyd",
+        "patches": 32768,
+        "rss_start_bytes": 2216689664,
+        "vram_start_bytes": 222746624,
+        "vram_peak_bytes": 229083648,
+        "vram_reserved_peak_bytes": 478150656,
+        "seconds": 0.07701739999902202,
+        "rss_peak_bytes": 2216714240
+      },
+      {
+        "head": "coarse",
+        "centers": 128,
+        "fitter": "ema",
+        "patches": 32768,
+        "rss_start_bytes": 2217537536,
+        "vram_start_bytes": 222881792,
+        "vram_peak_bytes": 232666624,
+        "vram_reserved_peak_bytes": 478150656,
+        "seconds": 0.07056510000256822,
+        "rss_peak_bytes": 2242781184
+      },
+      {
+        "head": "deep",
+        "centers": 256,
+        "fitter": "ema",
+        "patches": 16384,
+        "rss_start_bytes": 2245414912,
+        "vram_start_bytes": 222551040,
+        "vram_peak_bytes": 228234240,
+        "vram_reserved_peak_bytes": 478150656,
+        "seconds": 0.04592560000310186,
+        "rss_peak_bytes": 2245476352
+      },
+      {
+        "head": "fine",
+        "centers": 128,
+        "fitter": "ema",
+        "patches": 8192,
+        "rss_start_bytes": 2245464064,
+        "vram_start_bytes": 223861760,
+        "vram_peak_bytes": 228691456,
+        "vram_reserved_peak_bytes": 478150656,
+        "seconds": 0.04298870000638999,
+        "rss_peak_bytes": 2245496832
+      },
+      {
+        "head": "mid",
+        "centers": 256,
+        "fitter": "ema",
+        "patches": 16384,
+        "rss_start_bytes": 2245484544,
+        "vram_start_bytes": 223865856,
+        "vram_peak_bytes": 229549056,
+        "vram_reserved_peak_bytes": 478150656,
+        "seconds": 0.049348500004271045,
+        "rss_peak_bytes": 2245505024
+      }
+    ]
+  },
+  "results": [
+    {
+      "model": "wrn-fp32-740",
+      "bank_bytes": 899388,
+      "image_auroc": 0.8877013963480067,
+      "aupro_05": 0.4580829098162272,
+      "aupro_30": 0.6666868943084568,
+      "small_aupro_05": 0.3299085452238304,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "uint4-32k-cal",
+      "bank_bytes": 157889,
+      "image_auroc": 0.8886009667024645,
+      "aupro_05": 0.46033094645151384,
+      "aupro_30": 0.668805196301228,
+      "small_aupro_05": 0.3338874895354992,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "robust-11",
+      "bank_bytes": 115128,
+      "image_auroc": 0.8406686358753972,
+      "aupro_05": 0.42462622032103753,
+      "aupro_30": 0.6440670793599822,
+      "small_aupro_05": 0.2600907483542895,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "dual-fusion25",
+      "bank_bytes": 332649,
+      "image_auroc": 0.8886009667024645,
+      "aupro_05": 0.4816816940589194,
+      "aupro_30": 0.6921037773938294,
+      "small_aupro_05": 0.3402316602573019,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "dino-deep",
+      "bank_bytes": 161891,
+      "image_auroc": 0.9360499462943007,
+      "aupro_05": 0.4663451304687398,
+      "aupro_30": 0.7308160772689299,
+      "small_aupro_05": 0.4275150576581452,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "dino-two",
+      "bank_bytes": 320780,
+      "image_auroc": 0.9466568206229794,
+      "aupro_05": 0.5019665969099933,
+      "aupro_30": 0.7552873297760336,
+      "small_aupro_05": 0.4241923306717843,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "hybrid-compact-mid",
+      "bank_bytes": 335008,
+      "image_auroc": 0.9277658431793705,
+      "aupro_05": 0.5315170784854519,
+      "aupro_30": 0.74877271158077,
+      "small_aupro_05": 0.3777402120381349,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "hybrid-compact-deep",
+      "bank_bytes": 338117,
+      "image_auroc": 0.9360499462943007,
+      "aupro_05": 0.5539047543340214,
+      "aupro_30": 0.770490859684241,
+      "small_aupro_05": 0.45415648808199743,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "hybrid25",
+      "bank_bytes": 497739,
+      "image_auroc": 0.9453678839956968,
+      "aupro_05": 0.5476582493690716,
+      "aupro_30": 0.7596554941994973,
+      "small_aupro_05": 0.4378012807454361,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "hybrid-agreement",
+      "bank_bytes": 654956,
+      "image_auroc": 0.9523764769065454,
+      "aupro_05": 0.5655204229814476,
+      "aupro_30": 0.7843741897571027,
+      "small_aupro_05": 0.46153091425388104,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "hybrid-agreement-compact",
+      "bank_bytes": 587567,
+      "image_auroc": 0.9523764769065454,
+      "aupro_05": 0.5655204229814476,
+      "aupro_30": 0.7843741897571027,
+      "small_aupro_05": 0.46153091425388104,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "coreset-coarse",
+      "bank_bytes": 546674,
+      "image_auroc": 0.9529403866809815,
+      "aupro_05": 0.5655204229814476,
+      "aupro_30": 0.7843741897571027,
+      "small_aupro_05": 0.46153091425388104,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "lloyd-coarse",
+      "bank_bytes": 520279,
+      "image_auroc": 0.9467776584317871,
+      "aupro_05": 0.5655204229814476,
+      "aupro_30": 0.7843741897571027,
+      "small_aupro_05": 0.46153091425388104,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "emeans-coarse",
+      "bank_bytes": 520394,
+      "image_auroc": 0.9468716433941932,
+      "aupro_05": 0.5655204229814476,
+      "aupro_30": 0.7843741897571027,
+      "small_aupro_05": 0.46153091425388104,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-coarse",
+      "bank_bytes": 541750,
+      "image_auroc": 0.9494092373791555,
+      "aupro_05": 0.5655204229814476,
+      "aupro_30": 0.7843741897571027,
+      "small_aupro_05": 0.46153091425388104,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-coarse-wide",
+      "bank_bytes": 576106,
+      "image_auroc": 0.9506713211600363,
+      "aupro_05": 0.5655204229814476,
+      "aupro_30": 0.7843741897571027,
+      "small_aupro_05": 0.46153091425388104,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-wrn",
+      "bank_bytes": 493273,
+      "image_auroc": 0.9494092373791555,
+      "aupro_05": 0.5726123121407481,
+      "aupro_30": 0.796352874026449,
+      "small_aupro_05": 0.4750111717988169,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-dino",
+      "bank_bytes": 503762,
+      "image_auroc": 0.9454618689581029,
+      "aupro_05": 0.5666055040989072,
+      "aupro_30": 0.7916613530005646,
+      "small_aupro_05": 0.4408761160306651,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-all",
+      "bank_bytes": 409468,
+      "image_auroc": 0.9425349087003156,
+      "aupro_05": 0.5703534409015593,
+      "aupro_30": 0.8001908634521864,
+      "small_aupro_05": 0.44896605705676246,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-fine",
+      "bank_bytes": 539090,
+      "image_auroc": 0.9523764769065454,
+      "aupro_05": 0.5726123121407481,
+      "aupro_30": 0.796352874026449,
+      "small_aupro_05": 0.4750111717988169,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-coarse-dino",
+      "bank_bytes": 457945,
+      "image_auroc": 0.9425349087003156,
+      "aupro_05": 0.5666055040989072,
+      "aupro_30": 0.7916613530005646,
+      "small_aupro_05": 0.4408761160306651,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "mix-fine-dino",
+      "bank_bytes": 455285,
+      "image_auroc": 0.9454618689581029,
+      "aupro_05": 0.5703534409015593,
+      "aupro_30": 0.8001908634521864,
+      "small_aupro_05": 0.44896605705676246,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "fine-context",
+      "bank_bytes": 587708,
+      "image_auroc": 0.9493152524167495,
+      "aupro_05": 0.5614824695926087,
+      "aupro_30": 0.778379771349612,
+      "small_aupro_05": 0.4440395954393457,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "fine-context-packed",
+      "bank_bytes": 587738,
+      "image_auroc": 0.9493152524167495,
+      "aupro_05": 0.5614824695926087,
+      "aupro_30": 0.778379771349612,
+      "small_aupro_05": 0.4440395954393457,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "coreset-coarse-dino-consensus",
+      "bank_bytes": 546817,
+      "image_auroc": 0.9535982814178235,
+      "aupro_05": 0.564023835835088,
+      "aupro_30": 0.7822347911534012,
+      "small_aupro_05": 0.4542575307469702,
+      "regions": 593,
+      "small_regions": 149
+    },
+    {
+      "model": "compact-subspace-residual",
+      "bank_bytes": 623583,
+      "image_auroc": 0.9497180451127752,
+      "aupro_05": 0.571585323782078,
+      "aupro_30": 0.7898979409500905,
+      "small_aupro_05": 0.46765066093083996,
+      "regions": 593,
+      "small_regions": 149
+    }
+  ]
+}

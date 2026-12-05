@@ -1,0 +1,211 @@
+[
+  {
+    "pair": "H1_adaptive_int8_vs_top_int8_full",
+    "key_a": "h1__adaptive_int8",
+    "key_b": "h1__top_int8",
+    "dev_delta_pp": -0.002366357525383009,
+    "dev_ci95_low_pp": -0.014552345691889191,
+    "dev_ci95_high_pp": 0.00916810811347759,
+    "verdict_050pp": "EQUIVALENT (within +-0.50 pp)",
+    "mvtec_delta_pp": -0.008168233512490238,
+    "mvtec_ci95": [
+      -0.026591883599797278,
+      0.007687191720331703
+    ],
+    "visa_delta_pp": 0.0034355184617242194,
+    "visa_ci95": [
+      -0.012630422682687395,
+      0.01991247975378535
+    ]
+  },
+  {
+    "pair": "H1_adaptive_int8_vs_top_fp16_full",
+    "key_a": "h1__adaptive_int8",
+    "key_b": "h1__top_fp16",
+    "dev_delta_pp": -0.007690413438418201,
+    "dev_ci95_low_pp": -0.016566887543296424,
+    "dev_ci95_high_pp": 0.0013090725433048886,
+    "verdict_050pp": "EQUIVALENT (within +-0.50 pp)",
+    "mvtec_delta_pp": -0.014084204877393603,
+    "mvtec_ci95": [
+      -0.028638281725339387,
+      0.0006741277948972504
+    ],
+    "visa_delta_pp": -0.001296621999442803,
+    "visa_ci95": [
+      -0.012039571423589612,
+      0.00919342203564459
+    ]
+  },
+  {
+    "pair": "H4_dct_int4_vs_top_fp16_full",
+    "key_a": "h4__adaptive_int4_dct_full",
+    "key_b": "h1__top_fp16",
+    "dev_delta_pp": -0.4389663829712712,
+    "dev_ci95_low_pp": -0.5789223533671175,
+    "dev_ci95_high_pp": -0.21456672895725623,
+    "verdict_050pp": "INCONCLUSIVE",
+    "mvtec_delta_pp": -0.3946281058051002,
+    "mvtec_ci95": [
+      -0.5155281605262947,
+      -0.24952908519997014
+    ],
+    "visa_delta_pp": -0.4833046601374423,
+    "visa_ci95": [
+      -0.7196034213236862,
+      -0.05372267031519288
+    ]
+  },
+  {
+    "pair": "H4_dct_int4_vs_raw_int4_full",
+    "key_a": "h4__adaptive_int4_dct_full",
+    "key_b": "h4__adaptive_int4_raw_full",
+    "dev_delta_pp": 1.0063647658245203,
+    "dev_ci95_low_pp": 0.6609713005144774,
+    "dev_ci95_high_pp": 1.2777881213011217,
+    "verdict_050pp": "WIN (> +0.50 pp)",
+    "mvtec_delta_pp": 0.9111836572544253,
+    "mvtec_ci95": [
+      0.6433504205106164,
+      1.1313827263364622
+    ],
+    "visa_delta_pp": 1.1015458743946152,
+    "visa_ci95": [
+      0.45770653866742633,
+      1.5848860713731703
+    ]
+  },
+  {
+    "pair": "H4_dct_int4_vs_adaptive_int8_full",
+    "key_a": "h4__adaptive_int4_dct_full",
+    "key_b": "h1__adaptive_int8",
+    "dev_delta_pp": -0.43127596953285313,
+    "dev_ci95_low_pp": -0.5708692713913052,
+    "dev_ci95_high_pp": -0.2076264508646635,
+    "verdict_050pp": "INCONCLUSIVE",
+    "mvtec_delta_pp": -0.3805439009277066,
+    "mvtec_ci95": [
+      -0.5026289947444156,
+      -0.2349987294172652
+    ],
+    "visa_delta_pp": -0.4820080381379995,
+    "visa_ci95": [
+      -0.7179898880073216,
+      -0.054798483209458446
+    ]
+  },
+  {
+    "pair": "H2_256k_adaptive_int8_vs_top_int8",
+    "key_a": "h2_256__adaptive_int8",
+    "key_b": "h2_256__top_int8",
+    "dev_delta_pp": 0.9758591461114243,
+    "dev_ci95_low_pp": 0.5629420979807949,
+    "dev_ci95_high_pp": 1.2907035602280492,
+    "verdict_050pp": "WIN (> +0.50 pp)",
+    "mvtec_delta_pp": 1.1749436492083833,
+    "mvtec_ci95": [
+      0.5521189243489646,
+      1.5999680091924215
+    ],
+    "visa_delta_pp": 0.7767746430144655,
+    "visa_ci95": [
+      0.14768842264972043,
+      1.1941807803754878
+    ]
+  },
+  {
+    "pair": "H4_128k_dct_int4_vs_top_int8",
+    "key_a": "h4_128__adaptive_int4_dct",
+    "key_b": "h2_128__top_int8",
+    "dev_delta_pp": 2.4159263770239137,
+    "dev_ci95_low_pp": 2.008479881905511,
+    "dev_ci95_high_pp": 2.781203189981191,
+    "verdict_050pp": "WIN (> +0.50 pp)",
+    "mvtec_delta_pp": 2.0062507255416637,
+    "mvtec_ci95": [
+      1.3492355886736336,
+      2.4791141552265277
+    ],
+    "visa_delta_pp": 2.8256020285061636,
+    "visa_ci95": [
+      2.25187042610393,
+      3.368264689823592
+    ]
+  },
+  {
+    "pair": "H4_128k_dct_int4_vs_raw_int4",
+    "key_a": "h4_128__adaptive_int4_dct",
+    "key_b": "h4_128__adaptive_int4_raw",
+    "dev_delta_pp": 1.4583745454850745,
+    "dev_ci95_low_pp": 1.0528043024711724,
+    "dev_ci95_high_pp": 1.7886519147514228,
+    "verdict_050pp": "WIN (> +0.50 pp)",
+    "mvtec_delta_pp": 1.1403749425709855,
+    "mvtec_ci95": [
+      0.8291475083565863,
+      1.3927534980761946
+    ],
+    "visa_delta_pp": 1.7763741483991637,
+    "visa_ci95": [
+      1.002658807954331,
+      2.361146149211797
+    ]
+  },
+  {
+    "pair": "H4_256k_dct_int4_vs_top_int8",
+    "key_a": "h4_256__adaptive_int4_dct",
+    "key_b": "h2_256__top_int8",
+    "dev_delta_pp": 0.5847533571939515,
+    "dev_ci95_low_pp": 0.28078905239894225,
+    "dev_ci95_high_pp": 0.8299462551584813,
+    "verdict_050pp": "INCONCLUSIVE",
+    "mvtec_delta_pp": 0.6221632872508371,
+    "mvtec_ci95": [
+      0.08158277040228003,
+      0.9906326906955566
+    ],
+    "visa_delta_pp": 0.5473434271370657,
+    "visa_ci95": [
+      0.22618601913674002,
+      0.866254689184266
+    ]
+  },
+  {
+    "pair": "H2_64k_adaptive_int8_vs_top_int8",
+    "key_a": "h2_64__adaptive_int8",
+    "key_b": "h2_64__top_int8",
+    "dev_delta_pp": 4.533266173518836,
+    "dev_ci95_low_pp": 3.670945696708324,
+    "dev_ci95_high_pp": 5.282664039212833,
+    "verdict_050pp": "WIN (> +0.50 pp)",
+    "mvtec_delta_pp": 4.552549642749824,
+    "mvtec_ci95": [
+      3.3571311530397927,
+      5.5911413782087465
+    ],
+    "visa_delta_pp": 4.513982704287849,
+    "visa_ci95": [
+      3.2504924329101375,
+      5.55236146076563
+    ]
+  },
+  {
+    "pair": "H2_512k_adaptive_int8_vs_top_int8",
+    "key_a": "h2_512__adaptive_int8",
+    "key_b": "h2_512__top_int8",
+    "dev_delta_pp": 0.1981561913629129,
+    "dev_ci95_low_pp": -0.057437019771075716,
+    "dev_ci95_high_pp": 0.3878216840686111,
+    "verdict_050pp": "EQUIVALENT (within +-0.50 pp)",
+    "mvtec_delta_pp": 0.4338346062475599,
+    "mvtec_ci95": [
+      -0.012710976438603357,
+      0.7091537039220772
+    ],
+    "visa_delta_pp": -0.03752222352173412,
+    "visa_ci95": [
+      -0.3631650181625602,
+      0.20176977751678446
+    ]
+  }
+]

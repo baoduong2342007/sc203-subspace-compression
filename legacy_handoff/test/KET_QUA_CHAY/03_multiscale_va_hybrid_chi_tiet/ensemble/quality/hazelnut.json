@@ -1,0 +1,192 @@
+{
+  "category": "hazelnut",
+  "fingerprint": "ef62b179cc27bc1c76e79f0984bac83613d2550b9e97e5f38a7075da62f7978c",
+  "test_images": 110,
+  "calibration_images": 78,
+  "build_sample": 48,
+  "methods": {
+    "compact": {
+      "bank_bytes": 591755,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8360052710708734,
+      "aupro_30": 0.9697874065433454,
+      "small_aupro_05": 0.7030811636069285,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "coreset-coarse": {
+      "bank_bytes": 550788,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8360052710708734,
+      "aupro_30": 0.9697874065433454,
+      "small_aupro_05": 0.7030811636069285,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "lloyd-coarse": {
+      "bank_bytes": 538683,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8360052710708734,
+      "aupro_30": 0.9697874065433454,
+      "small_aupro_05": 0.7030811636069285,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "emeans-coarse": {
+      "bank_bytes": 538248,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8360052710708734,
+      "aupro_30": 0.9697874065433454,
+      "small_aupro_05": 0.7030811636069285,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-coarse": {
+      "bank_bytes": 548068,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8360052710708734,
+      "aupro_30": 0.9697874065433454,
+      "small_aupro_05": 0.7030811636069285,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-coarse-wide": {
+      "bank_bytes": 582856,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8360052710708734,
+      "aupro_30": 0.9697874065433454,
+      "small_aupro_05": 0.7030811636069285,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-wrn": {
+      "bank_bytes": 500752,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8254386122648097,
+      "aupro_30": 0.9673232988087788,
+      "small_aupro_05": 0.673894867156748,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-dino": {
+      "bank_bytes": 515278,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8405638801817363,
+      "aupro_30": 0.9700003256681197,
+      "small_aupro_05": 0.7211144902951157,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-all": {
+      "bank_bytes": 424275,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8254430408093747,
+      "aupro_30": 0.9660914653021784,
+      "small_aupro_05": 0.6816792132482499,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-fine": {
+      "bank_bytes": 544439,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8254386122648097,
+      "aupro_30": 0.9673232988087788,
+      "small_aupro_05": 0.673894867156748,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-coarse-dino": {
+      "bank_bytes": 471591,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8405638801817363,
+      "aupro_30": 0.9700003256681197,
+      "small_aupro_05": 0.7211144902951157,
+      "regions": 134,
+      "small_regions": 34
+    },
+    "mix-fine-dino": {
+      "bank_bytes": 467962,
+      "image_auroc": 0.9999999999999986,
+      "aupro_05": 0.8254430408093747,
+      "aupro_30": 0.9660914653021784,
+      "small_aupro_05": 0.6816792132482499,
+      "regions": 134,
+      "small_regions": 34
+    }
+  },
+  "fitting": [
+    {
+      "head": "coarse",
+      "centers": 512,
+      "fitter": "ema",
+      "patches": 8192,
+      "rss_start_bytes": 2399916032,
+      "vram_start_bytes": 151476224,
+      "vram_peak_bytes": 161158144,
+      "vram_reserved_peak_bytes": 260046848,
+      "seconds": 0.15784089999942807,
+      "rss_peak_bytes": 2399936512
+    },
+    {
+      "head": "coarse",
+      "centers": 512,
+      "fitter": "lloyd",
+      "patches": 8192,
+      "rss_start_bytes": 2399916032,
+      "vram_start_bytes": 152666624,
+      "vram_peak_bytes": 159131136,
+      "vram_reserved_peak_bytes": 260046848,
+      "seconds": 0.08181039999908535,
+      "rss_peak_bytes": 2399936512
+    },
+    {
+      "head": "coarse",
+      "centers": 128,
+      "fitter": "ema",
+      "patches": 8192,
+      "rss_start_bytes": 2399916032,
+      "vram_start_bytes": 152808448,
+      "vram_peak_bytes": 157765632,
+      "vram_reserved_peak_bytes": 260046848,
+      "seconds": 0.15650069999537664,
+      "rss_peak_bytes": 2399936512
+    },
+    {
+      "head": "deep",
+      "centers": 256,
+      "fitter": "ema",
+      "patches": 8192,
+      "rss_start_bytes": 2399916032,
+      "vram_start_bytes": 152497664,
+      "vram_peak_bytes": 157328896,
+      "vram_reserved_peak_bytes": 260046848,
+      "seconds": 0.2192683000030229,
+      "rss_peak_bytes": 2399936512
+    },
+    {
+      "head": "fine",
+      "centers": 128,
+      "fitter": "ema",
+      "patches": 8192,
+      "rss_start_bytes": 2399916032,
+      "vram_start_bytes": 154201600,
+      "vram_peak_bytes": 159158784,
+      "vram_reserved_peak_bytes": 260046848,
+      "seconds": 0.1642435999965528,
+      "rss_peak_bytes": 2399936512
+    },
+    {
+      "head": "mid",
+      "centers": 256,
+      "fitter": "ema",
+      "patches": 8192,
+      "rss_start_bytes": 2399916032,
+      "vram_start_bytes": 154205696,
+      "vram_peak_bytes": 159036928,
+      "vram_reserved_peak_bytes": 260046848,
+      "seconds": 0.1504194999943138,
+      "rss_peak_bytes": 2399936512
+    }
+  ],
+  "composition_smoke_images": 1
+}

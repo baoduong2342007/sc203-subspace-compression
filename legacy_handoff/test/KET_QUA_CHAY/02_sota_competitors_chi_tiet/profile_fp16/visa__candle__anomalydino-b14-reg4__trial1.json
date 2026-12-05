@@ -1,0 +1,22 @@
+{
+  "dataset": "visa",
+  "category": "candle",
+  "model": "anomalydino-b14-reg4",
+  "precision": "fp16",
+  "trial": 1,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 867041280,
+  "encoder_vram_bytes": 178669056,
+  "head_or_bank_vram_bytes": 867041280,
+  "fwd_p50_ms": 29.24229996278882,
+  "fwd_p95_ms": 29.855994961690158,
+  "fwd_mean_ms": 29.052414993057027,
+  "fwd_throughput_ips": 34.42054645849513,
+  "fwd_vram_peak_bytes": 1111957504,
+  "e2e_p50_ms": 40.83114996319637,
+  "e2e_p95_ms": 41.69233996653929,
+  "e2e_mean_ms": 40.80109599977732,
+  "e2e_throughput_ips": 24.509145538773218,
+  "infer_vram_peak_bytes": 1112879616,
+  "infer_rss_peak_bytes": 1779830784
+}

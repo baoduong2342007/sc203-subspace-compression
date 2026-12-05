@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+outputs/
+data/
+checkpoints/**/*.safetensors
+checkpoints/**/*.zip
+checkpoints/**/*.npz
+!checkpoints/.gitkeep
+*.npy
+.env
+.env.*

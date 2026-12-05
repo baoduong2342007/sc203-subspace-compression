@@ -1,0 +1,11 @@
+{
+  "batch_size": 1,
+  "images": 40,
+  "warmup": 5,
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "p50_ms": 107.51255000013771,
+  "p95_ms": 128.36556000092966,
+  "peak_allocated_bytes": 429882880,
+  "first_score_batch1_vs2_abs_diff": 4.76837158203125e-07,
+  "first_map_batch1_vs2_max_abs_diff": 1.1324882507324219e-06
+}

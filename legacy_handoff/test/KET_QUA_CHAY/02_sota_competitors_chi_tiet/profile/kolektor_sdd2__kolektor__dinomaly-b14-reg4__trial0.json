@@ -1,0 +1,16 @@
+{
+  "dataset": "kolektor_sdd2",
+  "category": "kolektor",
+  "model": "dinomaly-b14-reg4",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 245595589,
+  "encoder_vram_bytes": 346328064,
+  "head_or_bank_vram_bytes": 245563392,
+  "p50_ms": 91.49220000836067,
+  "p95_ms": 98.70906501018908,
+  "mean_ms": 92.05795699963346,
+  "throughput_ips": 10.862722056758022,
+  "infer_vram_peak_bytes": 691916288,
+  "infer_rss_peak_bytes": 1464414208
+}

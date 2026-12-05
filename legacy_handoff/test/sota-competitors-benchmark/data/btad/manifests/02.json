@@ -1,0 +1,3616 @@
+{
+  "schema_version": 1,
+  "dataset": "btad",
+  "category": "02",
+  "split_seed": 42,
+  "calibration_fraction": 0.2,
+  "coverage_fallback_masks": 0,
+  "zero_gt_masks": 1,
+  "records": [
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0000.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0000.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0001.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0001.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0002.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0002.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0003.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0003.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0004.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0004.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0005.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0005.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0006.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0006.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0007.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0007.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0008.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0008.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0009.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0009.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0010.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0010.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0011.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0011.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0012.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0012.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0013.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0013.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0014.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0014.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0015.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0015.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0016.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0016.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0017.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0017.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0018.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0018.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0019.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0019.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0020.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0020.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0021.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0021.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0022.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0022.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0023.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0023.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0024.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0024.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0025.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0025.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0026.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0026.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0027.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0027.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0028.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0028.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0029.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0029.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0030.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0030.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0031.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0031.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0032.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0032.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0033.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0033.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0034.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0034.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0035.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0035.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0036.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0036.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0037.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0037.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0038.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0038.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0039.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0039.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0040.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0040.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0041.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0041.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0042.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0042.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0043.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0043.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0044.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0044.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0045.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0045.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0046.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0046.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0047.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0047.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0048.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0048.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0049.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0049.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0050.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0050.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0051.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0051.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0052.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0052.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0053.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0053.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0054.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0054.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0055.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0055.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0056.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0056.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0057.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0057.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0058.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0058.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0059.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0059.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0060.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0060.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0061.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0061.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0062.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0062.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0063.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0063.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0064.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0064.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0065.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0065.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0066.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0066.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0067.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0067.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0068.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0068.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0069.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0069.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0070.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0070.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0071.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0071.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0072.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0072.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0073.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0073.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0074.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0074.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0075.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0075.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0076.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0076.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0077.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0077.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0078.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0078.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0079.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0079.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0080.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0080.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0081.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0081.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0082.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0082.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0083.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0083.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0084.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0084.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0085.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0085.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0086.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0086.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0088.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0088.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0089.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0089.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0090.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0090.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0091.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0091.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0092.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0092.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0093.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0093.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0094.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0094.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0095.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0095.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0096.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0096.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0097.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0097.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0098.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0098.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0099.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0099.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0100.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0100.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0101.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0101.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0102.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0102.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0103.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0103.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0104.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0104.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0105.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0105.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0106.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0106.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0107.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0107.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0108.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0108.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0109.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0109.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0110.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0110.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0111.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0111.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0112.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0112.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0113.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0113.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0114.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0114.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0115.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0115.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0116.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0116.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0117.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0117.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0118.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0118.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0119.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0119.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0120.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0120.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0121.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0121.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0122.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0122.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0123.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0123.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0124.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0124.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0125.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0125.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0126.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0126.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0127.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0127.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0128.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0128.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0129.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0129.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0130.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0130.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0131.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0131.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0132.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0132.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0133.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0133.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0134.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0134.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0135.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0135.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0136.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0136.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0137.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0137.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0138.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0138.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0139.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0139.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0140.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0140.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0141.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0141.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0142.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0142.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0143.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0143.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0144.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0144.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0145.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0145.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0146.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0146.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0147.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0147.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0148.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0148.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0149.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0149.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0150.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0150.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0151.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0151.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0152.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0152.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0153.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0153.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0154.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0154.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0155.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0155.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0156.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0156.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0157.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0157.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0158.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0158.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0159.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0159.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0160.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0160.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0161.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0161.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0162.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0162.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0163.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0163.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0164.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0164.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0165.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0165.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0166.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0166.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0167.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0167.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0168.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0168.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0169.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0169.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0170.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0170.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0171.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0171.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0172.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0172.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0173.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0173.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0174.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0174.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0175.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0175.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0176.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0176.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0177.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0177.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0178.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0178.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0179.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0179.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0180.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0180.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0181.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0181.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0182.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0182.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0183.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0183.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0184.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0184.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0185.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0185.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0186.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0186.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0187.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0187.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0188.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0188.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0189.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0189.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0190.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0190.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0191.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0191.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0192.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0192.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0193.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0193.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0194.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0194.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0195.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0195.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0196.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0196.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0197.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0197.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0198.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0198.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0199.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0199.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0200.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0200.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0201.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0201.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0202.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0202.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0203.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0203.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0204.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0204.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0205.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0205.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0206.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0206.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0207.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0207.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0208.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0208.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0209.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0209.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0210.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0210.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0211.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0211.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0212.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0212.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0213.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0213.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0214.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0214.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0215.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0215.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0216.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0216.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0217.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0217.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0218.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0218.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0219.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0219.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0220.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0220.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0221.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0221.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0222.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0222.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0223.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0223.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0224.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0224.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0225.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0225.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0226.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0226.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0227.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0227.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0228.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0228.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0229.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0229.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0230.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0230.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0231.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0231.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0232.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0232.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0233.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0233.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0234.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0234.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0235.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0235.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0236.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0236.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0237.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0237.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0238.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0238.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0239.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0239.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0240.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0240.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0241.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0241.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0242.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0242.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0243.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0243.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0244.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0244.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0245.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0245.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0246.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0246.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0247.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0247.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0248.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0248.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0249.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0249.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0250.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0250.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0251.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0251.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0252.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0252.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0253.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0253.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0254.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0254.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0255.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0255.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0256.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0256.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0257.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0257.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0258.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0258.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0259.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0259.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0260.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0260.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0261.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0261.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0262.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0262.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0263.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0263.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0264.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0264.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0265.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0265.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0266.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0266.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0267.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0267.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0268.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0268.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0269.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0269.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0270.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0270.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0271.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0271.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0272.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0272.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0273.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0273.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0274.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0274.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0275.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0275.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0276.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0276.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0277.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0277.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0278.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0278.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0279.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0279.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0280.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0280.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0281.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0281.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0282.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0282.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0283.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0283.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0284.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0284.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0285.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0285.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0286.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0286.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0287.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0287.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0288.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0288.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0289.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0289.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0290.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0290.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0291.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0291.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0292.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0292.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0293.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0293.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0294.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0294.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0295.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0295.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0296.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0296.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0297.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0297.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0298.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0298.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0299.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0299.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0300.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0300.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0301.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0301.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0302.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0302.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0303.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0303.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0304.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0304.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0305.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0305.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0306.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0306.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0307.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0307.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0308.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0308.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0309.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0309.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0310.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0310.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0311.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0311.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0312.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0312.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0313.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0313.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0314.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0314.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0315.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0315.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0316.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0316.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0317.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0317.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0318.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0318.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0319.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0319.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0320.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0320.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0321.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0321.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0322.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0322.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0323.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0323.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0324.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0324.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0325.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0325.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0326.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0326.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0327.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0327.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0328.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0328.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0329.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0329.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0330.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0330.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0331.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0331.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0332.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0332.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0333.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0333.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0334.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0334.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0335.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0335.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0336.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0336.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0337.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0337.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0338.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0338.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0339.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0339.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0340.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0340.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0341.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0341.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0342.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0342.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0343.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0343.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0344.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0344.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0345.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0345.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0346.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0346.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0347.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0347.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0348.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0348.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0349.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0349.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0350.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0350.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0351.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0351.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0352.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0352.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0353.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0353.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0354.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0354.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0355.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0355.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0356.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0356.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0357.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0357.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0358.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0358.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0359.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0359.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0360.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0360.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0361.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0361.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0362.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0362.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0363.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0363.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0364.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0364.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0365.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0365.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0366.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0366.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0367.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0367.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0368.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0368.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0369.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0369.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0370.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0370.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0371.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0371.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0372.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0372.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0373.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0373.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0374.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0374.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0375.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0375.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0376.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0376.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0377.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0377.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0378.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0378.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0379.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0379.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0380.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0380.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0381.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0381.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0382.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0382.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0383.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0383.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0384.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0384.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0385.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0385.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0386.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0386.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0387.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0387.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0388.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0388.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0389.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0389.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0390.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0390.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0391.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0391.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0392.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0392.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0393.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0393.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0394.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0394.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0395.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0395.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0396.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0396.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0397.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0397.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0398.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0398.png",
+      "split": "calibration"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/train/ok/0399.png",
+      "path": "BTech_Dataset_transformed/02/train/ok/0399.png",
+      "split": "build"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0000.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0000.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0001.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0001.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0002.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0002.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0003.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0003.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0004.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0004.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0005.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0005.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0006.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0006.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0007.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0007.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0008.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0008.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0009.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0009.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0010.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0010.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0011.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0011.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0012.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0012.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0013.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0013.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0014.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0014.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0015.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0015.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0016.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0016.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0017.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0017.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0018.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0018.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0019.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0019.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0020.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0020.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0021.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0021.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0022.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0022.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0023.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0023.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0024.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0024.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0025.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0025.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0026.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0026.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0027.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0027.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0028.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0028.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ok/0029.png",
+      "path": "BTech_Dataset_transformed/02/test/ok/0029.png",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0000.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0000.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0000.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0001.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0001.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0001.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0002.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0002.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0002.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0003.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0003.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0003.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0004.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0004.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0004.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0005.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0005.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0005.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0006.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0006.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0006.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0007.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0007.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0007.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0008.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0008.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0008.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0009.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0009.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0009.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0010.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0010.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0010.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0011.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0011.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0011.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0012.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0012.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0012.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0013.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0013.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0013.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0014.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0014.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0014.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0015.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0015.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0015.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0016.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0016.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0016.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0017.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0017.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0017.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0018.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0018.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0018.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0019.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0019.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0019.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0020.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0020.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0020.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0021.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0021.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0021.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0022.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0022.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0022.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0023.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0023.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0023.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0024.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0024.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0024.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0025.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0025.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0025.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0026.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0026.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0026.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0027.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0027.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0027.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0028.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0028.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0028.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0029.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0029.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0029.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0030.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0030.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0030.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0031.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0031.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0031.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0032.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0032.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0032.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0033.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0033.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0033.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0034.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0034.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0034.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0035.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0035.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0035.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0036.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0036.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0036.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0037.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0037.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0037.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0038.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0038.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0038.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0039.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0039.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0039.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0040.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0040.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0040.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0041.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0041.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0041.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0042.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0042.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0042.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0043.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0043.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0043.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0044.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0044.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0044.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0045.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0045.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0045.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0046.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0046.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0046.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0047.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0047.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0047.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0048.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0048.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0048.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0049.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0049.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0049.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0050.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0050.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0050.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0051.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0051.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0051.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0052.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0052.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0052.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0053.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0053.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0053.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0054.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0054.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0054.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0055.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0055.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0055.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0056.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0056.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0056.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0057.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0057.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0057.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0058.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0058.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0058.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0059.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0059.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0059.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0060.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0060.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0060.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0061.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0061.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0061.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0062.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0062.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0062.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0063.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0063.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0063.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0064.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0064.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0064.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0065.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0065.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0065.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0066.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0066.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0066.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0067.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0067.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0067.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0068.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0068.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0068.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0069.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0069.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0069.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0070.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0070.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0070.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0071.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0071.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0071.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0072.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0072.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0072.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0073.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0073.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0073.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0074.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0074.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0074.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0075.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0075.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0075.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0076.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0076.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0076.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0077.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0077.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0077.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0078.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0078.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0078.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0079.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0079.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0079.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0080.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0080.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0080.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0081.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0081.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0081.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0082.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0082.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0082.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0083.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0083.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0083.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0084.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0084.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0084.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0085.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0085.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0085.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0086.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0086.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0086.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0087.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0087.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0087.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0088.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0088.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0088.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0089.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0089.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0089.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0090.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0090.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0090.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0091.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0091.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0091.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0092.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0092.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0092.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0093.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0093.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0093.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0094.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0094.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0094.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0095.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0095.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0095.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0096.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0096.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0096.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0097.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0097.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0097.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0098.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0098.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0098.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0099.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0099.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0099.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0100.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0100.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0100.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0101.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0101.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0101.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0102.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0102.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0102.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0103.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0103.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0103.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0104.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0104.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0104.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0105.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0105.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0105.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0106.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0106.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0106.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0107.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0107.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0107.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0108.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0108.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0108.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0109.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0109.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0109.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0110.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0110.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0110.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0111.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0111.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0111.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0112.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0112.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0112.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0113.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0113.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0113.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0114.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0114.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0114.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0115.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0115.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0115.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0116.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0116.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0116.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0117.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0117.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0117.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0118.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0118.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0118.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0119.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0119.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0119.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0120.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0120.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0120.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0121.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0121.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0121.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0122.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0122.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0122.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0123.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0123.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0123.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0124.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0124.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0124.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0125.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0125.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0125.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0126.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0126.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0126.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0127.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0127.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0127.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0128.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0128.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0128.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0129.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0129.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0129.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0130.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0130.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0130.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0131.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0131.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0131.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0132.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0132.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0132.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0133.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0133.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0133.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0134.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0134.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0134.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0135.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0135.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0135.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0136.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0136.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0136.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0137.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0137.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0137.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0138.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0138.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0138.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0139.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0139.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0139.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0140.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0140.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0140.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0141.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0141.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0141.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0142.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0142.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0142.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0143.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0143.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0143.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0144.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0144.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0144.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0145.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0145.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0145.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0146.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0146.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0146.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0147.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0147.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0147.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0148.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0148.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0148.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0149.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0149.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0149.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0150.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0150.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0150.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0151.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0151.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0151.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0152.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0152.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0152.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0153.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0153.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0153.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0154.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0154.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0154.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0155.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0155.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0155.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0156.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0156.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0156.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0157.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0157.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0157.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0158.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0158.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0158.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0159.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0159.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0159.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0160.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0160.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0160.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0161.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0161.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0161.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0162.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0162.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0162.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0163.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0163.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0163.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0164.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0164.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0164.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0165.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0165.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0165.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0166.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0166.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0166.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0167.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0167.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0167.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0168.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0168.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0168.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0169.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0169.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0169.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0170.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0170.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0170.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0171.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0171.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0171.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0172.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0172.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0172.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0173.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0173.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0173.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0174.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0174.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0174.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0175.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0175.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0175.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0176.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0176.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0176.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0177.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0177.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0177.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0178.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0178.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0178.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0179.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0179.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0179.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0180.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0180.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0180.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0181.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0181.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0181.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0182.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0182.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0182.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0183.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0183.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0183.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0184.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0184.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0184.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0185.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0185.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0185.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0186.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0186.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0186.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0187.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0187.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0187.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0188.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0188.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0188.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0189.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0189.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0189.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0190.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0190.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0190.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0191.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0191.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0191.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0192.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0192.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0192.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0193.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0193.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0193.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0194.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0194.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0194.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0195.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0195.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0195.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0196.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0196.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0196.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0197.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0197.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0197.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0198.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0198.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0198.png"
+    },
+    {
+      "image_id": "BTech_Dataset_transformed/02/test/ko/0199.png",
+      "path": "BTech_Dataset_transformed/02/test/ko/0199.png",
+      "split": "test",
+      "label": 1,
+      "mask": "BTech_Dataset_transformed/02/ground_truth/ko/0199.png"
+    }
+  ]
+}

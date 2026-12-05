@@ -1,0 +1,27 @@
+{
+  "dataset": "visa",
+  "folder": "multiscale-subspace-v2-dual",
+  "primary_metric": "small_aupro_05",
+  "comparison_model": "dinomaly-b14-reg4",
+  "tested_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "images_unique_across_seeds": 2162,
+  "seed0_delta_pp": 6.60049229096519,
+  "seed0_class_bootstrap_interval_pp": [
+    4.260980186243602,
+    9.067529374432002
+  ],
+  "wilcoxon_two_sided_p": 0.00048828125,
+  "paired_t_two_sided_p": 0.00031101841930279543,
+  "wins_vs_macro_leader": 12,
+  "wins_vs_best_individual_category_result": 10,
+  "seed0_deployment_bytes": 323237154,
+  "max_bank_bytes": 603997,
+  "seed0_non_pcb_delta_pp": 7.811382234045775,
+  "seed0_pcb_delta_pp": 4.178712404804019
+}

@@ -1,0 +1,16 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "screw",
+  "model": "cg-mix-b+c+d",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 432957,
+  "encoder_vram_bytes": 53357568,
+  "head_or_bank_vram_bytes": 2685440,
+  "p50_ms": 30.36569998948835,
+  "p95_ms": 34.336969946161844,
+  "mean_ms": 30.466940997284837,
+  "throughput_ips": 32.82246156872521,
+  "infer_vram_peak_bytes": 102096384,
+  "infer_rss_peak_bytes": 2019446784
+}

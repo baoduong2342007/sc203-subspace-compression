@@ -1,0 +1,506 @@
+[
+  {
+    "dataset": "mvtec_ad",
+    "category": "bottle",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 273,
+    "fp32_npz_bytes": 390658,
+    "fp16_npz_bytes": 194772,
+    "ratio_fp16_over_fp32": 0.4985742004515459
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "bottle",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 540,
+    "fp32_npz_bytes": 1545053,
+    "fp16_npz_bytes": 767851,
+    "ratio_fp16_over_fp32": 0.4969738902160638
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "cable",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 324,
+    "fp32_npz_bytes": 463661,
+    "fp16_npz_bytes": 231316,
+    "ratio_fp16_over_fp32": 0.49889035308123825
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "cable",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 638,
+    "fp32_npz_bytes": 1824788,
+    "fp16_npz_bytes": 907420,
+    "ratio_fp16_over_fp32": 0.4972742039075224
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "capsule",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 284,
+    "fp32_npz_bytes": 406423,
+    "fp16_npz_bytes": 202729,
+    "ratio_fp16_over_fp32": 0.49881281325121857
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "capsule",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 535,
+    "fp32_npz_bytes": 1530634,
+    "fp16_npz_bytes": 760958,
+    "ratio_fp16_over_fp32": 0.49715216047729244
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "carpet",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 292,
+    "fp32_npz_bytes": 417709,
+    "fp16_npz_bytes": 208307,
+    "ratio_fp16_over_fp32": 0.498689278899904
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "carpet",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 565,
+    "fp32_npz_bytes": 1616312,
+    "fp16_npz_bytes": 803627,
+    "ratio_fp16_over_fp32": 0.49719794198149864
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "grid",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 294,
+    "fp32_npz_bytes": 420674,
+    "fp16_npz_bytes": 209755,
+    "ratio_fp16_over_fp32": 0.4986165058929242
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "grid",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 567,
+    "fp32_npz_bytes": 1621770,
+    "fp16_npz_bytes": 806184,
+    "ratio_fp16_over_fp32": 0.4971013152296565
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "hazelnut",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 315,
+    "fp32_npz_bytes": 450723,
+    "fp16_npz_bytes": 224875,
+    "ratio_fp16_over_fp32": 0.4989206230877945
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "hazelnut",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 613,
+    "fp32_npz_bytes": 1753308,
+    "fp16_npz_bytes": 871797,
+    "ratio_fp16_over_fp32": 0.49722980788315574
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "leather",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 271,
+    "fp32_npz_bytes": 387712,
+    "fp16_npz_bytes": 193421,
+    "ratio_fp16_over_fp32": 0.4988780331792671
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "leather",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 548,
+    "fp32_npz_bytes": 1567627,
+    "fp16_npz_bytes": 779263,
+    "ratio_fp16_over_fp32": 0.4970972048835597
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "metal_nut",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 313,
+    "fp32_npz_bytes": 447765,
+    "fp16_npz_bytes": 223371,
+    "ratio_fp16_over_fp32": 0.4988576597098925
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "metal_nut",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 613,
+    "fp32_npz_bytes": 1753200,
+    "fp16_npz_bytes": 871673,
+    "ratio_fp16_over_fp32": 0.497189710244125
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "pill",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 302,
+    "fp32_npz_bytes": 432039,
+    "fp16_npz_bytes": 215619,
+    "ratio_fp16_over_fp32": 0.4990730003541347
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "pill",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 587,
+    "fp32_npz_bytes": 1679375,
+    "fp16_npz_bytes": 835143,
+    "ratio_fp16_over_fp32": 0.4972939337551172
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "screw",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 306,
+    "fp32_npz_bytes": 437802,
+    "fp16_npz_bytes": 218483,
+    "ratio_fp16_over_fp32": 0.499045230492323
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "screw",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 585,
+    "fp32_npz_bytes": 1673348,
+    "fp16_npz_bytes": 831920,
+    "ratio_fp16_over_fp32": 0.49715898904471756
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "tile",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 313,
+    "fp32_npz_bytes": 447808,
+    "fp16_npz_bytes": 223344,
+    "ratio_fp16_over_fp32": 0.498749464056024
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "tile",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 617,
+    "fp32_npz_bytes": 1764609,
+    "fp16_npz_bytes": 877382,
+    "ratio_fp16_over_fp32": 0.49721043018595057
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "toothbrush",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 298,
+    "fp32_npz_bytes": 426411,
+    "fp16_npz_bytes": 212766,
+    "ratio_fp16_over_fp32": 0.49896930426278874
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "toothbrush",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 580,
+    "fp32_npz_bytes": 1659138,
+    "fp16_npz_bytes": 824993,
+    "ratio_fp16_over_fp32": 0.4972419412972278
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "transistor",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 315,
+    "fp32_npz_bytes": 450595,
+    "fp16_npz_bytes": 224685,
+    "ratio_fp16_over_fp32": 0.4986406862037972
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "transistor",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 611,
+    "fp32_npz_bytes": 1747686,
+    "fp16_npz_bytes": 868989,
+    "ratio_fp16_over_fp32": 0.49722261321541744
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "wood",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 314,
+    "fp32_npz_bytes": 449092,
+    "fp16_npz_bytes": 224010,
+    "ratio_fp16_over_fp32": 0.49880648063203087
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "wood",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 619,
+    "fp32_npz_bytes": 1770312,
+    "fp16_npz_bytes": 880125,
+    "ratio_fp16_over_fp32": 0.49715812805878284
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "zipper",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 270,
+    "fp32_npz_bytes": 386392,
+    "fp16_npz_bytes": 192692,
+    "ratio_fp16_over_fp32": 0.49869562516822297
+  },
+  {
+    "dataset": "mvtec_ad",
+    "category": "zipper",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 526,
+    "fp32_npz_bytes": 1504868,
+    "fp16_npz_bytes": 748243,
+    "ratio_fp16_over_fp32": 0.4972150381295901
+  },
+  {
+    "dataset": "visa",
+    "category": "candle",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 281,
+    "fp32_npz_bytes": 402127,
+    "fp16_npz_bytes": 200661,
+    "ratio_fp16_over_fp32": 0.49899907243234104
+  },
+  {
+    "dataset": "visa",
+    "category": "candle",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 544,
+    "fp32_npz_bytes": 1556196,
+    "fp16_npz_bytes": 773650,
+    "ratio_fp16_over_fp32": 0.49714174821166485
+  },
+  {
+    "dataset": "visa",
+    "category": "capsules",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 305,
+    "fp32_npz_bytes": 436302,
+    "fp16_npz_bytes": 217684,
+    "ratio_fp16_over_fp32": 0.49892964047838423
+  },
+  {
+    "dataset": "visa",
+    "category": "capsules",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 587,
+    "fp32_npz_bytes": 1678998,
+    "fp16_npz_bytes": 834790,
+    "ratio_fp16_over_fp32": 0.4971953510367493
+  },
+  {
+    "dataset": "visa",
+    "category": "cashew",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 299,
+    "fp32_npz_bytes": 427691,
+    "fp16_npz_bytes": 213345,
+    "ratio_fp16_over_fp32": 0.49882976260898637
+  },
+  {
+    "dataset": "visa",
+    "category": "cashew",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 581,
+    "fp32_npz_bytes": 1661717,
+    "fp16_npz_bytes": 826450,
+    "ratio_fp16_over_fp32": 0.4973470211835108
+  },
+  {
+    "dataset": "visa",
+    "category": "chewinggum",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 308,
+    "fp32_npz_bytes": 440657,
+    "fp16_npz_bytes": 219785,
+    "ratio_fp16_over_fp32": 0.4987666143962311
+  },
+  {
+    "dataset": "visa",
+    "category": "chewinggum",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 594,
+    "fp32_npz_bytes": 1699300,
+    "fp16_npz_bytes": 845009,
+    "ratio_fp16_over_fp32": 0.49726887541929027
+  },
+  {
+    "dataset": "visa",
+    "category": "fryum",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 284,
+    "fp32_npz_bytes": 406346,
+    "fp16_npz_bytes": 202727,
+    "ratio_fp16_over_fp32": 0.49890241321435425
+  },
+  {
+    "dataset": "visa",
+    "category": "fryum",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 545,
+    "fp32_npz_bytes": 1559156,
+    "fp16_npz_bytes": 775050,
+    "ratio_fp16_over_fp32": 0.4970958646857659
+  },
+  {
+    "dataset": "visa",
+    "category": "macaroni1",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 288,
+    "fp32_npz_bytes": 412017,
+    "fp16_npz_bytes": 205560,
+    "ratio_fp16_over_fp32": 0.49891145268277765
+  },
+  {
+    "dataset": "visa",
+    "category": "macaroni1",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 548,
+    "fp32_npz_bytes": 1567748,
+    "fp16_npz_bytes": 779329,
+    "ratio_fp16_over_fp32": 0.49710093714040776
+  },
+  {
+    "dataset": "visa",
+    "category": "macaroni2",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 300,
+    "fp32_npz_bytes": 429258,
+    "fp16_npz_bytes": 214107,
+    "ratio_fp16_over_fp32": 0.49878394811511956
+  },
+  {
+    "dataset": "visa",
+    "category": "macaroni2",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 566,
+    "fp32_npz_bytes": 1619159,
+    "fp16_npz_bytes": 805005,
+    "ratio_fp16_over_fp32": 0.497174767888762
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb1",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 307,
+    "fp32_npz_bytes": 439211,
+    "fp16_npz_bytes": 219104,
+    "ratio_fp16_over_fp32": 0.4988581797814718
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb1",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 595,
+    "fp32_npz_bytes": 1702024,
+    "fp16_npz_bytes": 846207,
+    "ratio_fp16_over_fp32": 0.49717689057263587
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb2",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 310,
+    "fp32_npz_bytes": 443472,
+    "fp16_npz_bytes": 221318,
+    "ratio_fp16_over_fp32": 0.4990574376736299
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb2",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 597,
+    "fp32_npz_bytes": 1707912,
+    "fp16_npz_bytes": 849183,
+    "ratio_fp16_over_fp32": 0.49720535952672035
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb3",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 303,
+    "fp32_npz_bytes": 433595,
+    "fp16_npz_bytes": 216332,
+    "ratio_fp16_over_fp32": 0.498926417509427
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb3",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 580,
+    "fp32_npz_bytes": 1659109,
+    "fp16_npz_bytes": 824862,
+    "ratio_fp16_over_fp32": 0.4971716746759857
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb4",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 307,
+    "fp32_npz_bytes": 439259,
+    "fp16_npz_bytes": 219159,
+    "ratio_fp16_over_fp32": 0.49892887795127705
+  },
+  {
+    "dataset": "visa",
+    "category": "pcb4",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 592,
+    "fp32_npz_bytes": 1693360,
+    "fp16_npz_bytes": 841954,
+    "ratio_fp16_over_fp32": 0.497209099069306
+  },
+  {
+    "dataset": "visa",
+    "category": "pipe_fryum",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 294,
+    "fp32_npz_bytes": 420483,
+    "fp16_npz_bytes": 209687,
+    "ratio_fp16_over_fp32": 0.49868127843456217
+  },
+  {
+    "dataset": "visa",
+    "category": "pipe_fryum",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 570,
+    "fp32_npz_bytes": 1630342,
+    "fp16_npz_bytes": 810546,
+    "ratio_fp16_over_fp32": 0.4971631718989022
+  },
+  {
+    "dataset": "kolektor_sdd2",
+    "category": "kolektor",
+    "model": "subspacead-s14-reg-ev99",
+    "k": 319,
+    "fp32_npz_bytes": 456440,
+    "fp16_npz_bytes": 227602,
+    "ratio_fp16_over_fp32": 0.49864604329156076
+  },
+  {
+    "dataset": "kolektor_sdd2",
+    "category": "kolektor",
+    "model": "subspacead-b14-reg-ev99",
+    "k": 631,
+    "fp32_npz_bytes": 1804756,
+    "fp16_npz_bytes": 897365,
+    "ratio_fp16_over_fp32": 0.49722233919709924
+  }
+]

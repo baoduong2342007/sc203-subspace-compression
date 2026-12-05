@@ -1,0 +1,88 @@
+{
+  "category": "screw",
+  "fingerprint": "6317557d402e31b07c3a4e805035f9316979db3ad829da02d85f4912d68efa50",
+  "results": {
+    "heldout": {
+      "images": 80,
+      "trials": {
+        "hybrid-compact": {
+          "bank_bytes": 601758,
+          "image_auroc": 0.9241666666666679,
+          "aupro_05": 0.8458949400916572,
+          "aupro_30": 0.9515677007748699,
+          "small_aupro_05": 0.6931213621125207,
+          "regions": 66,
+          "small_regions": 17
+        },
+        "compact__fine-context": {
+          "bank_bytes": 601899,
+          "image_auroc": 0.9225000000000012,
+          "aupro_05": 0.8402576197559963,
+          "aupro_30": 0.9490223803767663,
+          "small_aupro_05": 0.694925059922434,
+          "regions": 66,
+          "small_regions": 17
+        },
+        "compact__subspace-residual": {
+          "bank_bytes": 637742,
+          "image_auroc": 0.9216666666666679,
+          "aupro_05": 0.8407932334173973,
+          "aupro_30": 0.9567209072061732,
+          "small_aupro_05": 0.6887198954109548,
+          "regions": 66,
+          "small_regions": 17
+        },
+        "coreset-coarse__dino-consensus": {
+          "bank_bytes": 559861,
+          "image_auroc": 0.9058333333333345,
+          "aupro_05": 0.8471713951572063,
+          "aupro_30": 0.950468138582716,
+          "small_aupro_05": 0.69782693648979,
+          "regions": 66,
+          "small_regions": 17
+        }
+      }
+    },
+    "all": {
+      "images": 160,
+      "trials": {
+        "hybrid-compact": {
+          "bank_bytes": 601758,
+          "image_auroc": 0.9307235089157606,
+          "aupro_05": 0.8346206358211606,
+          "aupro_30": 0.9551922262472209,
+          "small_aupro_05": 0.642304869388898,
+          "regions": 136,
+          "small_regions": 35
+        },
+        "compact__fine-context": {
+          "bank_bytes": 601899,
+          "image_auroc": 0.9368723098995688,
+          "aupro_05": 0.8318408411864384,
+          "aupro_30": 0.9547463454740687,
+          "small_aupro_05": 0.652284681459034,
+          "regions": 136,
+          "small_regions": 35
+        },
+        "compact__subspace-residual": {
+          "bank_bytes": 637742,
+          "image_auroc": 0.9321582291453158,
+          "aupro_05": 0.8302854420906137,
+          "aupro_30": 0.9585665621042074,
+          "small_aupro_05": 0.6418796854180899,
+          "regions": 136,
+          "small_regions": 35
+        },
+        "coreset-coarse__dino-consensus": {
+          "bank_bytes": 559861,
+          "image_auroc": 0.9194507071121123,
+          "aupro_05": 0.8346222731549713,
+          "aupro_30": 0.95458756024911,
+          "small_aupro_05": 0.6450829092200808,
+          "regions": 136,
+          "small_regions": 35
+        }
+      }
+    }
+  }
+}

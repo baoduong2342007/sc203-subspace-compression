@@ -1,0 +1,16 @@
+{
+  "dataset": "visa",
+  "category": "candle",
+  "model": "subspacead-b14-reg-ev99",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 1556196,
+  "encoder_vram_bytes": 346618880,
+  "head_or_bank_vram_bytes": 35654656,
+  "p50_ms": 22.20479998504743,
+  "p95_ms": 23.579510010313243,
+  "mean_ms": 22.211716003948823,
+  "throughput_ips": 45.02128515519553,
+  "infer_vram_peak_bytes": 596721664,
+  "infer_rss_peak_bytes": 2035302400
+}

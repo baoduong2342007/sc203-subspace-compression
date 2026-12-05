@@ -1,0 +1,16 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "screw",
+  "model": "rad-dinov3-b16",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 1236271104,
+  "encoder_vram_bytes": 342566400,
+  "head_or_bank_vram_bytes": 1308606464,
+  "p50_ms": 76.75599999492988,
+  "p95_ms": 81.85587498010136,
+  "mean_ms": 77.21577100106515,
+  "throughput_ips": 12.950722203967963,
+  "infer_vram_peak_bytes": 1988396032,
+  "infer_rss_peak_bytes": 3007508480
+}

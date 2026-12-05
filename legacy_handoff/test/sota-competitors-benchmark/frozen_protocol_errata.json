@@ -1,0 +1,42 @@
+{
+  "errata_created_at_utc": "2026-11-30T16:00:00+00:00",
+  "frozen_protocol_file": "frozen_protocol.json",
+  "frozen_protocol_sha256": "22f175f6524a09e96d1ccde62f8a118f4cf6b6a6617aa8da5c7ffc14f98f279c",
+  "original_locked_at_utc": "2026-11-30T08:45:31.299390+00:00",
+  "clarifications": {
+    "small_region_definition": {
+      "frozen_protocol_label": "small_area_threshold: 0.005",
+      "actual_implemented_rule": "per_category_q25_connected_component_area_lte_quantile_0.25_at_224x224",
+      "source_symbol": "metrics_ext.py::ExtendedLocalization.__init__ (line 86: area[1:] <= np.quantile(area[1:], 0.25))",
+      "impact": "No code change; algorithm and outputs are 100% consistent with ExtendedLocalization across all 28 categories."
+    },
+    "dual_encoder_bundle": {
+      "reported_combined_backbone_bytes": 52418000,
+      "encoders_json_total_bytes": 52419808,
+      "components": {
+        "wrn50_layer1_layer2_fp16": {
+          "file": "wide-resnet50-layer1-layer2-fp16.safetensors",
+          "bytes": 8291712,
+          "mib": 7.9075927734375,
+          "sha256": "236157dcda9d8f3fe257e8aeb2daa2ceb900582a2adf40d1b4734c0b31007723"
+        },
+        "dinov2_vits14_fp16": {
+          "file": "dinov2-small-fp16.safetensors",
+          "bytes": 44128096,
+          "mib": 42.083831787109375,
+          "sha256": "ce0235559f82c27a6e4174778184f1f513cf3c55323ea0a658da95a9da2dedfa"
+        }
+      },
+      "note": "Earlier narrative mistakenly shortened the 49.99 MiB shared bundle to 'WRN50'; it actually contains BOTH FP16 truncated WideResNet50 (layers 1+2, 7.91 MiB) and FP16 DINOv2-ViT-S/14 (42.08 MiB)."
+    },
+    "eval_dataset_provenance": {
+      "development_datasets": [
+        "mvtec_ad",
+        "kolektor_sdd2"
+      ],
+      "held_out_blind_dataset": [
+        "visa"
+      ]
+    }
+  }
+}

@@ -1,0 +1,272 @@
+﻿group,configuration,expected_seeds,measured_seeds,completed
+Đối chứng,amazon-fp32-10pct,0,0,True
+Đối chứng,amazon-fp32-1pct,0,0,True
+Đối chứng,anomalib-original,0,0,True
+Đối chứng,lite-pca32-original,0,0,True
+Đối chứng,mh-streaming-original,0,0,True
+Đối chứng,softpatch-original,0,0,True
+Đối chứng,mobilenet-original,0,0,True
+Đối chứng,anomalydino-original,0,0,True
+Đối chứng,aso-paper,0,0,True
+Đối chứng,pq-paper,0,0,True
+Allocation v1,raw · 512 KiB,0,0,True
+Allocation v1,fixed · 512 KiB,0,0,True
+Allocation v1,variance · 512 KiB,0,0,True
+Allocation v1,joint · 512 KiB,0,0,True
+Allocation v1,reconstruction · 512 KiB,0,0,True
+Allocation v1,coverage · 512 KiB,0,0,True
+Allocation v1,whitened_joint · 512 KiB,0,0,True
+Allocation v1,raw · 1024 KiB,0,0,True
+Allocation v1,fixed · 1024 KiB,0,0,True
+Allocation v1,variance · 1024 KiB,0,0,True
+Allocation v1,joint · 1024 KiB,0,0,True
+Allocation v1,reconstruction · 1024 KiB,0,0,True
+Allocation v1,coverage · 1024 KiB,0,0,True
+Allocation v1,whitened_joint · 1024 KiB,0,0,True
+Allocation v1,raw · 4096 KiB,0,0,True
+Allocation v1,fixed · 4096 KiB,0,0,True
+Allocation v1,variance · 4096 KiB,0,0,True
+Allocation v1,joint · 4096 KiB,0,0,True
+Allocation v1,reconstruction · 4096 KiB,0,0,True
+Allocation v1,coverage · 4096 KiB,0,0,True
+Allocation v1,whitened_joint · 4096 KiB,0,0,True
+Allocation v2,raw · 256 KiB,0,0,True
+Allocation v2,fixed · 256 KiB,0,0,True
+Allocation v2,variance · 256 KiB,0,0,True
+Allocation v2,joint · 256 KiB,0,0,True
+Allocation v2,reconstruction · 256 KiB,0,0,True
+Allocation v2,coverage · 256 KiB,0,0,True
+Allocation v2,whitened_joint · 256 KiB,0,0,True
+Allocation v2,raw · 512 KiB,0,0,True
+Allocation v2,fixed · 512 KiB,0,0,True
+Allocation v2,variance · 512 KiB,0,0,True
+Allocation v2,joint · 512 KiB,0,0,True
+Allocation v2,reconstruction · 512 KiB,0,0,True
+Allocation v2,coverage · 512 KiB,0,0,True
+Allocation v2,whitened_joint · 512 KiB,0,0,True
+Baseline PCA,raw · 1 MiB,0,0,True
+Baseline PCA,raw · 2 MiB,0,0,True
+Baseline PCA,raw · 4 MiB,0,0,True
+Baseline PCA,raw · 8 MiB,0,0,True
+Baseline PCA,pca128 · 1 MiB,0,0,True
+Baseline PCA,pca128 · 2 MiB,0,0,True
+Baseline PCA,pca128 · 4 MiB,0,0,True
+Baseline PCA,pca128 · 8 MiB,0,0,True
+Allocation v2,Ứng viên PCA theo ngưỡng phương sai 95% · 256 KiB,0,0,True
+Allocation v2,Ứng viên PCA theo ngưỡng phương sai 95% · 512 KiB,0,0,True
+Allocation v2,Ứng viên pca_d128__b262144,0,0,True
+Allocation v2,Ứng viên pca_d128__b524288,0,0,True
+Allocation v2,Ứng viên pca_d16__b262144,0,0,True
+Allocation v2,Ứng viên pca_d16__b524288,0,0,True
+Allocation v2,Ứng viên pca_d32__b262144,0,0,True
+Allocation v2,Ứng viên pca_d32__b524288,0,0,True
+Allocation v2,Ứng viên pca_d64__b262144,0,0,True
+Allocation v2,Ứng viên pca_d64__b524288,0,0,True
+Allocation v2,Ứng viên raw_d384__b262144,0,0,True
+Allocation v2,Ứng viên raw_d384__b524288,0,0,True
+Allocation v2,Ứng viên whitened_d128__b262144,0,0,True
+Allocation v2,Ứng viên whitened_d128__b524288,0,0,True
+Allocation v2,Ứng viên whitened_d16__b262144,0,0,True
+Allocation v2,Ứng viên whitened_d16__b524288,0,0,True
+Allocation v2,Ứng viên whitened_d32__b262144,0,0,True
+Allocation v2,Ứng viên whitened_d32__b524288,0,0,True
+Allocation v2,Ứng viên whitened_d64__b262144,0,0,True
+Allocation v2,Ứng viên whitened_d64__b524288,0,0,True
+Nén bank,fp32-10pct,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,fp32-budget · trần 512 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,fp16-full · trần 512 KiB,0,0,True
+Nén bank,int8-full · trần 512 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,pca64-int8 · trần 512 KiB,0,0,True
+Nén bank,pca128-int8 · trần 512 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,pca64-int8-residual · trần 512 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,pca128-int8-residual · trần 512 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,fp32-budget · trần 1024 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,fp16-full · trần 1024 KiB,0,0,True
+Nén bank,int8-full · trần 1024 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,pca64-int8 · trần 1024 KiB,0,0,True
+Nén bank,pca128-int8 · trần 1024 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,pca64-int8-residual · trần 1024 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,pca128-int8-residual · trần 1024 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,int4-full · trần 512 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,int4-full · trần 1024 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,uint4-full · trần 512 KiB,0 1 2 3 4,0 1 2 3 4,True
+Nén bank,uint4-full · trần 1024 KiB,0 1 2 3 4,0 1 2 3 4,True
+Điểm patch,baseline,0 1 2 3 4,0 1 2 3 4,True
+Điểm patch,position,0,0,True
+Điểm patch,position-center,0,0,True
+Điểm patch,position-mean,0,0,True
+Điểm patch,image-center,0,0,True
+Điểm patch,position-k3,0,0,True
+Điểm patch,position-sigma2,0,0,True
+Điểm patch,position-layer2,0 1 2 3 4,0 1 2 3 4,True
+Điểm patch,layer2,0,0,True
+Điểm patch,position-layer-mix,0,0,True
+Điểm patch,position-cosine,0,0,True
+Điểm patch,cosine,0,0,True
+Điểm patch,local-contrast,0 1 2 3 4,0 1 2 3 4,True
+Điểm patch,position-contrast,0 1 2 3 4,0 1 2 3 4,True
+Điểm patch,layer2-contrast,0 1 2 3 4,0 1 2 3 4,True
+Ablation INT4 ban đầu,fp32-reference,0 1 2 3 4,0 1 2 3 4,True
+Ablation INT4 ban đầu,fp32-budget,0 1 2 3 4,0 1 2 3 4,True
+Ablation INT4 ban đầu,fp32-matched,0 1 2 3 4,0 1 2 3 4,True
+Ablation INT4 ban đầu,int4-full,0 1 2 3 4,0 1 2 3 4,True
+Ablation INT4 ban đầu,int4-full-contrast,0 1 2 3 4,0 1 2 3 4,True
+Ablation INT4 ban đầu,int4-layer2,0 1 2 3 4,0 1 2 3 4,True
+Ablation INT4 ban đầu,int4-layer2-contrast,0 1 2 3 4,0 1 2 3 4,True
+Codec lossless,original,0 1 2 3 4,0 1 2 3 4,True
+Codec lossless,deflate-int4,0 1 2 3 4,0 1 2 3 4,True
+Codec lossless,lzma-int4,0 1 2 3 4,0 1 2 3 4,True
+Codec lossless,deflate-planes3,0 1 2 3 4,0 1 2 3 4,True
+Codec lossless,lzma-planes3,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Layer2 + contrast 7×7,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Layer2 7×7 · sequential,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Layer2 7×7 · cached,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Layer2 7×7 · prefetch2,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Layer2 7×7 · prefetch2-norms,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Scorer · tiled,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Scorer · previous,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Scorer · norms,0 1 2 3 4,0 1 2 3 4,True
+INT4 Fast,Scorer · decoded,0 1 2 3 4,0 1 2 3 4,True
+INT4 Balanced,w=7 strength=0.75 σ=4,0 1 2 3 4,0 1 2 3 4,True
+INT4 Balanced,w=7 strength=0 σ=4,0,0,True
+INT4 Balanced,w=7 strength=0.4 σ=4,0,0,True
+INT4 Balanced,w=7 strength=0.55 σ=4,0,0,True
+INT4 Balanced,w=7 strength=0.65 σ=4,0,0,True
+INT4 Balanced,w=5 strength=0.55 σ=2,0,0,True
+INT4 Balanced,w=7 strength=0.55 σ=2,0,0,True
+INT4 Balanced,w=9 strength=0.55 σ=2,0,0,True
+INT4 Balanced,w=11 strength=0.55 σ=4,0,0,True
+INT4 Balanced,w=11 strength=0.65 σ=2,0,0,True
+INT4 Balanced,w=11 strength=0.75 σ=4,0 1 2 3 4,0 1 2 3 4,True
+INT4 Balanced,w=15 strength=0.75 σ=2,0,0,True
+INT4 Balanced,w=15 strength=0.75 σ=4,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:11:0.0 · top-1,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:11:0.0 · top-4,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:11:0.0 · top-16,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:11:0.0 · top-32,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:15:0.0 · top-1,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:15:0.0 · top-4,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:15:0.0 · top-16,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:15:0.0 · top-32,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:19:0.0 · top-1,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:19:0.0 · top-4,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:19:0.0 · top-16,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:19:0.0 · top-32,0 1 2 3 4,0 1 2 3 4,True
+INT4 Robust,standard:23:0.0 · top-1,0,0,True
+INT4 Robust,standard:23:0.0 · top-4,0,0,True
+INT4 Robust,standard:23:0.0 · top-16,0,0,True
+INT4 Robust,standard:23:0.0 · top-32,0,0,True
+INT4 Robust,before:11:0.85 · top-1,0,0,True
+INT4 Robust,before:11:0.85 · top-4,0,0,True
+INT4 Robust,before:11:0.85 · top-16,0,0,True
+INT4 Robust,before:11:0.85 · top-32,0,0,True
+INT4 Robust,before:11:0.95 · top-1,0,0,True
+INT4 Robust,before:11:0.95 · top-4,0,0,True
+INT4 Robust,before:11:0.95 · top-16,0,0,True
+INT4 Robust,before:11:0.95 · top-32,0,0,True
+INT4 Robust,before:11:0.99 · top-1,0,0,True
+INT4 Robust,before:11:0.99 · top-4,0,0,True
+INT4 Robust,before:11:0.99 · top-16,0,0,True
+INT4 Robust,before:11:0.99 · top-32,0,0,True
+INT4 Robust,after:11:0.85 · top-1,0,0,True
+INT4 Robust,after:11:0.85 · top-4,0,0,True
+INT4 Robust,after:11:0.85 · top-16,0,0,True
+INT4 Robust,after:11:0.85 · top-32,0,0,True
+INT4 Robust,after:11:0.95 · top-1,0,0,True
+INT4 Robust,after:11:0.95 · top-4,0,0,True
+INT4 Robust,after:11:0.95 · top-16,0,0,True
+INT4 Robust,after:11:0.95 · top-32,0,0,True
+INT4 Robust,after:11:0.99 · top-1,0,0,True
+INT4 Robust,after:11:0.99 · top-4,0,0,True
+INT4 Robust,after:11:0.99 · top-16,0,0,True
+INT4 Robust,after:11:0.99 · top-32,0,0,True
+INT4 Robust,before:15:0.95 · top-1,0,0,True
+INT4 Robust,before:15:0.95 · top-4,0,0,True
+INT4 Robust,before:15:0.95 · top-16,0,0,True
+INT4 Robust,before:15:0.95 · top-32,0,0,True
+INT4 Robust,after:15:0.95 · top-1,0,0,True
+INT4 Robust,after:15:0.95 · top-4,0,0,True
+INT4 Robust,after:15:0.95 · top-16,0,0,True
+INT4 Robust,after:15:0.95 · top-32,0,0,True
+INT4 Robust,after:19:0.99 · top-1,0,0,True
+INT4 Robust,after:19:0.99 · top-4,0,0,True
+INT4 Robust,after:19:0.99 · top-16,0,0,True
+INT4 Robust,after:19:0.99 · top-32,0,0,True
+Benchmark rộng,aso-fp32,0,0,True
+Benchmark rộng,dual-dense,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,dual-fusion25,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,dual-fusion50,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,fp32-10pct,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,fusion-centroids,0,0,True
+Benchmark rộng,fusion-pca64-wide,0,0,True
+Benchmark rộng,fusion-pca64,0,0,True
+Benchmark rộng,fusion-spatial,0,0,True
+Benchmark rộng,layer1-dense,0,0,True
+Benchmark rộng,layer1-layer2-wide,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,layer1-layer2,0,0,True
+Benchmark rộng,layer2-pca96,0,0,True
+Benchmark rộng,lite-pca32,0,0,True
+Benchmark rộng,mh-pca64,0,0,True
+Benchmark rộng,robust-11,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,robust-19,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,robust-cal,0,0,True
+Benchmark rộng,robust-cal11,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,robust-cal19,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,robust-cal21,0,0,True
+Benchmark rộng,robust-cal27,0,0,True
+Benchmark rộng,robust-coarse11,0,0,True
+Benchmark rộng,robust-coarse15-k24,0,0,True
+Benchmark rộng,robust-coarse15-k32,0,0,True
+Benchmark rộng,robust-coarse15,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,robust-coarse19-k24,0,0,True
+Benchmark rộng,robust-coarse19-k32,0,0,True
+Benchmark rộng,robust-coarse19,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,robust-sharp,0,0,True
+Benchmark rộng,robust-strong,0,0,True
+Benchmark rộng,soft-int4,0,0,True
+Benchmark rộng,uint4-32k-cal,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,uint4-32k,0,0,True
+Benchmark rộng,uint4-384,0,0,True
+Benchmark rộng,uint4-cal11,0,0,True
+Benchmark rộng,uint4-cal19,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,uint4-cal27,0 1 2 3 4,0 1 2 3 4,True
+Benchmark rộng,uint4-pos,0,0,True
+Benchmark rộng,uint4-strong,0,0,True
+Benchmark rộng,uint4,0,0,True
+Backend,robust-coarse15 · fp16-packed,0 1 2 3 4,0 1 2 3 4,True
+Backend,robust-coarse19 · fp16-packed,0 1 2 3 4,0 1 2 3 4,True
+Backend,uint4-32k-cal · fp16-packed,0 1 2 3 4,0 1 2 3 4,True
+Backend,uint4-cal19 · fp16-packed,0 1 2 3 4,0 1 2 3 4,True
+Backend,robust-coarse15 · fp16-decoded,0 1 2 3 4,0 1 2 3 4,True
+Backend,robust-coarse15 · fp32-decoded,0 1 2 3 4,0 1 2 3 4,True
+Backend,robust-coarse15 · fp32-packed,0 1 2 3 4,0 1 2 3 4,True
+Backend,uint4-cal19 · fp16-decoded,0 1 2 3 4,0 1 2 3 4,True
+Backend,uint4-cal19 · fp32-decoded,0 1 2 3 4,0 1 2 3 4,True
+Backend,uint4-cal19 · fp32-packed,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,dino-deep,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,dino-mid,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,dino-two,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,dual-fusion25,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,hybrid-agreement,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,hybrid-compact-deep,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,hybrid-compact-mid,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,hybrid-mid45,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,hybrid-wide,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,hybrid25,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,hybrid45,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,wrn-gpu-replay,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,wrn-spatial-wide,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,wrn-spatial,0 1 2 3 4,0 1 2 3 4,True
+Hybrid DINOv2,normal-adaptive,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,block12-only,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,block6-only,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,fp16-bank,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,hybrid-compact-mid,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-dino-contrast,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-dino-map,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-dino,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-gaussian,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-spatial-spread,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-spatial,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-wrn-contrast,0 1 2 3 4,0 1 2 3 4,True
+Ablation Hybrid Mid,without-wrn,0 1 2 3 4,0 1 2 3 4,True

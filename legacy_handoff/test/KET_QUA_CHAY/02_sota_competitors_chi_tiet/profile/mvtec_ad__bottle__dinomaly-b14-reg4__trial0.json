@@ -1,0 +1,16 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "bottle",
+  "model": "dinomaly-b14-reg4",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 245595149,
+  "encoder_vram_bytes": 346328064,
+  "head_or_bank_vram_bytes": 245563392,
+  "p50_ms": 101.29424999468029,
+  "p95_ms": 114.95837003458291,
+  "mean_ms": 102.74025699822232,
+  "throughput_ips": 9.733283030597272,
+  "infer_vram_peak_bytes": 691916288,
+  "infer_rss_peak_bytes": 1476702208
+}

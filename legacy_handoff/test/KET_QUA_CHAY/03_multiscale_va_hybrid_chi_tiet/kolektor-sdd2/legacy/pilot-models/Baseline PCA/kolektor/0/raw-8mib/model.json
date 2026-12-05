@@ -1,0 +1,33 @@
+{
+  "backbone": "wideresnet50",
+  "bank_file": "bank.faiss",
+  "bank_vectors": 2047,
+  "budget_bytes": 8388608,
+  "category": "kolektor",
+  "crop": 224,
+  "dimension": 1024,
+  "dtype": "float32",
+  "format": "budget-patchcore-v1",
+  "grid": [
+    28,
+    28
+  ],
+  "index_header_bytes": 45,
+  "knn": 1,
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "method": "raw",
+  "patchsize": 3,
+  "projection": null,
+  "protocol_hash": "5075a5757a5db1bebfff03f71c288880714d16d93c5f4d7367c2f6ee0e7d13b1",
+  "raw_dimension": 1024,
+  "resize": 256,
+  "score": "max_patch_squared_l2",
+  "seed": 0,
+  "smoothing_sigma": 4,
+  "transform_bytes": 0,
+  "weights": "IMAGENET1K_V1",
+  "whiten": false
+}

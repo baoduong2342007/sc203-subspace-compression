@@ -1,0 +1,25 @@
+dataset,category,model,build_seconds,artifact_mib,image_auroc_pct,small_aupro_05_pct,aupro_30_pct,pixel_ap_pct
+mvtec_ad,bottle,rd4ad-wrn50,71.8,122.551,100.0,60.0,90.991,65.649
+mvtec_ad,bottle,rd4ad-wrn50-200ep,137.63,122.551,100.0,58.772,91.03,66.859
+mvtec_ad,bottle,supersimplenet-wrn50,240.47,16.903,99.841,32.474,84.928,55.469
+mvtec_ad,bottle,dinomaly-b14-reg4,1321.51,117.117,100.0,72.888,96.49,85.929
+mvtec_ad,bottle,multiscale-subspace-v2-s14 (5s),0.56,0.165,100.0,87.31,96.481,83.446
+mvtec_ad,bottle,multiscale-subspace-v2-b14 (5s),0.98,0.4518,100.0,86.757,96.927,85.054
+mvtec_ad,screw,rd4ad-wrn50,156.88,122.551,96.987,46.697,86.081,25.523
+mvtec_ad,screw,rd4ad-wrn50-200ep,142.21,122.551,98.196,50.374,87.4,29.619
+mvtec_ad,screw,supersimplenet-wrn50,289.0,16.903,46.341,35.329,81.554,19.881
+mvtec_ad,screw,dinomaly-b14-reg4,1321.51,117.117,97.028,81.438,98.28,52.272
+mvtec_ad,screw,multiscale-subspace-v2-s14 (5s),0.56,0.1413,89.99,67.178,95.531,49.687
+mvtec_ad,screw,multiscale-subspace-v2-b14 (5s),1.1,0.437,95.261,79.743,97.331,58.514
+kolektor_sdd2,kolektor,rd4ad-wrn50,156.74,122.551,93.844,76.104,96.637,54.515
+kolektor_sdd2,kolektor,rd4ad-wrn50-200ep,139.5,122.551,94.46,72.76,95.954,52.464
+kolektor_sdd2,kolektor,supersimplenet-wrn50,290.2,16.903,90.221,60.784,90.545,44.528
+kolektor_sdd2,kolektor,dinomaly-b14-reg4,644.42,117.117,97.45,82.703,98.631,68.566
+kolektor_sdd2,kolektor,multiscale-subspace-v2-s14 (5s),0.84,0.1334,95.592,91.694,98.547,67.194
+kolektor_sdd2,kolektor,multiscale-subspace-v2-b14 (5s),1.13,0.3796,96.84,93.348,98.979,71.854
+visa,candle,rd4ad-wrn50,114.26,122.551,93.63,88.192,97.285,23.66
+visa,candle,rd4ad-wrn50-200ep,140.23,122.551,94.9,88.248,96.49,23.074
+visa,candle,supersimplenet-wrn50,290.0,16.903,94.88,83.453,92.764,16.025
+visa,candle,dinomaly-b14-reg4,2004.39,117.117,97.4,87.494,96.688,32.394
+visa,candle,multiscale-subspace-v2-s14 (5s),0.56,0.1607,95.874,94.768,98.336,28.057
+visa,candle,multiscale-subspace-v2-b14 (5s),1.47,0.4519,96.238,94.025,98.629,34.612

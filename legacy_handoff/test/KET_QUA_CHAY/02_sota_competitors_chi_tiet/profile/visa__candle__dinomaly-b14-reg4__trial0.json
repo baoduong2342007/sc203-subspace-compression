@@ -1,0 +1,16 @@
+{
+  "dataset": "visa",
+  "category": "candle",
+  "model": "dinomaly-b14-reg4",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 245594733,
+  "encoder_vram_bytes": 346328064,
+  "head_or_bank_vram_bytes": 245563392,
+  "p50_ms": 74.39434999832883,
+  "p95_ms": 84.03367502032779,
+  "mean_ms": 76.02926999446936,
+  "throughput_ips": 13.152829167934186,
+  "infer_vram_peak_bytes": 691916288,
+  "infer_rss_peak_bytes": 2057252864
+}

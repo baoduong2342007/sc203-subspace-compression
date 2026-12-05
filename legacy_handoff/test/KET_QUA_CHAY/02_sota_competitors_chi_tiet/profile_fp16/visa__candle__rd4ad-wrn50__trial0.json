@@ -1,0 +1,22 @@
+{
+  "dataset": "visa",
+  "category": "candle",
+  "model": "rd4ad-wrn50",
+  "precision": "fp16",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 256924779,
+  "encoder_vram_bytes": 49725056,
+  "head_or_bank_vram_bytes": 128279552,
+  "fwd_p50_ms": 27.51994994468987,
+  "fwd_p95_ms": 32.88854997372255,
+  "fwd_mean_ms": 28.042018989799544,
+  "fwd_throughput_ips": 35.6607703733371,
+  "fwd_vram_peak_bytes": 208080896,
+  "e2e_p50_ms": 38.20445004384965,
+  "e2e_p95_ms": 43.453249987214804,
+  "e2e_mean_ms": 38.49195200018585,
+  "e2e_throughput_ips": 25.97945669253593,
+  "infer_vram_peak_bytes": 208474112,
+  "infer_rss_peak_bytes": 2351476736
+}

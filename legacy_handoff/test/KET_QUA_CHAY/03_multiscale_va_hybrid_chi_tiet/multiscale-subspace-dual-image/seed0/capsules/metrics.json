@@ -1,0 +1,31 @@
+{
+  "dataset": "visa",
+  "category": "capsules",
+  "seed": 0,
+  "manifest_sha256": "2c54b3f5e050d2acca0f86a85e7cfd1e8f6b3fb73e42147ee83da02bc2192892",
+  "bank_bytes": 557840,
+  "bank_sha256": "1d977c22409563941ed0e12a60d278d3da4d4a00f96faaefe4e21c73bd4571dc",
+  "encoder_sha256": "c4095a78b0ffa292bf509c57626e01e173ab318bfacc255941c20e47bfdf86d6",
+  "v3_sha256": "acb6b081725a530b7d1851886d8d5d5a5ee9a3671f669b7c86ce7836b279ee47",
+  "encoder_bytes": 316116976,
+  "fit_seconds": 33.815031300000555,
+  "test_images": 160,
+  "inference_batch": 2,
+  "shared_forward_seeds": [
+    0
+  ],
+  "test_seconds": 18.047603700000764,
+  "peak_inference_allocated_bytes": 495663616,
+  "image_auroc": 0.9918333333333333,
+  "image_ap": 0.9951706450341593,
+  "small_aupro_05": 0.904484749081211,
+  "small_aupro_10": 0.9461776744406123,
+  "small_aupro_30": 0.9820592248135368,
+  "aupro_05": 0.9432190312141531,
+  "aupro_10": 0.9673025196821303,
+  "aupro_30": 0.9884319547882996,
+  "pixel_auroc": 0.9940270528847256,
+  "pixel_ap": 0.5466133739387997,
+  "regions": 136,
+  "small_regions": 35
+}

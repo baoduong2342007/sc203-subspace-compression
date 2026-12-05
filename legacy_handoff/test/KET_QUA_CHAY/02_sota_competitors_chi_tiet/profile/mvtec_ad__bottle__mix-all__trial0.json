@@ -1,0 +1,16 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "bottle",
+  "model": "mix-all",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 437692,
+  "encoder_vram_bytes": 53357568,
+  "head_or_bank_vram_bytes": 2685440,
+  "p50_ms": 52.03434999566525,
+  "p95_ms": 63.8189600140322,
+  "mean_ms": 52.328206995734945,
+  "throughput_ips": 19.110152199205025,
+  "infer_vram_peak_bytes": 102096384,
+  "infer_rss_peak_bytes": 2018942976
+}

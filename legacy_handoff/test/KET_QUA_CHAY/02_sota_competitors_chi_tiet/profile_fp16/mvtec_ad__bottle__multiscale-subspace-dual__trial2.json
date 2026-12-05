@@ -1,0 +1,22 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "bottle",
+  "model": "multiscale-subspace-dual",
+  "precision": "fp16",
+  "trial": 2,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 604500,
+  "encoder_vram_bytes": 328934400,
+  "head_or_bank_vram_bytes": 2471424,
+  "fwd_p50_ms": 63.41860000065935,
+  "fwd_p95_ms": 66.61105500115809,
+  "fwd_mean_ms": 64.22645599999669,
+  "fwd_throughput_ips": 15.569907827392058,
+  "fwd_vram_peak_bytes": 438263296,
+  "e2e_p50_ms": 104.95815000103903,
+  "e2e_p95_ms": 121.86706000065895,
+  "e2e_mean_ms": 106.888862000269,
+  "e2e_throughput_ips": 9.355511708951335,
+  "infer_vram_peak_bytes": 446609408,
+  "infer_rss_peak_bytes": 1892032512
+}

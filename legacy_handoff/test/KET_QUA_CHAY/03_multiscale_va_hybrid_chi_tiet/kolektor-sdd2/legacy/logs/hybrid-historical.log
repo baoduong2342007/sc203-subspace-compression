@@ -1,0 +1,3 @@
+Cached matching DINOv2 and WRN scores for kolektor
+Quality for kolektor: dual-fusion25, wrn-gpu-replay, wrn-spatial, wrn-spatial-wide, dino-mid, dino-deep, dino-two, hybrid-compact-mid, hybrid-compact-deep, hybrid25, hybrid45, hybrid-mid45, hybrid-wide, hybrid-agreement
+kolektor: dino-mid

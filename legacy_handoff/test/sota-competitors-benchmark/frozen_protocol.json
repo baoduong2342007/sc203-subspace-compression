@@ -1,0 +1,48 @@
+{
+  "locked_at_utc": "2026-11-30T08:45:31.299390+00:00",
+  "purpose": "Frozen zero-tuning protocol prior to VisA 12-class download/evaluation and 5-seed synchronization",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "official_models": {
+    "flagship_primary": [
+      "hybrid-agreement-compact",
+      "mix-dino"
+    ],
+    "ultra_compact_flagship": [
+      "cg-mix-b+c+d"
+    ],
+    "companions": [
+      "mix-all",
+      "hybrid-compact-mid"
+    ],
+    "policy_search_ablation": [
+      "compact__fine-context"
+    ]
+  },
+  "preprocessing": {
+    "mvtec_ad": "center_crop_views (WRN: resize 256 -> crop 224; DINO: resize 448 -> crop 392)",
+    "kolektor_sdd2": "full_frame_views (WRN: resize 224x224; DINO: resize 392x392)",
+    "visa": "full_frame_views (WRN: resize 224x224; DINO: resize 392x392)"
+  },
+  "split_protocol": {
+    "calibration_fraction": 0.2,
+    "calibration_split_seed": 0,
+    "mask_size": [
+      224,
+      224
+    ],
+    "small_area_threshold": 0.005
+  },
+  "algorithm_sha256": {
+    "cg_mix.py": "aeeec631e8a74d50cd0ec0632e55a597d220935839c9d0dc0829bb0561f7c466",
+    "advanced.py": "1989adcd84f9d9fcf4d76a70a4f3314d74bb851ba7b9de68cd9e8f55ee1dbf8a",
+    "benchmark_ensemble.py": "b93035d5ac4b0224a5fddb577b16ae9670b43cfe64ed1f75e47296d9e2e49e6a",
+    "foundation_heads.py": "20bc8b5ddd08a913985dd21831cf9b7c47c2d8f4ada1ff2943751cca013d8684",
+    "search_50.py": "a8f464abf998ad0100cf3ed30bac0f18d86d9ea9491176aec18f47bcfd5ee5b9"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "screw",
+  "model": "rd4ad-wrn50",
+  "precision": "fp16",
+  "trial": 1,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 256925805,
+  "encoder_vram_bytes": 49725056,
+  "head_or_bank_vram_bytes": 128279552,
+  "fwd_p50_ms": 27.11459994316101,
+  "fwd_p95_ms": 32.572525006253265,
+  "fwd_mean_ms": 27.706451995763928,
+  "fwd_throughput_ips": 36.09267618072827,
+  "fwd_vram_peak_bytes": 208080896,
+  "e2e_p50_ms": 40.254399995319545,
+  "e2e_p95_ms": 47.09794503287412,
+  "e2e_mean_ms": 41.25772399595007,
+  "e2e_throughput_ips": 24.237885737423657,
+  "infer_vram_peak_bytes": 208474112,
+  "infer_rss_peak_bytes": 2341036032
+}

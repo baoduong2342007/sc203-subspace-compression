@@ -1,0 +1,25 @@
+{
+  "dataset": "btad",
+  "folder": "multiscale-subspace-v2-btad-dual",
+  "primary_metric": "small_aupro_05",
+  "comparison_model": "rad-dinov3-b16",
+  "tested_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "images_unique_across_seeds": 741,
+  "seed0_delta_pp": 1.458487668226887,
+  "seed0_class_bootstrap_interval_pp": [
+    -0.4846268647473342,
+    5.3178070145358305
+  ],
+  "wilcoxon_two_sided_p": 1.0,
+  "paired_t_two_sided_p": 0.5286482041198464,
+  "wins_vs_macro_leader": 1,
+  "wins_vs_best_individual_category_result": 1,
+  "seed0_deployment_bytes": 317922127,
+  "max_bank_bytes": 609471
+}

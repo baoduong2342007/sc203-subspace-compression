@@ -1,0 +1,16 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "bottle",
+  "model": "rd4ad-wrn50",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 256926147,
+  "encoder_vram_bytes": 99450112,
+  "head_or_bank_vram_bytes": 256559104,
+  "p50_ms": 27.54920002189465,
+  "p95_ms": 31.770420048269443,
+  "mean_ms": 27.955742003396153,
+  "throughput_ips": 35.77082661152463,
+  "infer_vram_peak_bytes": 398411264,
+  "infer_rss_peak_bytes": 1943797760
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "kolektor_sdd2",
+  "category": "kolektor",
+  "model": "rd4ad-wrn50",
+  "precision": "fp16",
+  "trial": 1,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 256928541,
+  "encoder_vram_bytes": 49725056,
+  "head_or_bank_vram_bytes": 128279552,
+  "fwd_p50_ms": 26.741250010672957,
+  "fwd_p95_ms": 30.197014991426837,
+  "fwd_mean_ms": 27.009894998045638,
+  "fwd_throughput_ips": 37.023468624086,
+  "fwd_vram_peak_bytes": 208080896,
+  "e2e_p50_ms": 33.02229999098927,
+  "e2e_p95_ms": 38.76587995328009,
+  "e2e_mean_ms": 33.51222400087863,
+  "e2e_throughput_ips": 29.839857837360533,
+  "infer_vram_peak_bytes": 208474112,
+  "infer_rss_peak_bytes": 2336329728
+}

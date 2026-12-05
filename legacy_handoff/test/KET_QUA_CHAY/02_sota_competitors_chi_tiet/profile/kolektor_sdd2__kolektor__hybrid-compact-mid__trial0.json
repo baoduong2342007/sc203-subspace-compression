@@ -1,0 +1,16 @@
+{
+  "dataset": "kolektor_sdd2",
+  "category": "kolektor",
+  "model": "hybrid-compact-mid",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 342190,
+  "encoder_vram_bytes": 53357568,
+  "head_or_bank_vram_bytes": 1805312,
+  "p50_ms": 17.63904999825172,
+  "p95_ms": 21.537630032980815,
+  "mean_ms": 18.06127299903892,
+  "throughput_ips": 55.36708293226132,
+  "infer_vram_peak_bytes": 100759552,
+  "infer_rss_peak_bytes": 2040733696
+}

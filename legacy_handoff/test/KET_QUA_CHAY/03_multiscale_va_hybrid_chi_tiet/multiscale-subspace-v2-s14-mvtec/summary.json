@@ -1,0 +1,25 @@
+{
+  "dataset": "mvtec",
+  "folder": "multiscale-subspace-v2-s14-mvtec",
+  "primary_metric": "small_aupro_05",
+  "comparison_model": "rad-dinov3-b16",
+  "tested_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "images_unique_across_seeds": 1725,
+  "seed0_delta_pp": 3.7043199951478942,
+  "seed0_class_bootstrap_interval_pp": [
+    0.9594669306387815,
+    6.2265832054885335
+  ],
+  "wilcoxon_two_sided_p": 0.01806640625,
+  "paired_t_two_sided_p": 0.017860490713493854,
+  "wins_vs_macro_leader": 13,
+  "wins_vs_best_individual_category_result": 8,
+  "seed0_deployment_bytes": 39311059,
+  "max_bank_bytes": 175567
+}

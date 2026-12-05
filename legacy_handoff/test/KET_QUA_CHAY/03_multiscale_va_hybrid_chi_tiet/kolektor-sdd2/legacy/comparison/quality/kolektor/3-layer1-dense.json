@@ -1,0 +1,1 @@
+{"method": "layer1-dense", "category": "kolektor", "seed": 3, "test_images": 1004, "manifest_sha256": "5075a5757a5db1bebfff03f71c288880714d16d93c5f4d7367c2f6ee0e7d13b1", "patches": 740, "artifact_bytes": 97237, "image_auroc": 0.9496339231238535, "aupro_05": 0.788847791888587, "aupro_30": 0.885054506136107, "small_aupro_05": 0.7827286485966681, "regions": 120, "small_regions": 30}

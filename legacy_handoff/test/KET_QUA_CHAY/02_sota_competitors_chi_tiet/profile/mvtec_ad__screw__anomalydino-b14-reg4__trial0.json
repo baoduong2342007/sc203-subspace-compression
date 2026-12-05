@@ -1,0 +1,16 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "screw",
+  "model": "anomalydino-b14-reg4",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 308281344,
+  "encoder_vram_bytes": 346618880,
+  "head_or_bank_vram_bytes": 341835776,
+  "p50_ms": 35.74615003890358,
+  "p95_ms": 37.70010996959172,
+  "mean_ms": 35.67506299819797,
+  "throughput_ips": 28.0307844179704,
+  "infer_vram_peak_bytes": 891164672,
+  "infer_rss_peak_bytes": 1953439744
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "screw",
+  "model": "multiscale-subspace-s14",
+  "precision": "fp16",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 150367,
+  "encoder_vram_bytes": 37955584,
+  "head_or_bank_vram_bytes": 567808,
+  "fwd_p50_ms": 18.162299998948583,
+  "fwd_p95_ms": 21.901295001953258,
+  "fwd_mean_ms": 18.64740699998947,
+  "fwd_throughput_ips": 53.626758937613396,
+  "fwd_vram_peak_bytes": 109254656,
+  "e2e_p50_ms": 48.67829999966489,
+  "e2e_p95_ms": 52.20756499875279,
+  "e2e_mean_ms": 48.7081419997412,
+  "e2e_throughput_ips": 20.53044848241826,
+  "infer_vram_peak_bytes": 114427904,
+  "infer_rss_peak_bytes": 1853227008
+}

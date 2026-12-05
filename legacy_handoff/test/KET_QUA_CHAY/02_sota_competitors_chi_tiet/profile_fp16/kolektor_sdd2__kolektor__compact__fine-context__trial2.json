@@ -1,0 +1,22 @@
+{
+  "dataset": "kolektor_sdd2",
+  "category": "kolektor",
+  "model": "compact__fine-context",
+  "precision": "fp16",
+  "trial": 2,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 582052,
+  "encoder_vram_bytes": 53357568,
+  "head_or_bank_vram_bytes": 3590656,
+  "fwd_p50_ms": 10.858500027097762,
+  "fwd_p95_ms": 14.937559905229136,
+  "fwd_mean_ms": 11.459194005001336,
+  "fwd_throughput_ips": 87.2661724344271,
+  "fwd_vram_peak_bytes": 103768064,
+  "e2e_p50_ms": 18.638000008650124,
+  "e2e_p95_ms": 23.08334496919997,
+  "e2e_mean_ms": 19.350246000103652,
+  "e2e_throughput_ips": 51.6789295595851,
+  "infer_vram_peak_bytes": 103768064,
+  "infer_rss_peak_bytes": 2044682240
+}

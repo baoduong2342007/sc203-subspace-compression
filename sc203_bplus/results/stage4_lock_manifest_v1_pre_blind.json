@@ -1,0 +1,80 @@
+{
+  "locked_at_utc": "2026-12-04T13:19:45.405841+00:00",
+  "protocol_version": "sc203-v3-bplus-2026-12",
+  "locked_pipeline": {
+    "backbone": "vit_base_patch14_dinov2.lvd142m",
+    "scales": [
+      392,
+      784
+    ],
+    "blocks": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "head_free": true,
+    "alpha": null,
+    "use_context": false,
+    "global_mode": "none",
+    "blur_ksize": 3,
+    "blur_sigma": 4.0,
+    "allocation_mode": "equal",
+    "minor_strategy": "contiguous",
+    "primary_method": "adaptive_int8_256k (and adaptive_int8_full for H1)",
+    "ultra_compact_method": "adaptive_int4_dct_64k (and adaptive_int4_dct_full for H4)"
+  },
+  "locked_models": [
+    "top_fp16_full",
+    "top_int8_full",
+    "adaptive_int8_full",
+    "adaptive_int4_raw_full",
+    "adaptive_int4_dct_full",
+    "top_int8_256k",
+    "adaptive_int8_256k",
+    "adaptive_int4_dct_256k",
+    "top_int8_128k",
+    "adaptive_int8_128k",
+    "adaptive_int4_raw_128k",
+    "adaptive_int4_dct_128k",
+    "top_int8_64k",
+    "adaptive_int8_64k",
+    "adaptive_int4_raw_64k",
+    "adaptive_int4_dct_64k"
+  ],
+  "locked_contrasts": [
+    "H1_adaptive_int8_vs_top_int8_full",
+    "H1_adaptive_int8_vs_top_fp16_full",
+    "H2_256k_adaptive_int8_vs_top_int8",
+    "H2_128k_adaptive_int8_vs_top_int8",
+    "H2_64k_adaptive_int8_vs_top_int8",
+    "H4_full_dct_int4_vs_raw_int4",
+    "H4_full_dct_int4_vs_top_fp16",
+    "H4_128k_dct_int4_vs_top_int8",
+    "H4_128k_dct_int4_vs_raw_int4",
+    "H4_64k_dct_int4_vs_adaptive_int8",
+    "H4_64k_dct_int4_vs_raw_int4"
+  ],
+  "ad2_submission_priority": [
+    "adaptive_int8_256k",
+    "top_int8_256k",
+    "adaptive_int4_dct_full",
+    "adaptive_int4_dct_64k"
+  ],
+  "ad2_threshold_rule": "99.5th percentile of validation/good continuous anomaly maps",
+  "code_sha256": {
+    "__init__.py": "50735b6416fef0a57fffc76301c15904ab77a09ba030dab358e7c5d9e3344a87",
+    "ablation_heads.py": "d1b14f28290ef3a414aac9768f91631816eff43a1298af6eef8a89fbc1fb4f62",
+    "checkpointing.py": "ccb9e61ada13d34b47ea907d68818ef945bc4ac13cdfb954a4e2acbb0c314425",
+    "datasets_extra.py": "9c2f51b8206c46d5196b709986a6a943436f277def084427e7d240cdb4d1d391",
+    "features.py": "ef78573275d58369ee9efff8c26208b9186c5981f45f44da333306898fbb7ea9",
+    "metrics.py": "4040f78c9ad20bac09c3af6053277fdc5a4ccee4ac36e44ec4cff56f2cda1814",
+    "runners/__init__.py": "1ab15cf9b3ebb74002e88127c05e9608274fdcdf460b7b7a38805044cd6b1df3",
+    "runners/stage0_setup.py": "48cd859687789af776eed3fe3ce74ce9d3c593f307eda690171d6d3f5cf05b29",
+    "runners/stage1_stage2_dev.py": "3ff2cc142776bcb7d3310f5506cbcbf4c18c09a8ed5bd86bda06a0a25c0c7192",
+    "runners/stage2_reaudit_and_b59.py": "689cea12e7a86983a5c556d560c677323317415ccddf7b1871dc4a201f5bfea9",
+    "runners/stage3_stage4_blind.py": "496fd26bd901d0005ff5022b0385190ba209061328cf71c737cc2517f8f9b350",
+    "subspace_codec.py": "a1ee54759df039121e6d0fd828d5d64ffb19331c796d18bfec309d65d0b7b761"
+  },
+  "lock_manifest_sha256": "892a031e8975df65ab6e0ed6758492e55e3e861cdf7606e3654fab61ae41fa3b"
+}

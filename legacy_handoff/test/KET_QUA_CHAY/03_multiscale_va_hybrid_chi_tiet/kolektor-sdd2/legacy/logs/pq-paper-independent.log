@@ -1,0 +1,9 @@
+ERROR:root:micromind not found in current environment
+Embedding Extraction:
+Coreset Extraction:
+cpu
+torch.Size([200704, 160])
+   Fitting random projections. Start dim = torch.Size([200704, 160]).
+   Error: could not project vectors. Please increase `eps`.
+pq-paper fit kolektor
+pq-paper quality kolektor

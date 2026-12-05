@@ -1,0 +1,1 @@
+{"category": "kolektor", "seed": 2, "method": "block12-only", "images": 1004, "manifest_sha256": "5075a5757a5db1bebfff03f71c288880714d16d93c5f4d7367c2f6ee0e7d13b1", "artifact_bytes": 346577, "image_auroc": 0.9629448850925335, "aupro_05": 0.9322437490379744, "aupro_30": 0.983663393665382, "small_aupro_05": 0.859678266442607, "regions": 120, "small_regions": 30}

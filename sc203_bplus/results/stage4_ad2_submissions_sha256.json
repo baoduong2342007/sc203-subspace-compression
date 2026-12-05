@@ -1,0 +1,22 @@
+{
+  "adaptive_int8_256k": {
+    "file": "mvtec_ad2_submission_adaptive_int8_256k.tar.gz",
+    "bytes": 15268466168,
+    "sha256": "12b74796f1704a3ab262faae34e960bcc196e4aefd3aa15c6140fa1fc0d65d7f"
+  },
+  "top_int8_256k": {
+    "file": "mvtec_ad2_submission_top_int8_256k.tar.gz",
+    "bytes": 14568673307,
+    "sha256": "9c0cd90a9a595f202ac0fc309a61a7d490c2ccc502304ae52e5ec88ac6ac1b4b"
+  },
+  "adaptive_int4_dct_full": {
+    "file": "mvtec_ad2_submission_adaptive_int4_dct_full.tar.gz",
+    "bytes": 14521100740,
+    "sha256": "d5e4816c9516c4598d8636b5a73edcc14910b9ffe3baff0347988bea2ab8c209"
+  },
+  "adaptive_int4_dct_64k": {
+    "file": "mvtec_ad2_submission_adaptive_int4_dct_64k.tar.gz",
+    "bytes": 14495440413,
+    "sha256": "fb2c2b458db08d83864830e37c20b15444af371b3de7fdd239a7958bf4f3087b"
+  }
+}

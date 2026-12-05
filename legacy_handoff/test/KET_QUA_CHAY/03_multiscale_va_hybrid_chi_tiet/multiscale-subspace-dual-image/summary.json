@@ -1,0 +1,23 @@
+{
+  "dataset": "visa",
+  "primary_metric": "small_aupro_05",
+  "practical_target_pp": 3.0,
+  "comparison_model": "dinomaly-b14-reg4",
+  "tested_seeds": [
+    0
+  ],
+  "images_unique_across_seeds": 2162,
+  "seed0_delta_pp": 6.366233899348898,
+  "seed0_class_bootstrap_interval_pp": [
+    3.522193809031176,
+    9.290451505725398
+  ],
+  "wins_vs_macro_leader": 11,
+  "wins_vs_best_individual_category_result": 9,
+  "seed0_deployment_bytes": 322904151,
+  "max_bank_bytes": 571021,
+  "primary_comparison": "Same manifest and seed 0. Extra seeds vary normal sampling on the same test images.",
+  "bootstrap_unit": "Category pairs. Descriptive sensitivity to the observed mix of categories.",
+  "seed0_non_pcb_delta_pp": 7.977921178808309,
+  "seed0_pcb_delta_pp": 3.142859340430075
+}

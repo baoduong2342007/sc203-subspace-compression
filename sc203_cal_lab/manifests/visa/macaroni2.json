@@ -1,0 +1,5911 @@
+{
+  "schema_version": 1,
+  "dataset": "visa",
+  "category": "macaroni2",
+  "split_csv": "split_csv/1cls.csv",
+  "split_seed": 0,
+  "calibration_fraction": 0.2,
+  "coverage_fallback_masks": 0,
+  "records": [
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0000.JPG",
+      "path": "macaroni2/Data/Images/Normal/0000.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0001.JPG",
+      "path": "macaroni2/Data/Images/Normal/0001.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0002.JPG",
+      "path": "macaroni2/Data/Images/Normal/0002.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0003.JPG",
+      "path": "macaroni2/Data/Images/Normal/0003.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0004.JPG",
+      "path": "macaroni2/Data/Images/Normal/0004.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0005.JPG",
+      "path": "macaroni2/Data/Images/Normal/0005.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0006.JPG",
+      "path": "macaroni2/Data/Images/Normal/0006.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0007.JPG",
+      "path": "macaroni2/Data/Images/Normal/0007.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0008.JPG",
+      "path": "macaroni2/Data/Images/Normal/0008.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0009.JPG",
+      "path": "macaroni2/Data/Images/Normal/0009.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0010.JPG",
+      "path": "macaroni2/Data/Images/Normal/0010.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0012.JPG",
+      "path": "macaroni2/Data/Images/Normal/0012.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0014.JPG",
+      "path": "macaroni2/Data/Images/Normal/0014.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0015.JPG",
+      "path": "macaroni2/Data/Images/Normal/0015.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0017.JPG",
+      "path": "macaroni2/Data/Images/Normal/0017.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0018.JPG",
+      "path": "macaroni2/Data/Images/Normal/0018.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0019.JPG",
+      "path": "macaroni2/Data/Images/Normal/0019.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0020.JPG",
+      "path": "macaroni2/Data/Images/Normal/0020.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0021.JPG",
+      "path": "macaroni2/Data/Images/Normal/0021.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0022.JPG",
+      "path": "macaroni2/Data/Images/Normal/0022.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0023.JPG",
+      "path": "macaroni2/Data/Images/Normal/0023.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0025.JPG",
+      "path": "macaroni2/Data/Images/Normal/0025.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0028.JPG",
+      "path": "macaroni2/Data/Images/Normal/0028.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0029.JPG",
+      "path": "macaroni2/Data/Images/Normal/0029.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0030.JPG",
+      "path": "macaroni2/Data/Images/Normal/0030.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0031.JPG",
+      "path": "macaroni2/Data/Images/Normal/0031.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0032.JPG",
+      "path": "macaroni2/Data/Images/Normal/0032.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0033.JPG",
+      "path": "macaroni2/Data/Images/Normal/0033.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0034.JPG",
+      "path": "macaroni2/Data/Images/Normal/0034.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0035.JPG",
+      "path": "macaroni2/Data/Images/Normal/0035.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0036.JPG",
+      "path": "macaroni2/Data/Images/Normal/0036.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0037.JPG",
+      "path": "macaroni2/Data/Images/Normal/0037.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0038.JPG",
+      "path": "macaroni2/Data/Images/Normal/0038.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0039.JPG",
+      "path": "macaroni2/Data/Images/Normal/0039.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0040.JPG",
+      "path": "macaroni2/Data/Images/Normal/0040.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0041.JPG",
+      "path": "macaroni2/Data/Images/Normal/0041.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0042.JPG",
+      "path": "macaroni2/Data/Images/Normal/0042.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0043.JPG",
+      "path": "macaroni2/Data/Images/Normal/0043.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0044.JPG",
+      "path": "macaroni2/Data/Images/Normal/0044.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0045.JPG",
+      "path": "macaroni2/Data/Images/Normal/0045.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0047.JPG",
+      "path": "macaroni2/Data/Images/Normal/0047.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0048.JPG",
+      "path": "macaroni2/Data/Images/Normal/0048.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0049.JPG",
+      "path": "macaroni2/Data/Images/Normal/0049.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0050.JPG",
+      "path": "macaroni2/Data/Images/Normal/0050.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0051.JPG",
+      "path": "macaroni2/Data/Images/Normal/0051.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0052.JPG",
+      "path": "macaroni2/Data/Images/Normal/0052.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0053.JPG",
+      "path": "macaroni2/Data/Images/Normal/0053.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0054.JPG",
+      "path": "macaroni2/Data/Images/Normal/0054.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0055.JPG",
+      "path": "macaroni2/Data/Images/Normal/0055.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0056.JPG",
+      "path": "macaroni2/Data/Images/Normal/0056.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0057.JPG",
+      "path": "macaroni2/Data/Images/Normal/0057.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0058.JPG",
+      "path": "macaroni2/Data/Images/Normal/0058.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0059.JPG",
+      "path": "macaroni2/Data/Images/Normal/0059.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0060.JPG",
+      "path": "macaroni2/Data/Images/Normal/0060.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0061.JPG",
+      "path": "macaroni2/Data/Images/Normal/0061.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0062.JPG",
+      "path": "macaroni2/Data/Images/Normal/0062.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0063.JPG",
+      "path": "macaroni2/Data/Images/Normal/0063.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0064.JPG",
+      "path": "macaroni2/Data/Images/Normal/0064.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0065.JPG",
+      "path": "macaroni2/Data/Images/Normal/0065.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0066.JPG",
+      "path": "macaroni2/Data/Images/Normal/0066.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0067.JPG",
+      "path": "macaroni2/Data/Images/Normal/0067.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0068.JPG",
+      "path": "macaroni2/Data/Images/Normal/0068.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0069.JPG",
+      "path": "macaroni2/Data/Images/Normal/0069.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0070.JPG",
+      "path": "macaroni2/Data/Images/Normal/0070.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0071.JPG",
+      "path": "macaroni2/Data/Images/Normal/0071.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0072.JPG",
+      "path": "macaroni2/Data/Images/Normal/0072.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0073.JPG",
+      "path": "macaroni2/Data/Images/Normal/0073.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0074.JPG",
+      "path": "macaroni2/Data/Images/Normal/0074.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0075.JPG",
+      "path": "macaroni2/Data/Images/Normal/0075.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0076.JPG",
+      "path": "macaroni2/Data/Images/Normal/0076.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0077.JPG",
+      "path": "macaroni2/Data/Images/Normal/0077.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0078.JPG",
+      "path": "macaroni2/Data/Images/Normal/0078.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0079.JPG",
+      "path": "macaroni2/Data/Images/Normal/0079.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0080.JPG",
+      "path": "macaroni2/Data/Images/Normal/0080.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0081.JPG",
+      "path": "macaroni2/Data/Images/Normal/0081.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0082.JPG",
+      "path": "macaroni2/Data/Images/Normal/0082.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0083.JPG",
+      "path": "macaroni2/Data/Images/Normal/0083.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0084.JPG",
+      "path": "macaroni2/Data/Images/Normal/0084.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0085.JPG",
+      "path": "macaroni2/Data/Images/Normal/0085.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0086.JPG",
+      "path": "macaroni2/Data/Images/Normal/0086.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0087.JPG",
+      "path": "macaroni2/Data/Images/Normal/0087.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0088.JPG",
+      "path": "macaroni2/Data/Images/Normal/0088.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0089.JPG",
+      "path": "macaroni2/Data/Images/Normal/0089.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0090.JPG",
+      "path": "macaroni2/Data/Images/Normal/0090.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0091.JPG",
+      "path": "macaroni2/Data/Images/Normal/0091.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0092.JPG",
+      "path": "macaroni2/Data/Images/Normal/0092.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0093.JPG",
+      "path": "macaroni2/Data/Images/Normal/0093.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0094.JPG",
+      "path": "macaroni2/Data/Images/Normal/0094.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0095.JPG",
+      "path": "macaroni2/Data/Images/Normal/0095.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0096.JPG",
+      "path": "macaroni2/Data/Images/Normal/0096.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0097.JPG",
+      "path": "macaroni2/Data/Images/Normal/0097.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0098.JPG",
+      "path": "macaroni2/Data/Images/Normal/0098.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0099.JPG",
+      "path": "macaroni2/Data/Images/Normal/0099.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0101.JPG",
+      "path": "macaroni2/Data/Images/Normal/0101.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0102.JPG",
+      "path": "macaroni2/Data/Images/Normal/0102.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0103.JPG",
+      "path": "macaroni2/Data/Images/Normal/0103.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0104.JPG",
+      "path": "macaroni2/Data/Images/Normal/0104.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0105.JPG",
+      "path": "macaroni2/Data/Images/Normal/0105.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0106.JPG",
+      "path": "macaroni2/Data/Images/Normal/0106.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0108.JPG",
+      "path": "macaroni2/Data/Images/Normal/0108.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0109.JPG",
+      "path": "macaroni2/Data/Images/Normal/0109.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0110.JPG",
+      "path": "macaroni2/Data/Images/Normal/0110.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0111.JPG",
+      "path": "macaroni2/Data/Images/Normal/0111.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0112.JPG",
+      "path": "macaroni2/Data/Images/Normal/0112.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0113.JPG",
+      "path": "macaroni2/Data/Images/Normal/0113.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0114.JPG",
+      "path": "macaroni2/Data/Images/Normal/0114.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0115.JPG",
+      "path": "macaroni2/Data/Images/Normal/0115.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0116.JPG",
+      "path": "macaroni2/Data/Images/Normal/0116.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0117.JPG",
+      "path": "macaroni2/Data/Images/Normal/0117.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0118.JPG",
+      "path": "macaroni2/Data/Images/Normal/0118.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0119.JPG",
+      "path": "macaroni2/Data/Images/Normal/0119.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0120.JPG",
+      "path": "macaroni2/Data/Images/Normal/0120.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0121.JPG",
+      "path": "macaroni2/Data/Images/Normal/0121.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0122.JPG",
+      "path": "macaroni2/Data/Images/Normal/0122.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0123.JPG",
+      "path": "macaroni2/Data/Images/Normal/0123.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0124.JPG",
+      "path": "macaroni2/Data/Images/Normal/0124.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0125.JPG",
+      "path": "macaroni2/Data/Images/Normal/0125.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0126.JPG",
+      "path": "macaroni2/Data/Images/Normal/0126.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0127.JPG",
+      "path": "macaroni2/Data/Images/Normal/0127.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0128.JPG",
+      "path": "macaroni2/Data/Images/Normal/0128.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0129.JPG",
+      "path": "macaroni2/Data/Images/Normal/0129.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0130.JPG",
+      "path": "macaroni2/Data/Images/Normal/0130.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0131.JPG",
+      "path": "macaroni2/Data/Images/Normal/0131.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0132.JPG",
+      "path": "macaroni2/Data/Images/Normal/0132.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0133.JPG",
+      "path": "macaroni2/Data/Images/Normal/0133.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0134.JPG",
+      "path": "macaroni2/Data/Images/Normal/0134.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0135.JPG",
+      "path": "macaroni2/Data/Images/Normal/0135.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0136.JPG",
+      "path": "macaroni2/Data/Images/Normal/0136.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0137.JPG",
+      "path": "macaroni2/Data/Images/Normal/0137.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0138.JPG",
+      "path": "macaroni2/Data/Images/Normal/0138.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0139.JPG",
+      "path": "macaroni2/Data/Images/Normal/0139.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0140.JPG",
+      "path": "macaroni2/Data/Images/Normal/0140.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0141.JPG",
+      "path": "macaroni2/Data/Images/Normal/0141.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0142.JPG",
+      "path": "macaroni2/Data/Images/Normal/0142.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0143.JPG",
+      "path": "macaroni2/Data/Images/Normal/0143.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0144.JPG",
+      "path": "macaroni2/Data/Images/Normal/0144.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0145.JPG",
+      "path": "macaroni2/Data/Images/Normal/0145.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0146.JPG",
+      "path": "macaroni2/Data/Images/Normal/0146.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0147.JPG",
+      "path": "macaroni2/Data/Images/Normal/0147.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0148.JPG",
+      "path": "macaroni2/Data/Images/Normal/0148.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0149.JPG",
+      "path": "macaroni2/Data/Images/Normal/0149.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0150.JPG",
+      "path": "macaroni2/Data/Images/Normal/0150.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0151.JPG",
+      "path": "macaroni2/Data/Images/Normal/0151.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0152.JPG",
+      "path": "macaroni2/Data/Images/Normal/0152.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0153.JPG",
+      "path": "macaroni2/Data/Images/Normal/0153.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0154.JPG",
+      "path": "macaroni2/Data/Images/Normal/0154.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0155.JPG",
+      "path": "macaroni2/Data/Images/Normal/0155.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0156.JPG",
+      "path": "macaroni2/Data/Images/Normal/0156.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0157.JPG",
+      "path": "macaroni2/Data/Images/Normal/0157.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0158.JPG",
+      "path": "macaroni2/Data/Images/Normal/0158.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0160.JPG",
+      "path": "macaroni2/Data/Images/Normal/0160.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0161.JPG",
+      "path": "macaroni2/Data/Images/Normal/0161.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0162.JPG",
+      "path": "macaroni2/Data/Images/Normal/0162.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0163.JPG",
+      "path": "macaroni2/Data/Images/Normal/0163.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0164.JPG",
+      "path": "macaroni2/Data/Images/Normal/0164.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0165.JPG",
+      "path": "macaroni2/Data/Images/Normal/0165.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0166.JPG",
+      "path": "macaroni2/Data/Images/Normal/0166.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0167.JPG",
+      "path": "macaroni2/Data/Images/Normal/0167.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0169.JPG",
+      "path": "macaroni2/Data/Images/Normal/0169.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0171.JPG",
+      "path": "macaroni2/Data/Images/Normal/0171.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0173.JPG",
+      "path": "macaroni2/Data/Images/Normal/0173.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0175.JPG",
+      "path": "macaroni2/Data/Images/Normal/0175.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0176.JPG",
+      "path": "macaroni2/Data/Images/Normal/0176.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0177.JPG",
+      "path": "macaroni2/Data/Images/Normal/0177.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0179.JPG",
+      "path": "macaroni2/Data/Images/Normal/0179.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0180.JPG",
+      "path": "macaroni2/Data/Images/Normal/0180.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0181.JPG",
+      "path": "macaroni2/Data/Images/Normal/0181.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0182.JPG",
+      "path": "macaroni2/Data/Images/Normal/0182.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0183.JPG",
+      "path": "macaroni2/Data/Images/Normal/0183.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0184.JPG",
+      "path": "macaroni2/Data/Images/Normal/0184.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0185.JPG",
+      "path": "macaroni2/Data/Images/Normal/0185.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0186.JPG",
+      "path": "macaroni2/Data/Images/Normal/0186.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0188.JPG",
+      "path": "macaroni2/Data/Images/Normal/0188.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0189.JPG",
+      "path": "macaroni2/Data/Images/Normal/0189.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0190.JPG",
+      "path": "macaroni2/Data/Images/Normal/0190.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0191.JPG",
+      "path": "macaroni2/Data/Images/Normal/0191.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0192.JPG",
+      "path": "macaroni2/Data/Images/Normal/0192.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0193.JPG",
+      "path": "macaroni2/Data/Images/Normal/0193.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0194.JPG",
+      "path": "macaroni2/Data/Images/Normal/0194.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0195.JPG",
+      "path": "macaroni2/Data/Images/Normal/0195.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0197.JPG",
+      "path": "macaroni2/Data/Images/Normal/0197.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0198.JPG",
+      "path": "macaroni2/Data/Images/Normal/0198.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0199.JPG",
+      "path": "macaroni2/Data/Images/Normal/0199.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0200.JPG",
+      "path": "macaroni2/Data/Images/Normal/0200.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0201.JPG",
+      "path": "macaroni2/Data/Images/Normal/0201.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0202.JPG",
+      "path": "macaroni2/Data/Images/Normal/0202.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0203.JPG",
+      "path": "macaroni2/Data/Images/Normal/0203.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0204.JPG",
+      "path": "macaroni2/Data/Images/Normal/0204.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0205.JPG",
+      "path": "macaroni2/Data/Images/Normal/0205.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0206.JPG",
+      "path": "macaroni2/Data/Images/Normal/0206.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0207.JPG",
+      "path": "macaroni2/Data/Images/Normal/0207.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0209.JPG",
+      "path": "macaroni2/Data/Images/Normal/0209.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0210.JPG",
+      "path": "macaroni2/Data/Images/Normal/0210.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0211.JPG",
+      "path": "macaroni2/Data/Images/Normal/0211.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0212.JPG",
+      "path": "macaroni2/Data/Images/Normal/0212.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0213.JPG",
+      "path": "macaroni2/Data/Images/Normal/0213.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0216.JPG",
+      "path": "macaroni2/Data/Images/Normal/0216.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0217.JPG",
+      "path": "macaroni2/Data/Images/Normal/0217.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0218.JPG",
+      "path": "macaroni2/Data/Images/Normal/0218.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0219.JPG",
+      "path": "macaroni2/Data/Images/Normal/0219.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0220.JPG",
+      "path": "macaroni2/Data/Images/Normal/0220.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0221.JPG",
+      "path": "macaroni2/Data/Images/Normal/0221.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0222.JPG",
+      "path": "macaroni2/Data/Images/Normal/0222.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0223.JPG",
+      "path": "macaroni2/Data/Images/Normal/0223.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0224.JPG",
+      "path": "macaroni2/Data/Images/Normal/0224.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0225.JPG",
+      "path": "macaroni2/Data/Images/Normal/0225.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0226.JPG",
+      "path": "macaroni2/Data/Images/Normal/0226.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0227.JPG",
+      "path": "macaroni2/Data/Images/Normal/0227.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0228.JPG",
+      "path": "macaroni2/Data/Images/Normal/0228.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0229.JPG",
+      "path": "macaroni2/Data/Images/Normal/0229.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0230.JPG",
+      "path": "macaroni2/Data/Images/Normal/0230.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0231.JPG",
+      "path": "macaroni2/Data/Images/Normal/0231.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0232.JPG",
+      "path": "macaroni2/Data/Images/Normal/0232.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0233.JPG",
+      "path": "macaroni2/Data/Images/Normal/0233.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0234.JPG",
+      "path": "macaroni2/Data/Images/Normal/0234.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0235.JPG",
+      "path": "macaroni2/Data/Images/Normal/0235.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0236.JPG",
+      "path": "macaroni2/Data/Images/Normal/0236.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0238.JPG",
+      "path": "macaroni2/Data/Images/Normal/0238.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0239.JPG",
+      "path": "macaroni2/Data/Images/Normal/0239.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0240.JPG",
+      "path": "macaroni2/Data/Images/Normal/0240.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0241.JPG",
+      "path": "macaroni2/Data/Images/Normal/0241.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0242.JPG",
+      "path": "macaroni2/Data/Images/Normal/0242.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0243.JPG",
+      "path": "macaroni2/Data/Images/Normal/0243.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0244.JPG",
+      "path": "macaroni2/Data/Images/Normal/0244.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0245.JPG",
+      "path": "macaroni2/Data/Images/Normal/0245.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0246.JPG",
+      "path": "macaroni2/Data/Images/Normal/0246.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0247.JPG",
+      "path": "macaroni2/Data/Images/Normal/0247.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0248.JPG",
+      "path": "macaroni2/Data/Images/Normal/0248.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0249.JPG",
+      "path": "macaroni2/Data/Images/Normal/0249.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0250.JPG",
+      "path": "macaroni2/Data/Images/Normal/0250.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0251.JPG",
+      "path": "macaroni2/Data/Images/Normal/0251.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0252.JPG",
+      "path": "macaroni2/Data/Images/Normal/0252.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0253.JPG",
+      "path": "macaroni2/Data/Images/Normal/0253.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0254.JPG",
+      "path": "macaroni2/Data/Images/Normal/0254.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0255.JPG",
+      "path": "macaroni2/Data/Images/Normal/0255.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0256.JPG",
+      "path": "macaroni2/Data/Images/Normal/0256.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0257.JPG",
+      "path": "macaroni2/Data/Images/Normal/0257.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0258.JPG",
+      "path": "macaroni2/Data/Images/Normal/0258.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0259.JPG",
+      "path": "macaroni2/Data/Images/Normal/0259.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0260.JPG",
+      "path": "macaroni2/Data/Images/Normal/0260.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0262.JPG",
+      "path": "macaroni2/Data/Images/Normal/0262.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0263.JPG",
+      "path": "macaroni2/Data/Images/Normal/0263.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0264.JPG",
+      "path": "macaroni2/Data/Images/Normal/0264.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0265.JPG",
+      "path": "macaroni2/Data/Images/Normal/0265.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0266.JPG",
+      "path": "macaroni2/Data/Images/Normal/0266.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0267.JPG",
+      "path": "macaroni2/Data/Images/Normal/0267.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0268.JPG",
+      "path": "macaroni2/Data/Images/Normal/0268.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0269.JPG",
+      "path": "macaroni2/Data/Images/Normal/0269.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0270.JPG",
+      "path": "macaroni2/Data/Images/Normal/0270.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0271.JPG",
+      "path": "macaroni2/Data/Images/Normal/0271.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0272.JPG",
+      "path": "macaroni2/Data/Images/Normal/0272.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0273.JPG",
+      "path": "macaroni2/Data/Images/Normal/0273.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0274.JPG",
+      "path": "macaroni2/Data/Images/Normal/0274.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0275.JPG",
+      "path": "macaroni2/Data/Images/Normal/0275.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0276.JPG",
+      "path": "macaroni2/Data/Images/Normal/0276.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0277.JPG",
+      "path": "macaroni2/Data/Images/Normal/0277.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0278.JPG",
+      "path": "macaroni2/Data/Images/Normal/0278.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0279.JPG",
+      "path": "macaroni2/Data/Images/Normal/0279.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0280.JPG",
+      "path": "macaroni2/Data/Images/Normal/0280.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0281.JPG",
+      "path": "macaroni2/Data/Images/Normal/0281.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0282.JPG",
+      "path": "macaroni2/Data/Images/Normal/0282.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0283.JPG",
+      "path": "macaroni2/Data/Images/Normal/0283.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0284.JPG",
+      "path": "macaroni2/Data/Images/Normal/0284.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0285.JPG",
+      "path": "macaroni2/Data/Images/Normal/0285.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0287.JPG",
+      "path": "macaroni2/Data/Images/Normal/0287.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0288.JPG",
+      "path": "macaroni2/Data/Images/Normal/0288.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0289.JPG",
+      "path": "macaroni2/Data/Images/Normal/0289.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0290.JPG",
+      "path": "macaroni2/Data/Images/Normal/0290.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0291.JPG",
+      "path": "macaroni2/Data/Images/Normal/0291.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0292.JPG",
+      "path": "macaroni2/Data/Images/Normal/0292.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0293.JPG",
+      "path": "macaroni2/Data/Images/Normal/0293.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0295.JPG",
+      "path": "macaroni2/Data/Images/Normal/0295.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0296.JPG",
+      "path": "macaroni2/Data/Images/Normal/0296.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0298.JPG",
+      "path": "macaroni2/Data/Images/Normal/0298.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0299.JPG",
+      "path": "macaroni2/Data/Images/Normal/0299.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0300.JPG",
+      "path": "macaroni2/Data/Images/Normal/0300.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0301.JPG",
+      "path": "macaroni2/Data/Images/Normal/0301.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0302.JPG",
+      "path": "macaroni2/Data/Images/Normal/0302.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0304.JPG",
+      "path": "macaroni2/Data/Images/Normal/0304.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0305.JPG",
+      "path": "macaroni2/Data/Images/Normal/0305.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0307.JPG",
+      "path": "macaroni2/Data/Images/Normal/0307.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0308.JPG",
+      "path": "macaroni2/Data/Images/Normal/0308.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0309.JPG",
+      "path": "macaroni2/Data/Images/Normal/0309.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0310.JPG",
+      "path": "macaroni2/Data/Images/Normal/0310.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0311.JPG",
+      "path": "macaroni2/Data/Images/Normal/0311.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0312.JPG",
+      "path": "macaroni2/Data/Images/Normal/0312.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0313.JPG",
+      "path": "macaroni2/Data/Images/Normal/0313.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0314.JPG",
+      "path": "macaroni2/Data/Images/Normal/0314.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0315.JPG",
+      "path": "macaroni2/Data/Images/Normal/0315.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0316.JPG",
+      "path": "macaroni2/Data/Images/Normal/0316.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0317.JPG",
+      "path": "macaroni2/Data/Images/Normal/0317.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0318.JPG",
+      "path": "macaroni2/Data/Images/Normal/0318.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0319.JPG",
+      "path": "macaroni2/Data/Images/Normal/0319.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0321.JPG",
+      "path": "macaroni2/Data/Images/Normal/0321.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0322.JPG",
+      "path": "macaroni2/Data/Images/Normal/0322.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0323.JPG",
+      "path": "macaroni2/Data/Images/Normal/0323.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0324.JPG",
+      "path": "macaroni2/Data/Images/Normal/0324.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0325.JPG",
+      "path": "macaroni2/Data/Images/Normal/0325.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0326.JPG",
+      "path": "macaroni2/Data/Images/Normal/0326.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0327.JPG",
+      "path": "macaroni2/Data/Images/Normal/0327.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0328.JPG",
+      "path": "macaroni2/Data/Images/Normal/0328.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0329.JPG",
+      "path": "macaroni2/Data/Images/Normal/0329.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0330.JPG",
+      "path": "macaroni2/Data/Images/Normal/0330.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0331.JPG",
+      "path": "macaroni2/Data/Images/Normal/0331.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0332.JPG",
+      "path": "macaroni2/Data/Images/Normal/0332.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0334.JPG",
+      "path": "macaroni2/Data/Images/Normal/0334.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0335.JPG",
+      "path": "macaroni2/Data/Images/Normal/0335.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0336.JPG",
+      "path": "macaroni2/Data/Images/Normal/0336.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0337.JPG",
+      "path": "macaroni2/Data/Images/Normal/0337.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0338.JPG",
+      "path": "macaroni2/Data/Images/Normal/0338.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0339.JPG",
+      "path": "macaroni2/Data/Images/Normal/0339.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0340.JPG",
+      "path": "macaroni2/Data/Images/Normal/0340.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0341.JPG",
+      "path": "macaroni2/Data/Images/Normal/0341.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0342.JPG",
+      "path": "macaroni2/Data/Images/Normal/0342.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0343.JPG",
+      "path": "macaroni2/Data/Images/Normal/0343.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0344.JPG",
+      "path": "macaroni2/Data/Images/Normal/0344.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0345.JPG",
+      "path": "macaroni2/Data/Images/Normal/0345.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0346.JPG",
+      "path": "macaroni2/Data/Images/Normal/0346.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0347.JPG",
+      "path": "macaroni2/Data/Images/Normal/0347.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0348.JPG",
+      "path": "macaroni2/Data/Images/Normal/0348.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0349.JPG",
+      "path": "macaroni2/Data/Images/Normal/0349.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0350.JPG",
+      "path": "macaroni2/Data/Images/Normal/0350.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0351.JPG",
+      "path": "macaroni2/Data/Images/Normal/0351.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0352.JPG",
+      "path": "macaroni2/Data/Images/Normal/0352.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0353.JPG",
+      "path": "macaroni2/Data/Images/Normal/0353.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0354.JPG",
+      "path": "macaroni2/Data/Images/Normal/0354.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0355.JPG",
+      "path": "macaroni2/Data/Images/Normal/0355.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0356.JPG",
+      "path": "macaroni2/Data/Images/Normal/0356.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0357.JPG",
+      "path": "macaroni2/Data/Images/Normal/0357.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0358.JPG",
+      "path": "macaroni2/Data/Images/Normal/0358.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0359.JPG",
+      "path": "macaroni2/Data/Images/Normal/0359.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0360.JPG",
+      "path": "macaroni2/Data/Images/Normal/0360.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0361.JPG",
+      "path": "macaroni2/Data/Images/Normal/0361.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0362.JPG",
+      "path": "macaroni2/Data/Images/Normal/0362.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0364.JPG",
+      "path": "macaroni2/Data/Images/Normal/0364.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0365.JPG",
+      "path": "macaroni2/Data/Images/Normal/0365.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0366.JPG",
+      "path": "macaroni2/Data/Images/Normal/0366.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0367.JPG",
+      "path": "macaroni2/Data/Images/Normal/0367.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0368.JPG",
+      "path": "macaroni2/Data/Images/Normal/0368.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0369.JPG",
+      "path": "macaroni2/Data/Images/Normal/0369.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0370.JPG",
+      "path": "macaroni2/Data/Images/Normal/0370.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0371.JPG",
+      "path": "macaroni2/Data/Images/Normal/0371.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0372.JPG",
+      "path": "macaroni2/Data/Images/Normal/0372.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0373.JPG",
+      "path": "macaroni2/Data/Images/Normal/0373.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0374.JPG",
+      "path": "macaroni2/Data/Images/Normal/0374.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0375.JPG",
+      "path": "macaroni2/Data/Images/Normal/0375.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0376.JPG",
+      "path": "macaroni2/Data/Images/Normal/0376.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0378.JPG",
+      "path": "macaroni2/Data/Images/Normal/0378.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0379.JPG",
+      "path": "macaroni2/Data/Images/Normal/0379.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0380.JPG",
+      "path": "macaroni2/Data/Images/Normal/0380.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0381.JPG",
+      "path": "macaroni2/Data/Images/Normal/0381.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0382.JPG",
+      "path": "macaroni2/Data/Images/Normal/0382.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0383.JPG",
+      "path": "macaroni2/Data/Images/Normal/0383.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0384.JPG",
+      "path": "macaroni2/Data/Images/Normal/0384.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0385.JPG",
+      "path": "macaroni2/Data/Images/Normal/0385.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0386.JPG",
+      "path": "macaroni2/Data/Images/Normal/0386.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0387.JPG",
+      "path": "macaroni2/Data/Images/Normal/0387.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0388.JPG",
+      "path": "macaroni2/Data/Images/Normal/0388.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0389.JPG",
+      "path": "macaroni2/Data/Images/Normal/0389.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0390.JPG",
+      "path": "macaroni2/Data/Images/Normal/0390.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0391.JPG",
+      "path": "macaroni2/Data/Images/Normal/0391.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0392.JPG",
+      "path": "macaroni2/Data/Images/Normal/0392.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0393.JPG",
+      "path": "macaroni2/Data/Images/Normal/0393.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0395.JPG",
+      "path": "macaroni2/Data/Images/Normal/0395.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0396.JPG",
+      "path": "macaroni2/Data/Images/Normal/0396.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0397.JPG",
+      "path": "macaroni2/Data/Images/Normal/0397.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0398.JPG",
+      "path": "macaroni2/Data/Images/Normal/0398.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0399.JPG",
+      "path": "macaroni2/Data/Images/Normal/0399.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0401.JPG",
+      "path": "macaroni2/Data/Images/Normal/0401.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0403.JPG",
+      "path": "macaroni2/Data/Images/Normal/0403.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0404.JPG",
+      "path": "macaroni2/Data/Images/Normal/0404.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0405.JPG",
+      "path": "macaroni2/Data/Images/Normal/0405.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0406.JPG",
+      "path": "macaroni2/Data/Images/Normal/0406.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0407.JPG",
+      "path": "macaroni2/Data/Images/Normal/0407.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0408.JPG",
+      "path": "macaroni2/Data/Images/Normal/0408.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0409.JPG",
+      "path": "macaroni2/Data/Images/Normal/0409.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0410.JPG",
+      "path": "macaroni2/Data/Images/Normal/0410.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0411.JPG",
+      "path": "macaroni2/Data/Images/Normal/0411.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0412.JPG",
+      "path": "macaroni2/Data/Images/Normal/0412.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0413.JPG",
+      "path": "macaroni2/Data/Images/Normal/0413.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0414.JPG",
+      "path": "macaroni2/Data/Images/Normal/0414.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0415.JPG",
+      "path": "macaroni2/Data/Images/Normal/0415.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0416.JPG",
+      "path": "macaroni2/Data/Images/Normal/0416.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0418.JPG",
+      "path": "macaroni2/Data/Images/Normal/0418.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0419.JPG",
+      "path": "macaroni2/Data/Images/Normal/0419.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0420.JPG",
+      "path": "macaroni2/Data/Images/Normal/0420.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0421.JPG",
+      "path": "macaroni2/Data/Images/Normal/0421.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0422.JPG",
+      "path": "macaroni2/Data/Images/Normal/0422.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0424.JPG",
+      "path": "macaroni2/Data/Images/Normal/0424.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0425.JPG",
+      "path": "macaroni2/Data/Images/Normal/0425.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0426.JPG",
+      "path": "macaroni2/Data/Images/Normal/0426.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0428.JPG",
+      "path": "macaroni2/Data/Images/Normal/0428.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0429.JPG",
+      "path": "macaroni2/Data/Images/Normal/0429.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0430.JPG",
+      "path": "macaroni2/Data/Images/Normal/0430.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0431.JPG",
+      "path": "macaroni2/Data/Images/Normal/0431.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0432.JPG",
+      "path": "macaroni2/Data/Images/Normal/0432.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0433.JPG",
+      "path": "macaroni2/Data/Images/Normal/0433.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0434.JPG",
+      "path": "macaroni2/Data/Images/Normal/0434.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0435.JPG",
+      "path": "macaroni2/Data/Images/Normal/0435.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0436.JPG",
+      "path": "macaroni2/Data/Images/Normal/0436.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0437.JPG",
+      "path": "macaroni2/Data/Images/Normal/0437.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0438.JPG",
+      "path": "macaroni2/Data/Images/Normal/0438.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0439.JPG",
+      "path": "macaroni2/Data/Images/Normal/0439.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0440.JPG",
+      "path": "macaroni2/Data/Images/Normal/0440.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0441.JPG",
+      "path": "macaroni2/Data/Images/Normal/0441.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0442.JPG",
+      "path": "macaroni2/Data/Images/Normal/0442.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0443.JPG",
+      "path": "macaroni2/Data/Images/Normal/0443.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0444.JPG",
+      "path": "macaroni2/Data/Images/Normal/0444.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0445.JPG",
+      "path": "macaroni2/Data/Images/Normal/0445.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0446.JPG",
+      "path": "macaroni2/Data/Images/Normal/0446.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0447.JPG",
+      "path": "macaroni2/Data/Images/Normal/0447.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0448.JPG",
+      "path": "macaroni2/Data/Images/Normal/0448.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0449.JPG",
+      "path": "macaroni2/Data/Images/Normal/0449.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0450.JPG",
+      "path": "macaroni2/Data/Images/Normal/0450.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0451.JPG",
+      "path": "macaroni2/Data/Images/Normal/0451.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0452.JPG",
+      "path": "macaroni2/Data/Images/Normal/0452.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0453.JPG",
+      "path": "macaroni2/Data/Images/Normal/0453.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0454.JPG",
+      "path": "macaroni2/Data/Images/Normal/0454.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0455.JPG",
+      "path": "macaroni2/Data/Images/Normal/0455.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0456.JPG",
+      "path": "macaroni2/Data/Images/Normal/0456.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0458.JPG",
+      "path": "macaroni2/Data/Images/Normal/0458.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0459.JPG",
+      "path": "macaroni2/Data/Images/Normal/0459.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0460.JPG",
+      "path": "macaroni2/Data/Images/Normal/0460.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0461.JPG",
+      "path": "macaroni2/Data/Images/Normal/0461.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0462.JPG",
+      "path": "macaroni2/Data/Images/Normal/0462.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0463.JPG",
+      "path": "macaroni2/Data/Images/Normal/0463.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0464.JPG",
+      "path": "macaroni2/Data/Images/Normal/0464.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0465.JPG",
+      "path": "macaroni2/Data/Images/Normal/0465.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0466.JPG",
+      "path": "macaroni2/Data/Images/Normal/0466.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0467.JPG",
+      "path": "macaroni2/Data/Images/Normal/0467.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0468.JPG",
+      "path": "macaroni2/Data/Images/Normal/0468.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0470.JPG",
+      "path": "macaroni2/Data/Images/Normal/0470.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0471.JPG",
+      "path": "macaroni2/Data/Images/Normal/0471.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0472.JPG",
+      "path": "macaroni2/Data/Images/Normal/0472.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0473.JPG",
+      "path": "macaroni2/Data/Images/Normal/0473.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0474.JPG",
+      "path": "macaroni2/Data/Images/Normal/0474.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0475.JPG",
+      "path": "macaroni2/Data/Images/Normal/0475.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0476.JPG",
+      "path": "macaroni2/Data/Images/Normal/0476.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0477.JPG",
+      "path": "macaroni2/Data/Images/Normal/0477.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0478.JPG",
+      "path": "macaroni2/Data/Images/Normal/0478.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0480.JPG",
+      "path": "macaroni2/Data/Images/Normal/0480.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0481.JPG",
+      "path": "macaroni2/Data/Images/Normal/0481.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0482.JPG",
+      "path": "macaroni2/Data/Images/Normal/0482.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0485.JPG",
+      "path": "macaroni2/Data/Images/Normal/0485.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0486.JPG",
+      "path": "macaroni2/Data/Images/Normal/0486.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0487.JPG",
+      "path": "macaroni2/Data/Images/Normal/0487.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0489.JPG",
+      "path": "macaroni2/Data/Images/Normal/0489.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0491.JPG",
+      "path": "macaroni2/Data/Images/Normal/0491.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0492.JPG",
+      "path": "macaroni2/Data/Images/Normal/0492.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0493.JPG",
+      "path": "macaroni2/Data/Images/Normal/0493.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0494.JPG",
+      "path": "macaroni2/Data/Images/Normal/0494.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0495.JPG",
+      "path": "macaroni2/Data/Images/Normal/0495.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0496.JPG",
+      "path": "macaroni2/Data/Images/Normal/0496.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0497.JPG",
+      "path": "macaroni2/Data/Images/Normal/0497.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0498.JPG",
+      "path": "macaroni2/Data/Images/Normal/0498.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0499.JPG",
+      "path": "macaroni2/Data/Images/Normal/0499.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0500.JPG",
+      "path": "macaroni2/Data/Images/Normal/0500.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0501.JPG",
+      "path": "macaroni2/Data/Images/Normal/0501.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0502.JPG",
+      "path": "macaroni2/Data/Images/Normal/0502.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0503.JPG",
+      "path": "macaroni2/Data/Images/Normal/0503.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0504.JPG",
+      "path": "macaroni2/Data/Images/Normal/0504.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0505.JPG",
+      "path": "macaroni2/Data/Images/Normal/0505.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0506.JPG",
+      "path": "macaroni2/Data/Images/Normal/0506.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0507.JPG",
+      "path": "macaroni2/Data/Images/Normal/0507.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0508.JPG",
+      "path": "macaroni2/Data/Images/Normal/0508.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0509.JPG",
+      "path": "macaroni2/Data/Images/Normal/0509.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0510.JPG",
+      "path": "macaroni2/Data/Images/Normal/0510.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0511.JPG",
+      "path": "macaroni2/Data/Images/Normal/0511.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0512.JPG",
+      "path": "macaroni2/Data/Images/Normal/0512.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0513.JPG",
+      "path": "macaroni2/Data/Images/Normal/0513.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0515.JPG",
+      "path": "macaroni2/Data/Images/Normal/0515.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0516.JPG",
+      "path": "macaroni2/Data/Images/Normal/0516.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0517.JPG",
+      "path": "macaroni2/Data/Images/Normal/0517.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0519.JPG",
+      "path": "macaroni2/Data/Images/Normal/0519.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0521.JPG",
+      "path": "macaroni2/Data/Images/Normal/0521.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0522.JPG",
+      "path": "macaroni2/Data/Images/Normal/0522.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0523.JPG",
+      "path": "macaroni2/Data/Images/Normal/0523.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0524.JPG",
+      "path": "macaroni2/Data/Images/Normal/0524.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0526.JPG",
+      "path": "macaroni2/Data/Images/Normal/0526.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0527.JPG",
+      "path": "macaroni2/Data/Images/Normal/0527.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0528.JPG",
+      "path": "macaroni2/Data/Images/Normal/0528.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0529.JPG",
+      "path": "macaroni2/Data/Images/Normal/0529.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0530.JPG",
+      "path": "macaroni2/Data/Images/Normal/0530.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0531.JPG",
+      "path": "macaroni2/Data/Images/Normal/0531.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0532.JPG",
+      "path": "macaroni2/Data/Images/Normal/0532.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0533.JPG",
+      "path": "macaroni2/Data/Images/Normal/0533.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0534.JPG",
+      "path": "macaroni2/Data/Images/Normal/0534.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0535.JPG",
+      "path": "macaroni2/Data/Images/Normal/0535.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0536.JPG",
+      "path": "macaroni2/Data/Images/Normal/0536.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0537.JPG",
+      "path": "macaroni2/Data/Images/Normal/0537.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0538.JPG",
+      "path": "macaroni2/Data/Images/Normal/0538.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0539.JPG",
+      "path": "macaroni2/Data/Images/Normal/0539.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0540.JPG",
+      "path": "macaroni2/Data/Images/Normal/0540.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0541.JPG",
+      "path": "macaroni2/Data/Images/Normal/0541.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0542.JPG",
+      "path": "macaroni2/Data/Images/Normal/0542.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0543.JPG",
+      "path": "macaroni2/Data/Images/Normal/0543.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0544.JPG",
+      "path": "macaroni2/Data/Images/Normal/0544.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0546.JPG",
+      "path": "macaroni2/Data/Images/Normal/0546.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0547.JPG",
+      "path": "macaroni2/Data/Images/Normal/0547.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0548.JPG",
+      "path": "macaroni2/Data/Images/Normal/0548.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0549.JPG",
+      "path": "macaroni2/Data/Images/Normal/0549.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0550.JPG",
+      "path": "macaroni2/Data/Images/Normal/0550.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0551.JPG",
+      "path": "macaroni2/Data/Images/Normal/0551.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0553.JPG",
+      "path": "macaroni2/Data/Images/Normal/0553.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0554.JPG",
+      "path": "macaroni2/Data/Images/Normal/0554.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0555.JPG",
+      "path": "macaroni2/Data/Images/Normal/0555.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0556.JPG",
+      "path": "macaroni2/Data/Images/Normal/0556.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0557.JPG",
+      "path": "macaroni2/Data/Images/Normal/0557.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0558.JPG",
+      "path": "macaroni2/Data/Images/Normal/0558.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0559.JPG",
+      "path": "macaroni2/Data/Images/Normal/0559.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0560.JPG",
+      "path": "macaroni2/Data/Images/Normal/0560.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0561.JPG",
+      "path": "macaroni2/Data/Images/Normal/0561.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0562.JPG",
+      "path": "macaroni2/Data/Images/Normal/0562.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0563.JPG",
+      "path": "macaroni2/Data/Images/Normal/0563.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0564.JPG",
+      "path": "macaroni2/Data/Images/Normal/0564.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0565.JPG",
+      "path": "macaroni2/Data/Images/Normal/0565.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0566.JPG",
+      "path": "macaroni2/Data/Images/Normal/0566.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0567.JPG",
+      "path": "macaroni2/Data/Images/Normal/0567.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0568.JPG",
+      "path": "macaroni2/Data/Images/Normal/0568.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0570.JPG",
+      "path": "macaroni2/Data/Images/Normal/0570.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0571.JPG",
+      "path": "macaroni2/Data/Images/Normal/0571.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0572.JPG",
+      "path": "macaroni2/Data/Images/Normal/0572.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0573.JPG",
+      "path": "macaroni2/Data/Images/Normal/0573.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0574.JPG",
+      "path": "macaroni2/Data/Images/Normal/0574.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0575.JPG",
+      "path": "macaroni2/Data/Images/Normal/0575.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0576.JPG",
+      "path": "macaroni2/Data/Images/Normal/0576.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0577.JPG",
+      "path": "macaroni2/Data/Images/Normal/0577.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0578.JPG",
+      "path": "macaroni2/Data/Images/Normal/0578.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0579.JPG",
+      "path": "macaroni2/Data/Images/Normal/0579.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0580.JPG",
+      "path": "macaroni2/Data/Images/Normal/0580.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0581.JPG",
+      "path": "macaroni2/Data/Images/Normal/0581.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0582.JPG",
+      "path": "macaroni2/Data/Images/Normal/0582.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0583.JPG",
+      "path": "macaroni2/Data/Images/Normal/0583.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0584.JPG",
+      "path": "macaroni2/Data/Images/Normal/0584.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0585.JPG",
+      "path": "macaroni2/Data/Images/Normal/0585.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0586.JPG",
+      "path": "macaroni2/Data/Images/Normal/0586.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0587.JPG",
+      "path": "macaroni2/Data/Images/Normal/0587.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0588.JPG",
+      "path": "macaroni2/Data/Images/Normal/0588.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0589.JPG",
+      "path": "macaroni2/Data/Images/Normal/0589.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0590.JPG",
+      "path": "macaroni2/Data/Images/Normal/0590.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0591.JPG",
+      "path": "macaroni2/Data/Images/Normal/0591.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0592.JPG",
+      "path": "macaroni2/Data/Images/Normal/0592.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0593.JPG",
+      "path": "macaroni2/Data/Images/Normal/0593.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0594.JPG",
+      "path": "macaroni2/Data/Images/Normal/0594.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0595.JPG",
+      "path": "macaroni2/Data/Images/Normal/0595.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0596.JPG",
+      "path": "macaroni2/Data/Images/Normal/0596.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0597.JPG",
+      "path": "macaroni2/Data/Images/Normal/0597.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0598.JPG",
+      "path": "macaroni2/Data/Images/Normal/0598.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0599.JPG",
+      "path": "macaroni2/Data/Images/Normal/0599.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0600.JPG",
+      "path": "macaroni2/Data/Images/Normal/0600.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0601.JPG",
+      "path": "macaroni2/Data/Images/Normal/0601.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0602.JPG",
+      "path": "macaroni2/Data/Images/Normal/0602.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0603.JPG",
+      "path": "macaroni2/Data/Images/Normal/0603.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0604.JPG",
+      "path": "macaroni2/Data/Images/Normal/0604.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0605.JPG",
+      "path": "macaroni2/Data/Images/Normal/0605.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0606.JPG",
+      "path": "macaroni2/Data/Images/Normal/0606.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0607.JPG",
+      "path": "macaroni2/Data/Images/Normal/0607.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0608.JPG",
+      "path": "macaroni2/Data/Images/Normal/0608.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0609.JPG",
+      "path": "macaroni2/Data/Images/Normal/0609.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0610.JPG",
+      "path": "macaroni2/Data/Images/Normal/0610.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0611.JPG",
+      "path": "macaroni2/Data/Images/Normal/0611.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0612.JPG",
+      "path": "macaroni2/Data/Images/Normal/0612.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0613.JPG",
+      "path": "macaroni2/Data/Images/Normal/0613.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0614.JPG",
+      "path": "macaroni2/Data/Images/Normal/0614.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0616.JPG",
+      "path": "macaroni2/Data/Images/Normal/0616.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0618.JPG",
+      "path": "macaroni2/Data/Images/Normal/0618.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0620.JPG",
+      "path": "macaroni2/Data/Images/Normal/0620.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0622.JPG",
+      "path": "macaroni2/Data/Images/Normal/0622.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0623.JPG",
+      "path": "macaroni2/Data/Images/Normal/0623.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0624.JPG",
+      "path": "macaroni2/Data/Images/Normal/0624.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0625.JPG",
+      "path": "macaroni2/Data/Images/Normal/0625.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0626.JPG",
+      "path": "macaroni2/Data/Images/Normal/0626.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0627.JPG",
+      "path": "macaroni2/Data/Images/Normal/0627.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0628.JPG",
+      "path": "macaroni2/Data/Images/Normal/0628.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0630.JPG",
+      "path": "macaroni2/Data/Images/Normal/0630.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0632.JPG",
+      "path": "macaroni2/Data/Images/Normal/0632.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0633.JPG",
+      "path": "macaroni2/Data/Images/Normal/0633.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0634.JPG",
+      "path": "macaroni2/Data/Images/Normal/0634.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0635.JPG",
+      "path": "macaroni2/Data/Images/Normal/0635.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0636.JPG",
+      "path": "macaroni2/Data/Images/Normal/0636.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0637.JPG",
+      "path": "macaroni2/Data/Images/Normal/0637.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0638.JPG",
+      "path": "macaroni2/Data/Images/Normal/0638.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0639.JPG",
+      "path": "macaroni2/Data/Images/Normal/0639.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0640.JPG",
+      "path": "macaroni2/Data/Images/Normal/0640.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0641.JPG",
+      "path": "macaroni2/Data/Images/Normal/0641.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0642.JPG",
+      "path": "macaroni2/Data/Images/Normal/0642.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0643.JPG",
+      "path": "macaroni2/Data/Images/Normal/0643.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0644.JPG",
+      "path": "macaroni2/Data/Images/Normal/0644.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0645.JPG",
+      "path": "macaroni2/Data/Images/Normal/0645.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0646.JPG",
+      "path": "macaroni2/Data/Images/Normal/0646.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0647.JPG",
+      "path": "macaroni2/Data/Images/Normal/0647.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0649.JPG",
+      "path": "macaroni2/Data/Images/Normal/0649.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0650.JPG",
+      "path": "macaroni2/Data/Images/Normal/0650.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0651.JPG",
+      "path": "macaroni2/Data/Images/Normal/0651.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0652.JPG",
+      "path": "macaroni2/Data/Images/Normal/0652.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0653.JPG",
+      "path": "macaroni2/Data/Images/Normal/0653.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0655.JPG",
+      "path": "macaroni2/Data/Images/Normal/0655.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0656.JPG",
+      "path": "macaroni2/Data/Images/Normal/0656.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0658.JPG",
+      "path": "macaroni2/Data/Images/Normal/0658.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0660.JPG",
+      "path": "macaroni2/Data/Images/Normal/0660.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0661.JPG",
+      "path": "macaroni2/Data/Images/Normal/0661.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0662.JPG",
+      "path": "macaroni2/Data/Images/Normal/0662.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0663.JPG",
+      "path": "macaroni2/Data/Images/Normal/0663.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0664.JPG",
+      "path": "macaroni2/Data/Images/Normal/0664.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0665.JPG",
+      "path": "macaroni2/Data/Images/Normal/0665.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0666.JPG",
+      "path": "macaroni2/Data/Images/Normal/0666.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0667.JPG",
+      "path": "macaroni2/Data/Images/Normal/0667.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0668.JPG",
+      "path": "macaroni2/Data/Images/Normal/0668.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0669.JPG",
+      "path": "macaroni2/Data/Images/Normal/0669.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0670.JPG",
+      "path": "macaroni2/Data/Images/Normal/0670.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0671.JPG",
+      "path": "macaroni2/Data/Images/Normal/0671.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0672.JPG",
+      "path": "macaroni2/Data/Images/Normal/0672.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0673.JPG",
+      "path": "macaroni2/Data/Images/Normal/0673.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0675.JPG",
+      "path": "macaroni2/Data/Images/Normal/0675.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0676.JPG",
+      "path": "macaroni2/Data/Images/Normal/0676.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0677.JPG",
+      "path": "macaroni2/Data/Images/Normal/0677.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0678.JPG",
+      "path": "macaroni2/Data/Images/Normal/0678.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0679.JPG",
+      "path": "macaroni2/Data/Images/Normal/0679.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0680.JPG",
+      "path": "macaroni2/Data/Images/Normal/0680.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0681.JPG",
+      "path": "macaroni2/Data/Images/Normal/0681.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0682.JPG",
+      "path": "macaroni2/Data/Images/Normal/0682.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0683.JPG",
+      "path": "macaroni2/Data/Images/Normal/0683.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0686.JPG",
+      "path": "macaroni2/Data/Images/Normal/0686.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0687.JPG",
+      "path": "macaroni2/Data/Images/Normal/0687.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0689.JPG",
+      "path": "macaroni2/Data/Images/Normal/0689.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0691.JPG",
+      "path": "macaroni2/Data/Images/Normal/0691.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0692.JPG",
+      "path": "macaroni2/Data/Images/Normal/0692.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0693.JPG",
+      "path": "macaroni2/Data/Images/Normal/0693.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0695.JPG",
+      "path": "macaroni2/Data/Images/Normal/0695.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0696.JPG",
+      "path": "macaroni2/Data/Images/Normal/0696.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0697.JPG",
+      "path": "macaroni2/Data/Images/Normal/0697.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0698.JPG",
+      "path": "macaroni2/Data/Images/Normal/0698.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0699.JPG",
+      "path": "macaroni2/Data/Images/Normal/0699.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0700.JPG",
+      "path": "macaroni2/Data/Images/Normal/0700.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0701.JPG",
+      "path": "macaroni2/Data/Images/Normal/0701.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0702.JPG",
+      "path": "macaroni2/Data/Images/Normal/0702.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0703.JPG",
+      "path": "macaroni2/Data/Images/Normal/0703.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0704.JPG",
+      "path": "macaroni2/Data/Images/Normal/0704.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0706.JPG",
+      "path": "macaroni2/Data/Images/Normal/0706.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0707.JPG",
+      "path": "macaroni2/Data/Images/Normal/0707.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0708.JPG",
+      "path": "macaroni2/Data/Images/Normal/0708.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0709.JPG",
+      "path": "macaroni2/Data/Images/Normal/0709.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0710.JPG",
+      "path": "macaroni2/Data/Images/Normal/0710.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0711.JPG",
+      "path": "macaroni2/Data/Images/Normal/0711.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0712.JPG",
+      "path": "macaroni2/Data/Images/Normal/0712.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0713.JPG",
+      "path": "macaroni2/Data/Images/Normal/0713.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0714.JPG",
+      "path": "macaroni2/Data/Images/Normal/0714.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0715.JPG",
+      "path": "macaroni2/Data/Images/Normal/0715.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0716.JPG",
+      "path": "macaroni2/Data/Images/Normal/0716.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0717.JPG",
+      "path": "macaroni2/Data/Images/Normal/0717.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0718.JPG",
+      "path": "macaroni2/Data/Images/Normal/0718.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0719.JPG",
+      "path": "macaroni2/Data/Images/Normal/0719.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0720.JPG",
+      "path": "macaroni2/Data/Images/Normal/0720.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0721.JPG",
+      "path": "macaroni2/Data/Images/Normal/0721.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0722.JPG",
+      "path": "macaroni2/Data/Images/Normal/0722.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0723.JPG",
+      "path": "macaroni2/Data/Images/Normal/0723.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0724.JPG",
+      "path": "macaroni2/Data/Images/Normal/0724.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0726.JPG",
+      "path": "macaroni2/Data/Images/Normal/0726.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0727.JPG",
+      "path": "macaroni2/Data/Images/Normal/0727.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0728.JPG",
+      "path": "macaroni2/Data/Images/Normal/0728.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0729.JPG",
+      "path": "macaroni2/Data/Images/Normal/0729.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0731.JPG",
+      "path": "macaroni2/Data/Images/Normal/0731.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0732.JPG",
+      "path": "macaroni2/Data/Images/Normal/0732.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0733.JPG",
+      "path": "macaroni2/Data/Images/Normal/0733.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0734.JPG",
+      "path": "macaroni2/Data/Images/Normal/0734.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0736.JPG",
+      "path": "macaroni2/Data/Images/Normal/0736.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0737.JPG",
+      "path": "macaroni2/Data/Images/Normal/0737.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0738.JPG",
+      "path": "macaroni2/Data/Images/Normal/0738.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0740.JPG",
+      "path": "macaroni2/Data/Images/Normal/0740.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0741.JPG",
+      "path": "macaroni2/Data/Images/Normal/0741.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0742.JPG",
+      "path": "macaroni2/Data/Images/Normal/0742.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0743.JPG",
+      "path": "macaroni2/Data/Images/Normal/0743.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0744.JPG",
+      "path": "macaroni2/Data/Images/Normal/0744.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0745.JPG",
+      "path": "macaroni2/Data/Images/Normal/0745.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0746.JPG",
+      "path": "macaroni2/Data/Images/Normal/0746.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0747.JPG",
+      "path": "macaroni2/Data/Images/Normal/0747.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0748.JPG",
+      "path": "macaroni2/Data/Images/Normal/0748.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0749.JPG",
+      "path": "macaroni2/Data/Images/Normal/0749.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0750.JPG",
+      "path": "macaroni2/Data/Images/Normal/0750.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0752.JPG",
+      "path": "macaroni2/Data/Images/Normal/0752.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0753.JPG",
+      "path": "macaroni2/Data/Images/Normal/0753.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0754.JPG",
+      "path": "macaroni2/Data/Images/Normal/0754.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0756.JPG",
+      "path": "macaroni2/Data/Images/Normal/0756.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0757.JPG",
+      "path": "macaroni2/Data/Images/Normal/0757.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0758.JPG",
+      "path": "macaroni2/Data/Images/Normal/0758.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0759.JPG",
+      "path": "macaroni2/Data/Images/Normal/0759.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0760.JPG",
+      "path": "macaroni2/Data/Images/Normal/0760.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0761.JPG",
+      "path": "macaroni2/Data/Images/Normal/0761.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0762.JPG",
+      "path": "macaroni2/Data/Images/Normal/0762.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0763.JPG",
+      "path": "macaroni2/Data/Images/Normal/0763.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0765.JPG",
+      "path": "macaroni2/Data/Images/Normal/0765.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0766.JPG",
+      "path": "macaroni2/Data/Images/Normal/0766.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0767.JPG",
+      "path": "macaroni2/Data/Images/Normal/0767.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0769.JPG",
+      "path": "macaroni2/Data/Images/Normal/0769.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0770.JPG",
+      "path": "macaroni2/Data/Images/Normal/0770.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0771.JPG",
+      "path": "macaroni2/Data/Images/Normal/0771.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0772.JPG",
+      "path": "macaroni2/Data/Images/Normal/0772.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0773.JPG",
+      "path": "macaroni2/Data/Images/Normal/0773.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0774.JPG",
+      "path": "macaroni2/Data/Images/Normal/0774.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0775.JPG",
+      "path": "macaroni2/Data/Images/Normal/0775.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0776.JPG",
+      "path": "macaroni2/Data/Images/Normal/0776.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0777.JPG",
+      "path": "macaroni2/Data/Images/Normal/0777.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0778.JPG",
+      "path": "macaroni2/Data/Images/Normal/0778.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0780.JPG",
+      "path": "macaroni2/Data/Images/Normal/0780.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0781.JPG",
+      "path": "macaroni2/Data/Images/Normal/0781.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0782.JPG",
+      "path": "macaroni2/Data/Images/Normal/0782.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0783.JPG",
+      "path": "macaroni2/Data/Images/Normal/0783.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0785.JPG",
+      "path": "macaroni2/Data/Images/Normal/0785.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0786.JPG",
+      "path": "macaroni2/Data/Images/Normal/0786.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0787.JPG",
+      "path": "macaroni2/Data/Images/Normal/0787.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0788.JPG",
+      "path": "macaroni2/Data/Images/Normal/0788.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0789.JPG",
+      "path": "macaroni2/Data/Images/Normal/0789.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0791.JPG",
+      "path": "macaroni2/Data/Images/Normal/0791.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0792.JPG",
+      "path": "macaroni2/Data/Images/Normal/0792.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0793.JPG",
+      "path": "macaroni2/Data/Images/Normal/0793.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0794.JPG",
+      "path": "macaroni2/Data/Images/Normal/0794.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0795.JPG",
+      "path": "macaroni2/Data/Images/Normal/0795.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0798.JPG",
+      "path": "macaroni2/Data/Images/Normal/0798.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0799.JPG",
+      "path": "macaroni2/Data/Images/Normal/0799.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0801.JPG",
+      "path": "macaroni2/Data/Images/Normal/0801.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0802.JPG",
+      "path": "macaroni2/Data/Images/Normal/0802.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0803.JPG",
+      "path": "macaroni2/Data/Images/Normal/0803.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0805.JPG",
+      "path": "macaroni2/Data/Images/Normal/0805.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0806.JPG",
+      "path": "macaroni2/Data/Images/Normal/0806.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0807.JPG",
+      "path": "macaroni2/Data/Images/Normal/0807.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0808.JPG",
+      "path": "macaroni2/Data/Images/Normal/0808.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0809.JPG",
+      "path": "macaroni2/Data/Images/Normal/0809.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0810.JPG",
+      "path": "macaroni2/Data/Images/Normal/0810.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0812.JPG",
+      "path": "macaroni2/Data/Images/Normal/0812.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0813.JPG",
+      "path": "macaroni2/Data/Images/Normal/0813.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0814.JPG",
+      "path": "macaroni2/Data/Images/Normal/0814.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0815.JPG",
+      "path": "macaroni2/Data/Images/Normal/0815.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0816.JPG",
+      "path": "macaroni2/Data/Images/Normal/0816.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0817.JPG",
+      "path": "macaroni2/Data/Images/Normal/0817.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0818.JPG",
+      "path": "macaroni2/Data/Images/Normal/0818.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0819.JPG",
+      "path": "macaroni2/Data/Images/Normal/0819.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0820.JPG",
+      "path": "macaroni2/Data/Images/Normal/0820.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0821.JPG",
+      "path": "macaroni2/Data/Images/Normal/0821.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0822.JPG",
+      "path": "macaroni2/Data/Images/Normal/0822.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0823.JPG",
+      "path": "macaroni2/Data/Images/Normal/0823.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0824.JPG",
+      "path": "macaroni2/Data/Images/Normal/0824.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0825.JPG",
+      "path": "macaroni2/Data/Images/Normal/0825.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0826.JPG",
+      "path": "macaroni2/Data/Images/Normal/0826.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0827.JPG",
+      "path": "macaroni2/Data/Images/Normal/0827.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0828.JPG",
+      "path": "macaroni2/Data/Images/Normal/0828.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0829.JPG",
+      "path": "macaroni2/Data/Images/Normal/0829.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0830.JPG",
+      "path": "macaroni2/Data/Images/Normal/0830.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0831.JPG",
+      "path": "macaroni2/Data/Images/Normal/0831.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0832.JPG",
+      "path": "macaroni2/Data/Images/Normal/0832.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0833.JPG",
+      "path": "macaroni2/Data/Images/Normal/0833.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0834.JPG",
+      "path": "macaroni2/Data/Images/Normal/0834.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0835.JPG",
+      "path": "macaroni2/Data/Images/Normal/0835.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0836.JPG",
+      "path": "macaroni2/Data/Images/Normal/0836.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0837.JPG",
+      "path": "macaroni2/Data/Images/Normal/0837.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0838.JPG",
+      "path": "macaroni2/Data/Images/Normal/0838.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0839.JPG",
+      "path": "macaroni2/Data/Images/Normal/0839.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0840.JPG",
+      "path": "macaroni2/Data/Images/Normal/0840.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0841.JPG",
+      "path": "macaroni2/Data/Images/Normal/0841.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0842.JPG",
+      "path": "macaroni2/Data/Images/Normal/0842.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0843.JPG",
+      "path": "macaroni2/Data/Images/Normal/0843.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0845.JPG",
+      "path": "macaroni2/Data/Images/Normal/0845.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0846.JPG",
+      "path": "macaroni2/Data/Images/Normal/0846.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0847.JPG",
+      "path": "macaroni2/Data/Images/Normal/0847.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0848.JPG",
+      "path": "macaroni2/Data/Images/Normal/0848.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0849.JPG",
+      "path": "macaroni2/Data/Images/Normal/0849.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0850.JPG",
+      "path": "macaroni2/Data/Images/Normal/0850.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0851.JPG",
+      "path": "macaroni2/Data/Images/Normal/0851.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0852.JPG",
+      "path": "macaroni2/Data/Images/Normal/0852.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0853.JPG",
+      "path": "macaroni2/Data/Images/Normal/0853.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0854.JPG",
+      "path": "macaroni2/Data/Images/Normal/0854.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0855.JPG",
+      "path": "macaroni2/Data/Images/Normal/0855.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0856.JPG",
+      "path": "macaroni2/Data/Images/Normal/0856.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0857.JPG",
+      "path": "macaroni2/Data/Images/Normal/0857.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0858.JPG",
+      "path": "macaroni2/Data/Images/Normal/0858.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0859.JPG",
+      "path": "macaroni2/Data/Images/Normal/0859.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0860.JPG",
+      "path": "macaroni2/Data/Images/Normal/0860.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0861.JPG",
+      "path": "macaroni2/Data/Images/Normal/0861.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0862.JPG",
+      "path": "macaroni2/Data/Images/Normal/0862.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0863.JPG",
+      "path": "macaroni2/Data/Images/Normal/0863.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0864.JPG",
+      "path": "macaroni2/Data/Images/Normal/0864.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0865.JPG",
+      "path": "macaroni2/Data/Images/Normal/0865.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0866.JPG",
+      "path": "macaroni2/Data/Images/Normal/0866.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0867.JPG",
+      "path": "macaroni2/Data/Images/Normal/0867.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0868.JPG",
+      "path": "macaroni2/Data/Images/Normal/0868.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0870.JPG",
+      "path": "macaroni2/Data/Images/Normal/0870.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0872.JPG",
+      "path": "macaroni2/Data/Images/Normal/0872.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0873.JPG",
+      "path": "macaroni2/Data/Images/Normal/0873.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0874.JPG",
+      "path": "macaroni2/Data/Images/Normal/0874.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0875.JPG",
+      "path": "macaroni2/Data/Images/Normal/0875.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0876.JPG",
+      "path": "macaroni2/Data/Images/Normal/0876.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0877.JPG",
+      "path": "macaroni2/Data/Images/Normal/0877.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0878.JPG",
+      "path": "macaroni2/Data/Images/Normal/0878.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0879.JPG",
+      "path": "macaroni2/Data/Images/Normal/0879.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0880.JPG",
+      "path": "macaroni2/Data/Images/Normal/0880.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0881.JPG",
+      "path": "macaroni2/Data/Images/Normal/0881.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0882.JPG",
+      "path": "macaroni2/Data/Images/Normal/0882.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0883.JPG",
+      "path": "macaroni2/Data/Images/Normal/0883.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0884.JPG",
+      "path": "macaroni2/Data/Images/Normal/0884.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0885.JPG",
+      "path": "macaroni2/Data/Images/Normal/0885.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0886.JPG",
+      "path": "macaroni2/Data/Images/Normal/0886.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0887.JPG",
+      "path": "macaroni2/Data/Images/Normal/0887.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0888.JPG",
+      "path": "macaroni2/Data/Images/Normal/0888.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0889.JPG",
+      "path": "macaroni2/Data/Images/Normal/0889.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0890.JPG",
+      "path": "macaroni2/Data/Images/Normal/0890.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0891.JPG",
+      "path": "macaroni2/Data/Images/Normal/0891.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0893.JPG",
+      "path": "macaroni2/Data/Images/Normal/0893.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0894.JPG",
+      "path": "macaroni2/Data/Images/Normal/0894.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0895.JPG",
+      "path": "macaroni2/Data/Images/Normal/0895.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0896.JPG",
+      "path": "macaroni2/Data/Images/Normal/0896.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0897.JPG",
+      "path": "macaroni2/Data/Images/Normal/0897.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0898.JPG",
+      "path": "macaroni2/Data/Images/Normal/0898.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0899.JPG",
+      "path": "macaroni2/Data/Images/Normal/0899.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0901.JPG",
+      "path": "macaroni2/Data/Images/Normal/0901.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0902.JPG",
+      "path": "macaroni2/Data/Images/Normal/0902.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0903.JPG",
+      "path": "macaroni2/Data/Images/Normal/0903.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0904.JPG",
+      "path": "macaroni2/Data/Images/Normal/0904.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0905.JPG",
+      "path": "macaroni2/Data/Images/Normal/0905.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0906.JPG",
+      "path": "macaroni2/Data/Images/Normal/0906.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0907.JPG",
+      "path": "macaroni2/Data/Images/Normal/0907.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0908.JPG",
+      "path": "macaroni2/Data/Images/Normal/0908.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0909.JPG",
+      "path": "macaroni2/Data/Images/Normal/0909.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0910.JPG",
+      "path": "macaroni2/Data/Images/Normal/0910.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0911.JPG",
+      "path": "macaroni2/Data/Images/Normal/0911.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0912.JPG",
+      "path": "macaroni2/Data/Images/Normal/0912.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0913.JPG",
+      "path": "macaroni2/Data/Images/Normal/0913.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0914.JPG",
+      "path": "macaroni2/Data/Images/Normal/0914.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0915.JPG",
+      "path": "macaroni2/Data/Images/Normal/0915.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0916.JPG",
+      "path": "macaroni2/Data/Images/Normal/0916.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0917.JPG",
+      "path": "macaroni2/Data/Images/Normal/0917.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0918.JPG",
+      "path": "macaroni2/Data/Images/Normal/0918.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0919.JPG",
+      "path": "macaroni2/Data/Images/Normal/0919.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0921.JPG",
+      "path": "macaroni2/Data/Images/Normal/0921.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0922.JPG",
+      "path": "macaroni2/Data/Images/Normal/0922.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0924.JPG",
+      "path": "macaroni2/Data/Images/Normal/0924.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0925.JPG",
+      "path": "macaroni2/Data/Images/Normal/0925.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0926.JPG",
+      "path": "macaroni2/Data/Images/Normal/0926.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0927.JPG",
+      "path": "macaroni2/Data/Images/Normal/0927.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0928.JPG",
+      "path": "macaroni2/Data/Images/Normal/0928.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0929.JPG",
+      "path": "macaroni2/Data/Images/Normal/0929.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0930.JPG",
+      "path": "macaroni2/Data/Images/Normal/0930.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0931.JPG",
+      "path": "macaroni2/Data/Images/Normal/0931.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0932.JPG",
+      "path": "macaroni2/Data/Images/Normal/0932.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0933.JPG",
+      "path": "macaroni2/Data/Images/Normal/0933.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0934.JPG",
+      "path": "macaroni2/Data/Images/Normal/0934.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0936.JPG",
+      "path": "macaroni2/Data/Images/Normal/0936.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0937.JPG",
+      "path": "macaroni2/Data/Images/Normal/0937.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0938.JPG",
+      "path": "macaroni2/Data/Images/Normal/0938.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0939.JPG",
+      "path": "macaroni2/Data/Images/Normal/0939.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0940.JPG",
+      "path": "macaroni2/Data/Images/Normal/0940.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0941.JPG",
+      "path": "macaroni2/Data/Images/Normal/0941.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0942.JPG",
+      "path": "macaroni2/Data/Images/Normal/0942.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0943.JPG",
+      "path": "macaroni2/Data/Images/Normal/0943.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0944.JPG",
+      "path": "macaroni2/Data/Images/Normal/0944.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0945.JPG",
+      "path": "macaroni2/Data/Images/Normal/0945.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0946.JPG",
+      "path": "macaroni2/Data/Images/Normal/0946.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0947.JPG",
+      "path": "macaroni2/Data/Images/Normal/0947.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0948.JPG",
+      "path": "macaroni2/Data/Images/Normal/0948.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0949.JPG",
+      "path": "macaroni2/Data/Images/Normal/0949.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0950.JPG",
+      "path": "macaroni2/Data/Images/Normal/0950.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0951.JPG",
+      "path": "macaroni2/Data/Images/Normal/0951.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0954.JPG",
+      "path": "macaroni2/Data/Images/Normal/0954.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0955.JPG",
+      "path": "macaroni2/Data/Images/Normal/0955.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0956.JPG",
+      "path": "macaroni2/Data/Images/Normal/0956.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0957.JPG",
+      "path": "macaroni2/Data/Images/Normal/0957.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0958.JPG",
+      "path": "macaroni2/Data/Images/Normal/0958.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0959.JPG",
+      "path": "macaroni2/Data/Images/Normal/0959.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0960.JPG",
+      "path": "macaroni2/Data/Images/Normal/0960.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0961.JPG",
+      "path": "macaroni2/Data/Images/Normal/0961.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0962.JPG",
+      "path": "macaroni2/Data/Images/Normal/0962.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0963.JPG",
+      "path": "macaroni2/Data/Images/Normal/0963.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0965.JPG",
+      "path": "macaroni2/Data/Images/Normal/0965.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0966.JPG",
+      "path": "macaroni2/Data/Images/Normal/0966.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0968.JPG",
+      "path": "macaroni2/Data/Images/Normal/0968.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0969.JPG",
+      "path": "macaroni2/Data/Images/Normal/0969.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0970.JPG",
+      "path": "macaroni2/Data/Images/Normal/0970.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0971.JPG",
+      "path": "macaroni2/Data/Images/Normal/0971.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0972.JPG",
+      "path": "macaroni2/Data/Images/Normal/0972.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0973.JPG",
+      "path": "macaroni2/Data/Images/Normal/0973.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0975.JPG",
+      "path": "macaroni2/Data/Images/Normal/0975.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0976.JPG",
+      "path": "macaroni2/Data/Images/Normal/0976.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0977.JPG",
+      "path": "macaroni2/Data/Images/Normal/0977.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0978.JPG",
+      "path": "macaroni2/Data/Images/Normal/0978.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0979.JPG",
+      "path": "macaroni2/Data/Images/Normal/0979.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0980.JPG",
+      "path": "macaroni2/Data/Images/Normal/0980.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0981.JPG",
+      "path": "macaroni2/Data/Images/Normal/0981.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0982.JPG",
+      "path": "macaroni2/Data/Images/Normal/0982.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0983.JPG",
+      "path": "macaroni2/Data/Images/Normal/0983.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0984.JPG",
+      "path": "macaroni2/Data/Images/Normal/0984.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0986.JPG",
+      "path": "macaroni2/Data/Images/Normal/0986.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0987.JPG",
+      "path": "macaroni2/Data/Images/Normal/0987.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0988.JPG",
+      "path": "macaroni2/Data/Images/Normal/0988.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0989.JPG",
+      "path": "macaroni2/Data/Images/Normal/0989.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0990.JPG",
+      "path": "macaroni2/Data/Images/Normal/0990.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0991.JPG",
+      "path": "macaroni2/Data/Images/Normal/0991.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0992.JPG",
+      "path": "macaroni2/Data/Images/Normal/0992.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0993.JPG",
+      "path": "macaroni2/Data/Images/Normal/0993.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0995.JPG",
+      "path": "macaroni2/Data/Images/Normal/0995.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0997.JPG",
+      "path": "macaroni2/Data/Images/Normal/0997.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0998.JPG",
+      "path": "macaroni2/Data/Images/Normal/0998.JPG",
+      "split": "build"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0999.JPG",
+      "path": "macaroni2/Data/Images/Normal/0999.JPG",
+      "split": "calibration"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0011.JPG",
+      "path": "macaroni2/Data/Images/Normal/0011.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0013.JPG",
+      "path": "macaroni2/Data/Images/Normal/0013.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0016.JPG",
+      "path": "macaroni2/Data/Images/Normal/0016.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0024.JPG",
+      "path": "macaroni2/Data/Images/Normal/0024.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0026.JPG",
+      "path": "macaroni2/Data/Images/Normal/0026.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0027.JPG",
+      "path": "macaroni2/Data/Images/Normal/0027.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0046.JPG",
+      "path": "macaroni2/Data/Images/Normal/0046.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0100.JPG",
+      "path": "macaroni2/Data/Images/Normal/0100.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0107.JPG",
+      "path": "macaroni2/Data/Images/Normal/0107.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0159.JPG",
+      "path": "macaroni2/Data/Images/Normal/0159.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0168.JPG",
+      "path": "macaroni2/Data/Images/Normal/0168.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0170.JPG",
+      "path": "macaroni2/Data/Images/Normal/0170.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0172.JPG",
+      "path": "macaroni2/Data/Images/Normal/0172.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0174.JPG",
+      "path": "macaroni2/Data/Images/Normal/0174.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0178.JPG",
+      "path": "macaroni2/Data/Images/Normal/0178.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0187.JPG",
+      "path": "macaroni2/Data/Images/Normal/0187.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0196.JPG",
+      "path": "macaroni2/Data/Images/Normal/0196.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0208.JPG",
+      "path": "macaroni2/Data/Images/Normal/0208.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0214.JPG",
+      "path": "macaroni2/Data/Images/Normal/0214.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0215.JPG",
+      "path": "macaroni2/Data/Images/Normal/0215.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0237.JPG",
+      "path": "macaroni2/Data/Images/Normal/0237.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0261.JPG",
+      "path": "macaroni2/Data/Images/Normal/0261.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0286.JPG",
+      "path": "macaroni2/Data/Images/Normal/0286.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0294.JPG",
+      "path": "macaroni2/Data/Images/Normal/0294.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0297.JPG",
+      "path": "macaroni2/Data/Images/Normal/0297.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0303.JPG",
+      "path": "macaroni2/Data/Images/Normal/0303.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0306.JPG",
+      "path": "macaroni2/Data/Images/Normal/0306.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0320.JPG",
+      "path": "macaroni2/Data/Images/Normal/0320.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0333.JPG",
+      "path": "macaroni2/Data/Images/Normal/0333.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0363.JPG",
+      "path": "macaroni2/Data/Images/Normal/0363.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0377.JPG",
+      "path": "macaroni2/Data/Images/Normal/0377.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0394.JPG",
+      "path": "macaroni2/Data/Images/Normal/0394.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0400.JPG",
+      "path": "macaroni2/Data/Images/Normal/0400.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0402.JPG",
+      "path": "macaroni2/Data/Images/Normal/0402.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0417.JPG",
+      "path": "macaroni2/Data/Images/Normal/0417.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0423.JPG",
+      "path": "macaroni2/Data/Images/Normal/0423.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0427.JPG",
+      "path": "macaroni2/Data/Images/Normal/0427.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0457.JPG",
+      "path": "macaroni2/Data/Images/Normal/0457.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0469.JPG",
+      "path": "macaroni2/Data/Images/Normal/0469.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0479.JPG",
+      "path": "macaroni2/Data/Images/Normal/0479.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0483.JPG",
+      "path": "macaroni2/Data/Images/Normal/0483.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0484.JPG",
+      "path": "macaroni2/Data/Images/Normal/0484.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0488.JPG",
+      "path": "macaroni2/Data/Images/Normal/0488.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0490.JPG",
+      "path": "macaroni2/Data/Images/Normal/0490.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0514.JPG",
+      "path": "macaroni2/Data/Images/Normal/0514.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0518.JPG",
+      "path": "macaroni2/Data/Images/Normal/0518.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0520.JPG",
+      "path": "macaroni2/Data/Images/Normal/0520.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0525.JPG",
+      "path": "macaroni2/Data/Images/Normal/0525.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0545.JPG",
+      "path": "macaroni2/Data/Images/Normal/0545.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0552.JPG",
+      "path": "macaroni2/Data/Images/Normal/0552.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0569.JPG",
+      "path": "macaroni2/Data/Images/Normal/0569.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0615.JPG",
+      "path": "macaroni2/Data/Images/Normal/0615.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0617.JPG",
+      "path": "macaroni2/Data/Images/Normal/0617.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0619.JPG",
+      "path": "macaroni2/Data/Images/Normal/0619.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0621.JPG",
+      "path": "macaroni2/Data/Images/Normal/0621.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0629.JPG",
+      "path": "macaroni2/Data/Images/Normal/0629.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0631.JPG",
+      "path": "macaroni2/Data/Images/Normal/0631.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0648.JPG",
+      "path": "macaroni2/Data/Images/Normal/0648.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0654.JPG",
+      "path": "macaroni2/Data/Images/Normal/0654.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0657.JPG",
+      "path": "macaroni2/Data/Images/Normal/0657.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0659.JPG",
+      "path": "macaroni2/Data/Images/Normal/0659.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0674.JPG",
+      "path": "macaroni2/Data/Images/Normal/0674.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0684.JPG",
+      "path": "macaroni2/Data/Images/Normal/0684.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0685.JPG",
+      "path": "macaroni2/Data/Images/Normal/0685.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0688.JPG",
+      "path": "macaroni2/Data/Images/Normal/0688.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0690.JPG",
+      "path": "macaroni2/Data/Images/Normal/0690.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0694.JPG",
+      "path": "macaroni2/Data/Images/Normal/0694.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0705.JPG",
+      "path": "macaroni2/Data/Images/Normal/0705.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0725.JPG",
+      "path": "macaroni2/Data/Images/Normal/0725.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0730.JPG",
+      "path": "macaroni2/Data/Images/Normal/0730.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0735.JPG",
+      "path": "macaroni2/Data/Images/Normal/0735.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0739.JPG",
+      "path": "macaroni2/Data/Images/Normal/0739.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0751.JPG",
+      "path": "macaroni2/Data/Images/Normal/0751.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0755.JPG",
+      "path": "macaroni2/Data/Images/Normal/0755.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0764.JPG",
+      "path": "macaroni2/Data/Images/Normal/0764.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0768.JPG",
+      "path": "macaroni2/Data/Images/Normal/0768.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0779.JPG",
+      "path": "macaroni2/Data/Images/Normal/0779.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0784.JPG",
+      "path": "macaroni2/Data/Images/Normal/0784.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0790.JPG",
+      "path": "macaroni2/Data/Images/Normal/0790.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0796.JPG",
+      "path": "macaroni2/Data/Images/Normal/0796.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0797.JPG",
+      "path": "macaroni2/Data/Images/Normal/0797.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0800.JPG",
+      "path": "macaroni2/Data/Images/Normal/0800.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0804.JPG",
+      "path": "macaroni2/Data/Images/Normal/0804.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0811.JPG",
+      "path": "macaroni2/Data/Images/Normal/0811.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0844.JPG",
+      "path": "macaroni2/Data/Images/Normal/0844.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0869.JPG",
+      "path": "macaroni2/Data/Images/Normal/0869.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0871.JPG",
+      "path": "macaroni2/Data/Images/Normal/0871.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0892.JPG",
+      "path": "macaroni2/Data/Images/Normal/0892.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0900.JPG",
+      "path": "macaroni2/Data/Images/Normal/0900.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0920.JPG",
+      "path": "macaroni2/Data/Images/Normal/0920.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0923.JPG",
+      "path": "macaroni2/Data/Images/Normal/0923.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0935.JPG",
+      "path": "macaroni2/Data/Images/Normal/0935.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0952.JPG",
+      "path": "macaroni2/Data/Images/Normal/0952.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0953.JPG",
+      "path": "macaroni2/Data/Images/Normal/0953.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0964.JPG",
+      "path": "macaroni2/Data/Images/Normal/0964.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0967.JPG",
+      "path": "macaroni2/Data/Images/Normal/0967.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0974.JPG",
+      "path": "macaroni2/Data/Images/Normal/0974.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0985.JPG",
+      "path": "macaroni2/Data/Images/Normal/0985.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0994.JPG",
+      "path": "macaroni2/Data/Images/Normal/0994.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Normal/0996.JPG",
+      "path": "macaroni2/Data/Images/Normal/0996.JPG",
+      "split": "test",
+      "label": 0,
+      "mask": null
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/000.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/000.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/000.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/001.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/001.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/001.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/002.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/002.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/002.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/003.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/003.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/003.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/004.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/004.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/004.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/005.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/005.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/005.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/006.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/006.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/006.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/007.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/007.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/007.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/008.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/008.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/008.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/009.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/009.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/009.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/010.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/010.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/010.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/011.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/011.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/011.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/012.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/012.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/012.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/013.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/013.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/013.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/014.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/014.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/014.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/015.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/015.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/015.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/016.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/016.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/016.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/017.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/017.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/017.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/018.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/018.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/018.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/019.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/019.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/019.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/020.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/020.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/020.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/021.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/021.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/021.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/022.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/022.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/022.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/023.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/023.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/023.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/024.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/024.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/024.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/025.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/025.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/025.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/026.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/026.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/026.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/027.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/027.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/027.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/028.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/028.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/028.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/029.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/029.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/029.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/030.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/030.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/030.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/031.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/031.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/031.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/032.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/032.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/032.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/033.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/033.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/033.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/034.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/034.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/034.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/035.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/035.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/035.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/036.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/036.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/036.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/037.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/037.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/037.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/038.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/038.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/038.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/039.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/039.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/039.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/040.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/040.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/040.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/041.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/041.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/041.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/042.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/042.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/042.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/043.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/043.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/043.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/044.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/044.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/044.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/045.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/045.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/045.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/046.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/046.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/046.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/047.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/047.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/047.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/048.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/048.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/048.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/049.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/049.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/049.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/050.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/050.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/050.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/051.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/051.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/051.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/052.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/052.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/052.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/053.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/053.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/053.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/054.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/054.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/054.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/055.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/055.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/055.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/056.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/056.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/056.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/057.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/057.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/057.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/058.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/058.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/058.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/059.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/059.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/059.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/060.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/060.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/060.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/061.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/061.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/061.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/062.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/062.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/062.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/063.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/063.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/063.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/064.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/064.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/064.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/065.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/065.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/065.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/066.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/066.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/066.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/067.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/067.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/067.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/068.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/068.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/068.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/069.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/069.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/069.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/070.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/070.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/070.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/071.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/071.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/071.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/072.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/072.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/072.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/073.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/073.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/073.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/074.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/074.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/074.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/075.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/075.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/075.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/076.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/076.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/076.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/077.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/077.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/077.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/078.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/078.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/078.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/079.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/079.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/079.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/080.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/080.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/080.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/081.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/081.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/081.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/082.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/082.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/082.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/083.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/083.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/083.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/084.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/084.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/084.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/085.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/085.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/085.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/086.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/086.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/086.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/087.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/087.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/087.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/088.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/088.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/088.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/089.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/089.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/089.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/090.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/090.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/090.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/091.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/091.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/091.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/092.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/092.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/092.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/093.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/093.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/093.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/094.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/094.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/094.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/095.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/095.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/095.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/096.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/096.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/096.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/097.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/097.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/097.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/098.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/098.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/098.png"
+    },
+    {
+      "image_id": "macaroni2/Data/Images/Anomaly/099.JPG",
+      "path": "macaroni2/Data/Images/Anomaly/099.JPG",
+      "split": "test",
+      "label": 1,
+      "mask": "macaroni2/Data/Masks/Anomaly/099.png"
+    }
+  ]
+}

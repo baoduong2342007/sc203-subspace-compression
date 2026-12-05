@@ -1,0 +1,23 @@
+{
+  "encoders": {
+    "encoder_package_bytes": 52420205,
+    "images": 200,
+    "sha256": "dbcdd750895f831942a0657b15fd12b93ec768928f136fd40b76e99dfc85d7c0",
+    "load_s": 1.0129910000005111,
+    "p50_ms": 55.63930000016626,
+    "p95_ms": 80.29266000062307,
+    "peak_allocated_bytes": 102938112
+  },
+  "encoders-lossless": {
+    "encoder_package_bytes": 44583116,
+    "images": 200,
+    "sha256": "dbcdd750895f831942a0657b15fd12b93ec768928f136fd40b76e99dfc85d7c0",
+    "load_s": 1.5746195000001535,
+    "p50_ms": 46.98634999977003,
+    "p95_ms": 66.85330000063914,
+    "peak_allocated_bytes": 112154624
+  },
+  "mvtec_fine_context_all_banks_bytes": 8954216,
+  "dataset": "VisA/candle",
+  "bank_bytes": 614119
+}

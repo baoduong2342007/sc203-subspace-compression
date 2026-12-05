@@ -1,0 +1,62 @@
+{
+  "protocol_version": "sc203-v3-bplus-2026-12",
+  "locked_at_utc": "2026-12-04T09:10:55.430134+00:00",
+  "gpu_name": "NVIDIA L4",
+  "vram_gib": 22.03,
+  "primary_metric": "aupro_05_all_regions",
+  "bootstrap_resamples": 10000,
+  "bootstrap_unit": "paired_image_cluster_within_category",
+  "non_inferiority_margin_pp": 0.5,
+  "hypotheses": {
+    "H1": "Full-rank (tau=0.99): adaptive-INT8 raw bytes <= 0.90 * top-INT8 AND CI95_low(delta) > -0.50 pp",
+    "H2": "Hard raw byte caps (64/128/256/512 KiB, primary=256 KiB): win if CI > +0.50, lose if CI < -0.50, equiv if CI in [-0.50, +0.50]",
+    "H4": "Codec upgrade (2D-DCT Packed-INT4 + QR vs Raw INT4 vs INT8 vs FP16): promote INT4 to blind iff CI95_low(INT4 - FP16) > -0.50 pp with lower raw bytes; pick DCT iff beats Raw INT4 on sin_theta_max & AUPRO",
+    "H3": "Blind generalization (BTAD 3 + MPDD 6 + MVTec LOCO 5 + MVTec AD 2 8): run ONCE after locking v3-locked SHA-256 post Stage 2"
+  },
+  "code_sha256": {
+    "__init__.py": "50735b6416fef0a57fffc76301c15904ab77a09ba030dab358e7c5d9e3344a87",
+    "ablation_heads.py": "d1b14f28290ef3a414aac9768f91631816eff43a1298af6eef8a89fbc1fb4f62",
+    "checkpointing.py": "ccb9e61ada13d34b47ea907d68818ef945bc4ac13cdfb954a4e2acbb0c314425",
+    "datasets_extra.py": "9c2f51b8206c46d5196b709986a6a943436f277def084427e7d240cdb4d1d391",
+    "features.py": "ef78573275d58369ee9efff8c26208b9186c5981f45f44da333306898fbb7ea9",
+    "metrics.py": "a8da2f82243a251030bc85f024f92f7d6b30df067ad369ccc484a686a9661907",
+    "runners/__init__.py": "1ab15cf9b3ebb74002e88127c05e9608274fdcdf460b7b7a38805044cd6b1df3",
+    "runners/stage0_setup.py": "48cd859687789af776eed3fe3ce74ce9d3c593f307eda690171d6d3f5cf05b29",
+    "runners/stage1_stage2_dev.py": "3ff2cc142776bcb7d3310f5506cbcbf4c18c09a8ed5bd86bda06a0a25c0c7192",
+    "runners/stage3_stage4_blind.py": "8a1087ea006c63dca0e6f453725f85f116c15dc82d11535275d94659202bdec1",
+    "subspace_codec.py": "9105e293fe43a96666a2323c6996eda7ad5158b432a5a74ae2e87ae1658a031c"
+  },
+  "dev_manifest_sha256": {
+    "mvtec_ad": {
+      "bottle": "19d5b0b09cf57571c2eba193629e05758681cc600fb9097531fae1fbc0bc0e90",
+      "cable": "8a42440a940c1c2662cd1a08c17a77851dfbe2b722e5a58db7b254ced926686b",
+      "capsule": "7fc11a312451026db503c02900e63bde50734139a58b50175bc5b15ebcc5fdbf",
+      "carpet": "c65b6e64eced8e3886357d27eb451f62d96a9debf8ff40fc7642846c89340fa3",
+      "grid": "9f1b631209b039eced0a7fc3c8a3f95568306887d654c6b807a33cd43eca663f",
+      "hazelnut": "ef62b179cc27bc1c76e79f0984bac83613d2550b9e97e5f38a7075da62f7978c",
+      "leather": "08675c4568d671456caf4d31b80693c83649ddae34779f8d1418f1d84572247a",
+      "metal_nut": "d74d8b53a87515bfe4ea4906610706c49213cb5dae09d853bbaa031d9a9c4b5a",
+      "pill": "55f5610fff514089297e4cea6c69e72b62d013d171550081535c603603cfe9cd",
+      "screw": "6317557d402e31b07c3a4e805035f9316979db3ad829da02d85f4912d68efa50",
+      "tile": "5f1158ceeb2955640ee1f97736a5723b2e8c1886921f07cd70c24f837aed9841",
+      "toothbrush": "5217e57982878572db45cd21b0bbfd30c4385224c1fa2db956ab976bff100bef",
+      "transistor": "37e3a6b07c75be373886cb673aa67c21054afa6f117b40f28c364facbc1a8760",
+      "wood": "cd7424a71487bca9e084c790dcf1905bec922217d909425609349ad0a496f594",
+      "zipper": "c71b20441480ef7e84f50e40659f3936e75bac22297a6c8182dc6b03a81c4975"
+    },
+    "visa": {
+      "candle": "1a9e6a69c95c7bdd9f0dd46fbda056c189ca04e46f85b005882f9800cbb1c4d4",
+      "capsules": "2c54b3f5e050d2acca0f86a85e7cfd1e8f6b3fb73e42147ee83da02bc2192892",
+      "cashew": "ad9a9467ae7273e7666a37591c5e6e5d35e68dafdd85d043b13c1e9a910f3548",
+      "chewinggum": "7d0c0a945bc586538a9fc3340f30a5e0ace010835ae5c451aeb9e7d21f6933b9",
+      "fryum": "558051ea40b15d973b36740a3467a2bd97c12605ffdbc7040798c3b746ed4b89",
+      "macaroni1": "8d3222a4e9477aceb5a8d136a702770c8ec52d167bf26f791eb3f7cd5a0d10d9",
+      "macaroni2": "246914b1051067a48c7a7b7df100cbbc84d87e8cc892b6b975e3261af3607272",
+      "pcb1": "cce3aadf35282c2f271aa80c7976807d3e85135310418886cb4962d5e33e4f70",
+      "pcb2": "6729a7d8fecc2cd5fce04ef41d6d85390020cf01901adbed545631f3ba58b57f",
+      "pcb3": "30d99a557efb77f6404cab567cdf1e58dd4d05f2d3ff58eed01e37436c0fee8f",
+      "pcb4": "3131de3e56e7efe4fffd1b8861aae7f7a754ca85dabc75b1c8e9cc3f0244e77a",
+      "pipe_fryum": "edd4af5a14fd87b514875e8c88ff9314f1046f9b858948d4cd140a9f7c15cb21"
+    }
+  }
+}

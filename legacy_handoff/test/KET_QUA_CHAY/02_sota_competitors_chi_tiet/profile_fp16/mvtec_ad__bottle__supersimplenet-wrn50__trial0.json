@@ -1,0 +1,22 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "bottle",
+  "model": "supersimplenet-wrn50",
+  "precision": "fp16",
+  "trial": 0,
+  "backend": "PyTorch 2.7.1+cu128 CUDA (NVIDIA GeForce RTX 5070 Laptop GPU)",
+  "artifact_bytes": 35444593,
+  "encoder_vram_bytes": 49725056,
+  "head_or_bank_vram_bytes": 17713670,
+  "fwd_p50_ms": 12.454100004106294,
+  "fwd_p95_ms": 17.670844997337554,
+  "fwd_mean_ms": 13.093867000570754,
+  "fwd_throughput_ips": 76.37163260909941,
+  "fwd_vram_peak_bytes": 205860352,
+  "e2e_p50_ms": 31.443449996004347,
+  "e2e_p95_ms": 37.931489999027676,
+  "e2e_mean_ms": 31.615608000429347,
+  "e2e_throughput_ips": 31.62994682836464,
+  "infer_vram_peak_bytes": 206253568,
+  "infer_rss_peak_bytes": 1914949632
+}

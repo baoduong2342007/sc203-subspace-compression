@@ -1,0 +1,6 @@
+category,seed,images,patches_per_image,exact_image_scores,exact_anomaly_maps,verified_backends
+kolektor,0,1004,784,True,True,decoded norms
+kolektor,1,1004,784,True,True,decoded norms
+kolektor,2,1004,784,True,True,decoded norms
+kolektor,3,1004,784,True,True,decoded norms
+kolektor,4,1004,784,True,True,decoded norms

@@ -1,0 +1,45 @@
+# Result images (explicitly excluded from Git)
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Large numerical arrays, anomaly map dumps & model checkpoints
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+qualitative_maps/
+*_maps_png/
+*_logical_png/
+
+# Archives & generated Colab bundles (regenerated via build_*_bundle.py)
+*.zip
+*.tar
+*.tar.gz
+*.tar.xz
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,128 @@
+{
+  "variant": "packed",
+  "execution": {
+    "packed_dino": true
+  },
+  "classes": [
+    {
+      "category": "bottle",
+      "fingerprint": "19d5b0b09cf57571c2eba193629e05758681cc600fb9097531fae1fbc0bc0e90",
+      "images": 83,
+      "end_to_end_pairs": 1,
+      "original_bytes": 603624,
+      "optimized_bytes": 603654
+    },
+    {
+      "category": "cable",
+      "fingerprint": "8a42440a940c1c2662cd1a08c17a77851dfbe2b722e5a58db7b254ced926686b",
+      "images": 150,
+      "end_to_end_pairs": 1,
+      "original_bytes": 599224,
+      "optimized_bytes": 599254
+    },
+    {
+      "category": "capsule",
+      "fingerprint": "7fc11a312451026db503c02900e63bde50734139a58b50175bc5b15ebcc5fdbf",
+      "images": 132,
+      "end_to_end_pairs": 1,
+      "original_bytes": 612539,
+      "optimized_bytes": 612569
+    },
+    {
+      "category": "carpet",
+      "fingerprint": "c65b6e64eced8e3886357d27eb451f62d96a9debf8ff40fc7642846c89340fa3",
+      "images": 117,
+      "end_to_end_pairs": 1,
+      "original_bytes": 569385,
+      "optimized_bytes": 569415
+    },
+    {
+      "category": "grid",
+      "fingerprint": "9f1b631209b039eced0a7fc3c8a3f95568306887d654c6b807a33cd43eca663f",
+      "images": 78,
+      "end_to_end_pairs": 1,
+      "original_bytes": 611631,
+      "optimized_bytes": 611661
+    },
+    {
+      "category": "hazelnut",
+      "fingerprint": "ef62b179cc27bc1c76e79f0984bac83613d2550b9e97e5f38a7075da62f7978c",
+      "images": 110,
+      "end_to_end_pairs": 1,
+      "original_bytes": 591896,
+      "optimized_bytes": 591926
+    },
+    {
+      "category": "leather",
+      "fingerprint": "08675c4568d671456caf4d31b80693c83649ddae34779f8d1418f1d84572247a",
+      "images": 124,
+      "end_to_end_pairs": 1,
+      "original_bytes": 579326,
+      "optimized_bytes": 579356
+    },
+    {
+      "category": "metal_nut",
+      "fingerprint": "d74d8b53a87515bfe4ea4906610706c49213cb5dae09d853bbaa031d9a9c4b5a",
+      "images": 115,
+      "end_to_end_pairs": 1,
+      "original_bytes": 593370,
+      "optimized_bytes": 593400
+    },
+    {
+      "category": "pill",
+      "fingerprint": "55f5610fff514089297e4cea6c69e72b62d013d171550081535c603603cfe9cd",
+      "images": 167,
+      "end_to_end_pairs": 1,
+      "original_bytes": 605723,
+      "optimized_bytes": 605753
+    },
+    {
+      "category": "screw",
+      "fingerprint": "6317557d402e31b07c3a4e805035f9316979db3ad829da02d85f4912d68efa50",
+      "images": 160,
+      "end_to_end_pairs": 1,
+      "original_bytes": 601899,
+      "optimized_bytes": 601929
+    },
+    {
+      "category": "tile",
+      "fingerprint": "5f1158ceeb2955640ee1f97736a5723b2e8c1886921f07cd70c24f837aed9841",
+      "images": 117,
+      "end_to_end_pairs": 1,
+      "original_bytes": 587120,
+      "optimized_bytes": 587150
+    },
+    {
+      "category": "toothbrush",
+      "fingerprint": "5217e57982878572db45cd21b0bbfd30c4385224c1fa2db956ab976bff100bef",
+      "images": 42,
+      "end_to_end_pairs": 1,
+      "original_bytes": 612261,
+      "optimized_bytes": 612291
+    },
+    {
+      "category": "transistor",
+      "fingerprint": "37e3a6b07c75be373886cb673aa67c21054afa6f117b40f28c364facbc1a8760",
+      "images": 100,
+      "end_to_end_pairs": 1,
+      "original_bytes": 604369,
+      "optimized_bytes": 604399
+    },
+    {
+      "category": "wood",
+      "fingerprint": "cd7424a71487bca9e084c790dcf1905bec922217d909425609349ad0a496f594",
+      "images": 79,
+      "end_to_end_pairs": 1,
+      "original_bytes": 581980,
+      "optimized_bytes": 582010
+    },
+    {
+      "category": "zipper",
+      "fingerprint": "c71b20441480ef7e84f50e40659f3936e75bac22297a6c8182dc6b03a81c4975",
+      "images": 151,
+      "end_to_end_pairs": 1,
+      "original_bytes": 599869,
+      "optimized_bytes": 599899
+    }
+  ]
+}
