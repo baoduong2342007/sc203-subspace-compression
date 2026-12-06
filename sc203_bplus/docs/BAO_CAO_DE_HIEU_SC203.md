@@ -21,7 +21,7 @@ Pipeline nền tảng (họ **SubspaceAD / PCA**) làm 3 bước:
 
 1. **Ý tưởng 1 — "Lưu phần ít hơn thay vì phần nhiều hơn" (Adaptive Complement Duality):**
    - Trong không gian 768 chiều, nếu phần bình thường (`top`) đã chiếm ~600 chiều thì phần bù trực giao (`minor`) chỉ còn **~168 chiều** ($768 - 600 = 168$).
-   - Phép chiếu lên phần bù `minor` cho **cùng kết quả toán học chính xác** như tính khoảng cách tới phần `top`, nhưng số cột cần lưu giảm ngay **3–4 lần**. Thực nghiệm trên **152/152** cặp `(lớp × thang)` đều tự động chọn phía `minor`.
+   - Phép chiếu lên phần bù `minor` cho **cùng kết quả toán học chính xác** như tính khoảng cách tới phần `top`, nhưng số cột cần lưu giảm ngay **3–4 lần**. Thực nghiệm trên **152/152** cặp `(lớp × thang)` đều chọn phía `minor` (tức trùng hoàn toàn với quy tắc `always-minor` trong các bộ dữ liệu đã kiểm).
 2. **Ý tưởng 2 — Nén thông minh 8-bit (`B+`) và xoay 2D-DCT + 4-bit (`v3`):**
    - **`SC203 B+` (`adaptive-INT8`):** Nén mỗi cột từ 16-bit xuống 8-bit, đưa dung lượng full-rank về **~301–315 KiB** (hoặc nhẹ nhàng vào trần **256 KiB**).
    - **`SC203 v3` (`adaptive-2D-DCT-INT4`):** Muốn ép xuống **64–156 KiB** (giảm hơn **10×** so với `FP16`), ta phải nén xuống **4-bit**. Nếu nén thẳng 4-bit (`Raw-INT4`), vài giá trị cực đại trong một cột sẽ làm hỏng toàn bộ thang lượng tử. Giải pháp: **xoay ma trận bằng biến đổi trực giao 2D-DCT** để dàn đều năng lượng (làm `Peak/L2` giảm từ `0.955` xuống `~0.165`) trước khi đóng gói 4-bit, rồi chạy **QR** 1 lần lúc nạp lên GPU (~1–2 ms).
@@ -37,15 +37,15 @@ Pipeline nền tảng (họ **SubspaceAD / PCA**) làm 3 bước:
 
 ### Kết quả chính trên Dev-27 (15 MVTec AD + 12 VisA)
 - **`H1` (Full-Rank `B+` vs `top-INT8` / `top-FP16`):** **PASS TUYỆT ĐỐI.**
-  - Dung lượng giảm **64.10%** so với `top-INT8` (`307.8 KiB` vs `854.5 KiB`) và **~82%** so với `top-FP16` (`1700.9 KiB`).
+  - Dung lượng giảm **63.98%** theo equal-macro (**64.10%** theo trung bình 27 lớp) so với `top-INT8` (`307.8 KiB` vs `854.5 KiB`) và **81.90% / 81.97%** so với `top-FP16` (`1700.9 KiB`).
   - Chất lượng Dev Macro giữ nguyên tuyệt đối: **`84.06%`** (`B+`) vs **`84.07%`** (`top-FP16`) — chênh **−0.004 pp** (`[-0.009, +0.001]`, **EQUIVALENT**).
 - **`H2` (Dưới ngân sách cứng `256 / 128 / 64 KiB`):** **`B+` THẮNG (`WIN`) ở cả 3 mức trên Dev!**
-  - **256 KiB:** `83.93%` vs `83.11%` (**+0.836 pp**, `[+0.611, +1.062]` — **WIN**). So với `top-FP16` gốc (`84.07%`), `B+@256` chỉ lệch `−0.135 pp` (**EQUIV**), còn `top@256` mất `−0.971 pp` (**LOSS**).
-  - **128 KiB:** `83.35%` vs `81.36%` (**+2.014 pp**, **WIN**).
-  - **64 KiB:** `81.59%` vs `77.75%` (**+3.889 pp**, **WIN**).
+  - **256 KiB:** `83.93%` vs `83.11%` (**+0.836 pp** boot / `+0.822 pp` CSV, `[+0.611, +1.062]` — **WIN**). So với `top-FP16` gốc (`84.07%`), `B+@256` chỉ lệch `−0.135 pp` (**EQUIV**), còn `top@256` mất `−0.971 pp` (**LOSS**).
+  - **128 KiB:** `83.35%` vs `81.36%` (**+2.014 pp** boot / `+1.987 pp` CSV, **WIN**).
+  - **64 KiB:** `81.59%` vs `77.75%` (**+3.889 pp** boot / `+3.837 pp` CSV, **WIN**).
 - **`H4` (Siêu nén `v3 2D-DCT-INT4`):**
-  - Full-rank (~`156.1 KiB`, giảm **90.85%** byte so với `FP16`): đạt **`83.66%`**, thắng `Raw-INT4` (**+0.931 pp**, **WIN**) và **EQUIV** với `B+ full` (`−0.409 pp` `[-0.496, -0.324]`); so với `FP16 full` đạt `−0.413 pp` `[-0.501, -0.328]` (**INCONCLUSIVE** do chạm sát biên `−0.50`).
-  - **Siêu nén `64 KiB`:** `v3 DCT-INT4` (`82.69%`) **THẮNG (`WIN`) cả `Raw-INT4` (`+5.434 pp`) lẫn `B+ INT8` (`+1.063 pp`, `[+0.690, +1.443]`)!**
+  - Full-rank (~`156.1 KiB`, giảm **90.82%** equal-macro / **90.85%** trung bình 27 lớp so với `FP16`): đạt **`83.66%`**, thắng `Raw-INT4` (**+0.931 pp**, **WIN**) và **EQUIV** với `B+ full` (`−0.409 pp` `[-0.496, -0.324]`); so với `FP16 full` đạt `−0.413 pp` `[-0.501, -0.328]` (**INCONCLUSIVE** do chạm sát biên `−0.50`).
+  - **Siêu nén `64 KiB`:** `v3 DCT-INT4` (`82.69%`) **THẮNG (`WIN`) cả `Raw-INT4` (`+5.434 pp` boot / `+5.442 pp` CSV) lẫn `B+ INT8` (`+1.063 pp` boot / `+1.104 pp` CSV, `[+0.690, +1.443]`)!**
 
 ### Kết quả trên 3 Tập Mù Mới (Stage 4 Blind, Full-Frame) & BTAD Re-Check
 
@@ -53,8 +53,8 @@ Pipeline nền tảng (họ **SubspaceAD / PCA**) làm 3 bước:
 | :--- | :---: | :---: | :---: | :--- |
 | **MPDD** *(Blind, 6 lớp)* | −0.014 pp (**EQUIV**) | **+5.556 pp (WIN)** | **+6.775 pp (WIN)** | `B+@256` bám sát gốc (`88.07%` vs `87.88%`), `top@256` tụt còn `82.49%`. |
 | **MVTec LOCO** *(Blind, 5 lớp)* | −0.031 pp (**EQUIV**) | **+2.318 pp (WIN)** | **+6.745 pp (WIN)** | Thắng cả nhánh Structural (`+3.690 pp`) và Logical (`+2.502 pp`). |
-| **MVTec AD 2 `test_public`** *(Blind, 8 lớp)* | −0.025 pp (**EQUIV**) | **−2.503 pp (LOSS)** | **+2.669 pp (WIN)** | Ngoại lệ duy nhất: `top@256` tăng `AUPRO@5` ở vùng siêu nhỏ (`<0.2%`) nhưng tụt Pixel AP (`22.58%` vs `25.19%` của `B+@256`), còn `B+@256` trung thành hơn với gốc FP16 (`42.50% / 25.19%` vs `42.94% / 24.96%`). |
-| **BTAD** *(Re-check, 3 lớp)* | +0.01 pp *(CSV)* | −0.33 pp *(CSV)* | +3.43 pp *(CSV)* | `B+@256` giữ nguyên Pixel AP (`73.12%` vs `73.02%`), còn `top@256` tụt `−4.44 pp` AP. |
+| **MVTec AD 2 `test_public`** *(Blind, 8 lớp)* | −0.025 pp (**EQUIV**) | **−2.503 pp boot / −2.531 pp CSV (LOSS)** | **+2.669 pp (WIN)** | Ngoại lệ duy nhất: `top@256` tăng `AUPRO@5` ở vùng siêu nhỏ (`<0.2%`) nhưng tụt Pixel AP (`22.58%` vs `25.19%` của `B+@256`), còn `B+@256` trung thành hơn với gốc FP16 (`42.50% / 25.19%` vs `42.94% / 24.96%`). |
+| **BTAD** *(Re-check mô tả, 3 lớp, không boot)* | +0.01 pp *(CSV)* | −0.33 pp *(CSV)* | +3.43 pp *(CSV)* | `B+@256` giữ nguyên Pixel AP (`73.12%` vs `73.02%`), còn `top@256` tụt `−4.44 pp` AP so với FP16 (`−4.53 pp` so với `B+@256`). |
 
 ### Mở rộng Độ bền & Chi phí Thực tế (Stage 3 & Stage 6)
 - **Backbone nhỏ hơn (DINOv2-S/14):** `B+ full` chỉ còn **`69.8 KiB`/lớp** (giảm **84.3%** so với `FP16` `443.5 KiB`) mà giữ nguyên **`81.75%`** so với `81.77%`. Ở `64 KiB`, `B+` vượt `top-INT8` **+1.13 pp** (`81.70% vs 80.57%`).

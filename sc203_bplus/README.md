@@ -16,6 +16,7 @@ Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố đ�
 | `docs/` | Toàn bộ báo cáo kỹ thuật hậu bản vá `5e811ba` & Stage 6: |
 | ├── [`docs/BAO_CAO_DE_HIEU_SC203.md`](docs/BAO_CAO_DE_HIEU_SC203.md) | Báo cáo tóm tắt dễ hiểu (bài toán, `H1–H4`, cơ chế Stage 6, kết quả chuẩn). |
 | ├── [`docs/TONG_KET_SC203_BPLUS_FINAL.md`](docs/TONG_KET_SC203_BPLUS_FINAL.md) | Báo cáo kỹ thuật tổng hợp đầy đủ (Stage 0 $\rightarrow$ Stage 6). |
+| ├── [`docs/AUDIT_REPORT_SC203_FINAL_MODEL.md`](docs/AUDIT_REPORT_SC203_FINAL_MODEL.md) | Báo cáo kiểm toán Drive `SC203_FINAL_MODEL`, tái tính độc lập Stage 0–6 & phản biện chéo Codex. |
 | ├── [`docs/STAGE1_BOOTSTRAP_REAUDIT.md`](docs/STAGE1_BOOTSTRAP_REAUDIT.md) | Kiểm định bootstrap Stage 1 & đối chứng `blocks 5..9`. |
 | ├── [`docs/STAGE2_CHECKPOINT_REPORT.md`](docs/STAGE2_CHECKPOINT_REPORT.md) | Báo cáo ablation Stage 1/2 & `M0–M5`. |
 | ├── [`docs/STAGE3_STAGE4_FINAL_REPORT.md`](docs/STAGE3_STAGE4_FINAL_REPORT.md) | Báo cáo Stage 3C (`S/14`) & Stage 4 (Blind Holdouts + BTAD). |
