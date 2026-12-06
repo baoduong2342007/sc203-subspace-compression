@@ -1,0 +1,15 @@
+budget,family,allocation,minor_strategy,mean_cols_392,mean_cols_784,raw_kib_dev,mvtec_aupro05_pct,visa_aupro05_pct,dev_aupro05_pct,dev_pixel_ap_pct
+64k,v3_dct4,equal_50_50,contiguous,80.0,80.0,63.97,81.49,83.889,82.689,55.839
+64k,v3_dct4,fusion_40_60,contiguous,64.0,96.0,63.97,81.505,84.285,82.895,55.711
+64k,v3_dct4,rank_proportional,contiguous,74.5,84.5,63.6,81.312,84.106,82.709,55.903
+64k,v3_dct4,spectral_optimal,contiguous,0.3,159.7,63.97,81.67,84.595,83.132,54.326
+64k,v3_dct4,equal_50_50,strided,80.0,80.0,63.97,81.195,85.316,83.256,54.95
+64k,bplus_int8,equal_50_50,contiguous,40.0,40.0,63.8,80.587,82.584,81.586,55.978
+64k,bplus_int8,equal_50_50,strided,40.0,40.0,63.8,80.707,83.965,82.336,54.604
+128k,v3_dct4,equal_50_50,contiguous,160.8,163.5,126.05,81.621,85.508,83.564,55.582
+128k,v3_dct4,fusion_40_60,contiguous,134.6,192.4,127.01,81.744,85.847,83.795,55.793
+128k,v3_dct4,rank_proportional,contiguous,153.0,173.8,126.94,81.655,85.556,83.606,55.656
+128k,v3_dct4,spectral_optimal,contiguous,112.7,214.3,127.01,81.708,85.456,83.582,55.764
+128k,v3_dct4,equal_50_50,strided,160.8,163.5,126.05,81.564,85.713,83.639,55.683
+128k,bplus_int8,equal_50_50,contiguous,82.0,82.0,126.96,81.729,84.966,83.348,56.56
+128k,bplus_int8,equal_50_50,strided,82.0,82.0,126.96,81.472,85.709,83.59,55.44

@@ -3,8 +3,8 @@
 ## 1. Post-Hoc Compression Fidelity Paired Bootstrap CIs (vs Uncompressed `top_fp16_full`)
 | Dataset | Contrast | Delta Mean (pp) | 95% CI (pp) | Verdict (±0.50 pp) |
 | :--- | :--- | :---: | :---: | :---: |
-| `dev_mvtec_visa` | `posthoc_dev_Bplus256_vs_FP16full` | -0.029 | [-0.103, +0.042] | **EQUIVALENT (within +-0.50 pp)** |
-| `dev_mvtec_visa` | `posthoc_dev_top8_256_vs_FP16full` | -1.176 | [-1.404, -0.953] | **LOSS (< -0.50 pp)** |
+| `dev_mvtec_visa` | `posthoc_dev_Bplus256_vs_FP16full` | -0.135 | [-0.199, -0.071] | **EQUIVALENT (within +-0.50 pp)** |
+| `dev_mvtec_visa` | `posthoc_dev_top8_256_vs_FP16full` | -0.971 | [-1.174, -0.764] | **LOSS (< -0.50 pp)** |
 | `mpdd__all` | `posthoc_Bplus256_vs_FP16full` | +0.185 | [+0.039, +0.331] | **EQUIVALENT (within +-0.50 pp)** |
 | `mpdd__all` | `posthoc_top8_256_vs_FP16full` | -5.372 | [-6.077, -4.676] | **LOSS (< -0.50 pp)** |
 | `mpdd__all` | `posthoc_DCT4full_vs_FP16full` | -0.842 | [-1.078, -0.612] | **LOSS (< -0.50 pp)** |

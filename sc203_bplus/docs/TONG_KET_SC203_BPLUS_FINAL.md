@@ -1,38 +1,43 @@
-# TỔNG KẾT NGHIÊN CỨU SC203 (`LUOT_CHAY_4`) — ĐÃ LÀM GÌ, PIPELINE MODEL MỚI & TOÀN BỘ KẾT QUẢ
+# TỔNG KẾT NGHIÊN CỨU SC203 — PIPELINE `SC203 B+ / v3` & TOÀN BỘ KẾT QUẢ (STAGE 0 $\rightarrow$ STAGE 6)
 
-> **Phạm vi tài liệu:** Tài liệu tổng hợp toàn diện (đã đối soát chéo nhiều đợt với Codex trên toàn bộ 35 artifact trong `LUOT_CHAY_4/` và mã nguồn `sc203_bplus/`) nhằm ghi nhận đầy đủ: **(1)** lộ trình thực nghiệm đã hoàn thành, **(2)** kiến trúc chi tiết của mô hình/pipeline mới (`SC203 B+` & `v3 2D-DCT Packed-INT4`), **(3)** toàn bộ kết quả định lượng đã chuẩn hóa quy ước, và **(4)** các phát hiện cơ chế, giới hạn trung thực cùng đầu việc còn lại trước khi nộp bài (mục tiêu chính: **TMLR**; hội nghị CV: **WACV**).
+> **Phạm vi & Nguồn chuẩn:** Tài liệu tổng hợp toàn diện toàn bộ 7 giai đoạn thực nghiệm của nhánh chính [`sc203_bplus/`](../README.md), phản ánh **100% số liệu chính thức sau bản vá căn chỉnh mask center-crop MVTec AD (`5e811ba`)** và **bổ sung Stage 6 (Post-Blind Dev Mechanism & Rotation Ablation)**. Toàn bộ CSV/JSON và mã SHA-256 nguồn được lập danh mục tại [`../results/MANIFEST.csv`](../results/MANIFEST.csv) và đồng bộ hai chiều với Google Drive `SC203_FINAL_MODEL`.
+
+> [!NOTE]
+> **Ghi chú minh bạch về bản vá `5e811ba` (Center-Crop Mask MVTec AD):** Trước commit `5e811ba`, ảnh MVTec AD đi qua `resize 8/7x + center-crop` khi trích xuất DINOv2 trong khi ground-truth mask được resize full-frame, làm lệch tọa độ lỗi MVTec AD (khiến `MVTec top_fp16_full` pre-fix bị ghi nhận thấp giả ở `61.28%`, Dev Macro `73.79%`). Sau bản vá `5e811ba`, toàn bộ Dev (15 MVTec AD + 12 VisA), Stage 2, Stage 3 (`S/14`, `N_build`), Stage 5 Dev fidelity bootstrap và Stage 6 đều chạy trên mask đã căn chỉnh chuẩn (`MVTec top_fp16_full = 81.83%`, Dev Macro `84.07%`). Toàn bộ **Stage 4 Blind (`MPDD`, `MVTec LOCO`, `MVTec AD 2`, `BTAD`)** dùng `full-frame` ngay từ đầu nên **không bị ảnh hưởng và giữ nguyên 100% khóa gốc** (`stage4_lock_manifest.json`). Các bản lưu cũ trước vá (`v1_old`) được tách riêng vào [`../results/legacy_snapshots/`](../results/legacy_snapshots/).
 
 ---
 
-## 1. Bức tranh tổng thể: Những gì đã làm (Stage 0 $\rightarrow$ Stage 5)
+## 1. Bức tranh tổng thể: Những gì đã làm (Stage 0 $\rightarrow$ Stage 6)
 
-Toàn bộ dự án xoay quanh một câu hỏi nghiên cứu chặt chẽ: **Khi nén bộ nhớ tham chiếu của bộ dò bất thường không gian con PCA cố định ngưỡng phương sai ($\tau = 0.99$) trên backbone DINOv2 đóng băng, việc chọn phía biểu diễn cơ sở (chính vs bù trực giao), lượng tử hóa và cắt hạng ảnh hưởng như thế nào đến dung lượng byte thô, độ trung thành với bộ dò gốc và chất lượng định vị bất thường?**
+Câu hỏi nghiên cứu trung tâm: **Khi nén bộ nhớ tham chiếu của bộ dò bất thường không gian con PCA cố định ngưỡng phương sai ($\tau = 0.99$) trên backbone DINOv2 đóng băng, việc chọn phía biểu diễn cơ sở (chính `top` vs bù trực giao `minor`), xoay trực giao phân tán ngoại lai (2D-DCT / Haar), lượng tử hóa (`INT8` / `Packed INT4`) và cắt hạng ảnh hưởng như thế nào đến dung lượng byte thô, độ trung thành với bộ dò gốc và chất lượng định vị bất thường?**
 
-### Lộ trình 6 giai đoạn đã hoàn tất (49 lớp trên 6 bộ dữ liệu công nghiệp)
-| Giai đoạn | Mục tiêu & Dữ liệu | Kỷ luật khoa học & Artifact chính (`LUOT_CHAY_4/`) |
+### Lộ trình 7 giai đoạn đã hoàn tất (49 lớp trên 6 bộ dữ liệu công nghiệp)
+
+| Giai đoạn | Mục tiêu & Phạm vi dữ liệu | Artifact nguồn chính ([`../results/MANIFEST.csv`](../results/MANIFEST.csv)) |
 | :--- | :--- | :--- |
-| **Stage 0 — Khóa giao thức** | Khóa giả thuyết `H1/H2/H3/H4`, metric chính `AUPRO@0.05` (tất cả vùng), paired image-cluster bootstrap `10.000` lần (biên tương đương $\pm 0.50\text{ pp}$), mã nguồn & manifest 27 lớp Dev. | `protocol_v3.json`, `stage0_verified.json` (NVIDIA L4, 22.03 GiB VRAM, 27 dev manifests SHA-256). |
-| **Stage 1 — Dev Shootout & Vá Evaluator** | Đánh giá `H1` (full-rank), `H2` (ngân sách cứng `64/128/256/512 KiB`, chính `256 KiB`), `H4` (Raw-INT4 vs 2D-DCT-INT4) trên **Dev** (MVTec AD 15 + VisA 12 = 27 lớp); phát hiện & vá lỗi cụt đuôi FPR ở bộ bootstrap cũ trước khi mở Blind. | `stage1_h1_h2.csv`, `stage1_h4_codecs.csv`, `stage1_v1_v2_fixed.csv`, `STAGE1_BOOTSTRAP_REAUDIT.md`, `stage1_bootstrap_verdicts_v2_fixed.json`, `fig1_rate_distortion.png`, `fig_codec_angle_error.png`. |
-| **Stage 2 — Ablation kiến trúc & Khóa Pre-Blind** | So sánh head-free `blocks 5..8` vs `blocks 5..9`, context/calibration/global heads (`M0–M5`), đối chứng `v1/v2`, kiểm tra `VisA small-region`. Sau khi xem Dev và **trước khi mở Blind**, khóa manifest `stage4_lock_manifest.json` (`293cae01...`). | `STAGE2_CHECKPOINT_REPORT.md`, `stage2_v3_ablation_M0_M5.csv`, `stage2_v2_ablation.csv`, `stage2_dev_blocks5to9_matched.csv`, `stage2_visa_small_audit.csv`, `stage4_lock_manifest_v1_pre_blind.json`, `stage4_lock_manifest.json`. |
-| **Stage 3 — Robustness & Profiling hệ thống** | Kiểm tra đa backbone (**DINOv2-S/14**, 27 lớp), độ nhạy số ảnh dựng bank (**`N_build` $\in \{16, 64, 128\} \times 3$ seeds** = 1.701 tổ hợp), và đo thời gian nạp / độ trễ inference / VRAM thực trên **NVIDIA L4**. | `stage3_s14.csv`, `stage3_nbuild.csv`, `stage3_l4_profile.csv`. |
-| **Stage 4 — Đánh giá Blind Holdout & Đóng gói AD 2 Private** | Chạy **một lần duy nhất** trên 3 bộ holdout mù mới (**MPDD** 6 lớp, **MVTec LOCO AD** 5 lớp — All/Structural/Logical, **MVTec AD 2 `test_public`** 8 lớp) + re-check **BTAD** (3 lớp); xuất 4 gói submission TIFF (`58.85 GB`) cho server chính thức MVTec AD 2 (`test_private` & `test_private_mixed`). | `STAGE3_STAGE4_FINAL_REPORT.md`, `stage4_mpdd.csv`, `stage4_loco.csv`, `stage4_ad2_public.csv`, `stage4_btad.csv`, `stage4_blind_bootstrap_verdicts.json`, `stage4_ad2_submissions_sha256.json`. |
-| **Stage 5 — Post-Hoc Mechanism Audit & QR Ablation** | Giải mã định lượng hiện tượng đảo chiều trên MVTec AD 2 bằng đối chứng FP32 cùng hạng (`s_0`, `s_T`, `s_M`) trên 3 đại lượng khớp kế toán; bootstrap hậu kiểm độ trung thành `B+@256 vs FP16`; ablation `use_qr=True/False` trên AD 2. | `POSTHOC_MECHANISM_AND_QR_REPORT.md`, `posthoc_ad2_mechanism.csv`, `posthoc_ad2_pr_bins.csv`, `posthoc_fidelity_bootstrap_256k.json`, `posthoc_qr_ablation.csv`, `fig2_ad2_mechanism.png`. |
+| **Stage 0 — Khóa giao thức** | Khóa giả thuyết `H1–H4`, metric chính `AUPRO@0.05` (all regions), paired image-cluster bootstrap `10.000` lần (biên tương đương $\pm 0.50\text{ pp}$), phần cứng L4 & 27 Dev manifests SHA-256. | `protocol_v3.json`, `stage0_verified.json` |
+| **Stage 1 — Dev Shootout & Re-Audit** | Đánh giá `H1` (full-rank), `H2` (ngân sách cứng `64/128/256/512 KiB`, chính `256 KiB`), `H4` (`Raw-INT4` vs `2D-DCT-INT4`) trên **Dev-27**; vá evaluator đuôi FPR & bản vá `5e811ba` cho MVTec AD. | `stage1_h1_h2.csv`, `stage1_h4_codecs.csv`, `stage1_v1_v2_fixed.csv`, `stage1_bootstrap_verdicts_v2_fixed.json`, [`STAGE1_BOOTSTRAP_REAUDIT.md`](STAGE1_BOOTSTRAP_REAUDIT.md) |
+| **Stage 2 — Ablation & Khóa Pre-Blind** | So sánh head-free `blocks 5..8` vs `blocks 5..9`, heads `M0–M5`, đối chứng `v1/v2`, kiểm toán `VisA small-region`; khóa `stage4_lock_manifest.json` (`293cae01...`) trước khi mở Blind. | `stage2_dev_blocks5to9_matched.csv`, `stage2_v2_ablation.csv`, `stage2_v3_ablation_M0_M5.csv`, `stage2_visa_small_audit.csv`, `stage4_lock_manifest.json`, [`STAGE2_CHECKPOINT_REPORT.md`](STAGE2_CHECKPOINT_REPORT.md) |
+| **Stage 3 — Robustness & Profiling** | Backbone thứ cấp **DINOv2-S/14** (27 lớp Dev), độ nhạy **`N_build` $\in \{16, 64, 128\} \times 3$ seeds** (1.701 tổ hợp), và profiling nạp/QR/inference/VRAM trên **NVIDIA L4**. | `stage3_s14.csv`, `stage3_nbuild.csv`, `stage3_l4_profile.csv` |
+| **Stage 4 — Blind Holdout & AD 2 Submissions** | Đánh giá **1 lần duy nhất** trên 3 holdout mù mới (**MPDD** 6L, **MVTec LOCO AD** 5L All/Struct/Logic, **MVTec AD 2 `test_public`** 8L) + re-check **BTAD** (3L); xuất 4 gói TIFF (`58.85 GB`) cho server chính thức MVTec AD 2. | `stage4_mpdd.csv`, `stage4_loco.csv`, `stage4_ad2_public.csv`, `stage4_btad.csv`, `stage4_blind_bootstrap_verdicts.json`, `stage4_ad2_submissions_sha256.json`, [`STAGE3_STAGE4_FINAL_REPORT.md`](STAGE3_STAGE4_FINAL_REPORT.md) |
+| **Stage 5 — Post-Hoc Mechanism & QR Ablation** | Giải mã hiện tượng đảo chiều MVTec AD 2 bằng đối chứng FP32 cùng hạng (`s_0, s_T, s_M`); bootstrap độ trung thành `@256 KiB vs FP16 full`; ablation `use_qr=True/False`. | `posthoc_ad2_mechanism.csv`, `posthoc_ad2_pr_bins.csv`, `posthoc_fidelity_bootstrap_256k.json`, `posthoc_qr_ablation.csv`, [`POSTHOC_MECHANISM_AND_QR_REPORT.md`](POSTHOC_MECHANISM_AND_QR_REPORT.md) |
+| **Stage 6 — Post-Blind `v3` Geometry & Leakage** | Tách rạch ròi vai trò xoay trái `C_D` vs xoay phải `C_m` vs đối chứng ngẫu nhiên trực giao `Haar`, kiểm chứng đồng nhất thức rò rỉ phổ có dấu 3 thành phần (`max residual = 7.064e-09`) và thăm dò phân bổ 2 thang / chọn cột strided ở `64/128 KiB`. | `stage6_v3_geometry/*.csv`, `stage6_parity_check.json`, `stage6_bootstrap_verdicts.json`, [`STAGE6_V3_GEOMETRY_REPORT.md`](STAGE6_V3_GEOMETRY_REPORT.md) |
 
-> **Minh bạch thay đổi giao thức trước Blind (H4):** Trong `protocol_v3.json` ban đầu, điều kiện đưa INT4 sang Blind là cận dưới CI95 so với FP16 vượt $-0.50\text{ pp}$. Trên Dev, full-rank `2D-DCT-INT4` đạt cận dưới **$-0.607\text{ pp}$** (trượt cổng full-rank). Do đó, **sau khi xem Dev và trước khi mở holdout**, bản khóa `stage4_lock_manifest_v1_pre_blind.json` giữ `adaptive-INT8` (`B+`) làm phương pháp chính (`256 KiB` / `full`) và khóa `adaptive-2D-DCT-INT4` (`v3`) làm nhánh phụ cho miền siêu nén (`64 KiB` / `full`).
+> **Minh bạch điều chỉnh nhánh H4 trước khi mở Blind:** Trong `protocol_v3.json`, ngưỡng đưa INT4 sang Blind là cận dưới CI95 so với FP16 full phải vượt `-0.50 pp`. Kể cả sau `5e811ba`, `adaptive_int4_dct_full` đạt cận dưới **`-0.501 pp`** (`[-0.501, -0.328]`, trượt biên 0.001 pp $\rightarrow$ `INCONCLUSIVE`). Do đó, **trước khi mở holdout**, `stage4_lock_manifest.json` giữ `adaptive-INT8` (`B+`) làm phương pháp chính (`256 KiB` / `full`) và khóa `adaptive-2D-DCT-INT4` (`v3`) làm nhánh siêu nén (`64 KiB` / `full`).
 
 ---
 
-## 2. Model mới & Kiến trúc Pipeline chi tiết (`SC203 B+` & `v3 DCT-INT4`)
+## 2. Kiến trúc Pipeline `SC203 B+` & `SC203 v3`
 
-### 2.1. Tổng quan luồng xử lý (Offline Build $\rightarrow$ Binary Bank `SC3B` $\rightarrow$ Online Inference)
+### 2.1. Sơ đồ luồng xử lý (Offline Build $\rightarrow$ Binary Bank `SC3B` $\rightarrow$ Online Inference)
 
 ```mermaid
 flowchart LR
     subgraph BUILD["1. Offline Build (Chỉ dùng ảnh normal)"]
-        I["Ảnh normal (train/good)"] --> PRE["Tiền xử lý đa độ phân giải<br/>392x392 & 784x784"]
+        I["Ảnh normal (train/good)"] --> PRE["Tiền xử lý 2 thang<br/>392x392 & 784x784"]
         PRE --> VIT["DINOv2-B/14-reg4 đóng băng (FP16)<br/>Trung bình 4 block 5..8 (D=768)"]
         VIT --> PCA["Two-pass Float64 PCA mỗi thang<br/>mu, evals, evecs, k_top (tau=0.99)"]
-        PCA --> DUAL["Chọn phía đối ngẫu Adaptive<br/>top nếu k_top <= D-k_top else minor"]
+        PCA --> DUAL["Adaptive Duality<br/>top nếu k_top <= D-k_top else minor"]
         DUAL --> ALLOC["Cấp phát cột theo budget cứng<br/>Equal 50/50 giữa 392 & 784"]
         ALLOC --> CODEC["Mã hóa cơ sở:<br/>B+: per-col INT8<br/>v3: 2D-DCT (C_D U C_m^T) + Packed INT4"]
         CODEC --> BIN["Container nhị phân SC3B<br/>MAGIC + JSON Header + Raw Arrays"]
@@ -53,134 +58,160 @@ flowchart LR
     end
 ```
 
-### 2.2. Chi tiết kỹ thuật từng bước trong pipeline đã khóa (`sc203_bplus`)
+### 2.2. Chi tiết kỹ thuật cốt lõi (`sc203_bplus/`)
 
-1. **Tiền xử lý & Trích xuất đặc trưng đóng băng (`features.py`):**
-   - **Backbone chính:** `vit_base_patch14_reg4_dinov2.lvd142m` (DINOv2 ViT-B/14 có 4 register tokens, chiều $D = 768$, cắt gọn tới block 8 và chạy FP16 ở chế độ `eval`; *lưu ý kỹ thuật:* `stage4_lock_manifest.json` ghi nhãn rút gọn `"vit_base_patch14_dinov2.lvd142m"`, còn mã nguồn thực thi trong `features.py` nạp đúng bản `reg4`). Backbone phụ ở Stage 3C là `vit_small_patch14_reg4_dinov2.lvd142m` ($D = 384$).
+1. **Trích xuất đặc trưng đóng băng (`features.py`, `datasets_extra.py`):**
+   - **Backbone chính:** `vit_base_patch14_reg4_dinov2.lvd142m` ($D = 768$, cắt tới block 8, chạy FP16 `eval`; *lưu ý ký hiệu:* `stage4_lock_manifest.json` ghi rút gọn `"vit_base_patch14_dinov2.lvd142m"`, còn `features.py` nạp chính xác bản `reg4`). Backbone thứ cấp ở Stage 3C là `vit_small_patch14_reg4_dinov2.lvd142m` ($D = 384$).
    - **Hai độ phân giải song song:** `392×392` ($28\times 28 = 784$ patch) và `784×784` ($56\times 56 = 3.136$ patch).
-   - **Tiền xử lý khóa theo tập dữ liệu (`datasets_extra.py`):** `center-crop` (resize lên $\text{round}(\text{side}\cdot 8/7)$ bicubic + center-crop) cho `mvtec_ad`; `full-frame` (resize bicubic trực tiếp) cho 5 tập còn lại (`visa`, `btad`, `mpdd`, `mvtec_loco`, `mvtec_ad2`), chuẩn hóa ImageNet mean/std.
-   - **Đặc trưng patch (`head-free`):** Trích 4 tầng trung gian **blocks `[5, 6, 7, 8]`** (`norm=False`), lấy trung bình cộng đều 4 block thành tensor patch $x \in \mathbb{R}^{D}$ cho mỗi thang. Không dùng calibration head, context head hay global descriptor ở pipeline khóa chính.
+   - **Tiền xử lý khớp mask (`5e811ba`):** `mvtec_ad` dùng `resize 8/7x + center-crop` cho cả ảnh đầu vào lẫn GT mask (kèm fallback phát hiện lỗi siêu nhỏ trước khi crop để không tạo mask giả từ lỗi ngoài khung); 5 tập còn lại (`visa`, `btad`, `mpdd`, `mvtec_loco`, `mvtec_ad2`) dùng `full-frame` bicubic.
+   - **Head-free patch embedding:** Trung bình đều 4 tầng trung gian **blocks `[5, 6, 7, 8]`** (`norm=False`).
 
-2. **Khớp phổ PCA chính xác tuyệt đối bằng Float64 hai lượt (`fit_pca_spectrum`):**
-   - Lượt 1 tính vector trung bình $\mu \in \mathbb{R}^D$ ở `float64`; lượt 2 tính ma trận hiệp phương sai mẫu đối xứng hóa $\Sigma = \frac{1}{2}(\hat{\Sigma} + \hat{\Sigma}^\top)$ ở `float64` rồi phân rã trị riêng `eigh`.
-   - Chọn $k_{\text{top}}$ nhỏ nhất sao cho phương sai tích lũy $\sum_{i=1}^{k_{\text{top}}} \lambda_i / \sum_{i=1}^{D} \lambda_i \ge \tau = 0.99$. Khi đó không gian bù trực giao (minor subspace) có hạng $k_{\text{minor}} = D - k_{\text{top}}$.
+2. **Two-pass Float64 PCA & Adaptive Complement Duality (`subspace_codec.py`):**
+   - Tính $\mu$ và ma trận hiệp phương sai đối xứng hóa $\Sigma = \frac{1}{2}(\hat{\Sigma} + \hat{\Sigma}^\top)$ ở `float64`, phân rã trị riêng `eigh`, chọn $k_{\text{top}}$ nhỏ nhất đạt $\sum_{i=1}^{k_{\text{top}}} \lambda_i / \sum_{i=1}^{D} \lambda_i \ge \tau = 0.99$; hạng bù $k_{\text{minor}} = D - k_{\text{top}}$.
+   - Nhờ đồng nhất đại số $\|(I_D - U_{\text{top}} U_{\text{top}}^\top)(x - \mu)\|_2^2 = \|U_{\text{minor}}^\top(x - \mu)\|_2^2$, chọn phía có số cột nhỏ hơn ($\min(k_{\text{top}}, D - k_{\text{top}})$). Trên thực nghiệm phổ DINOv2 phẳng, **152/152** cặp `(lớp × thang)` đã khảo sát đều chọn phía `minor`.
 
-3. **Đối ngẫu không gian bù thích nghi (Adaptive Complement Duality):**
-   - Với mọi vector đã trừ trung bình $z = x - \mu$, chuẩn bình phương phần dư ngoài không gian chính $U_{\text{top}} \in \mathbb{R}^{D \times k_{\text{top}}}$ **đồng nhất đại số** với chuẩn bình phương hình chiếu lên không gian bù $U_{\text{minor}} \in \mathbb{R}^{D \times (D - k_{\text{top}})}$:
-     $$s_0(z) = \|(I_D - U_{\text{top}} U_{\text{top}}^\top) z\|_2^2 = \|U_{\text{minor}}^\top z\|_2^2.$$
-   - Quy tắc chọn phía **trước khi cắt hạng**: chọn `top` nếu $k_{\text{top}} \le D - k_{\text{top}}$, ngược lại chọn `minor`. Số cột phải lưu không bao giờ vượt quá $\lfloor D/2 \rfloor$ mỗi thang.
-   - **Thực nghiệm trên DINOv2 ($\tau=0.99$):** Phổ đặc trưng rất phẳng ($k_{\text{top}} \approx 540\text{–}630$ trên $D=768$), nên **100% các cấu hình lớp–thang–backbone đã khảo sát — 152/152 trường hợp** (`[49 lớp B/14 + 27 lớp S/14] × 2 thang 392 & 784`) đều chọn phía `minor` ($k_{\text{minor}} \approx 139\text{–}231$ trên B/14), cắt ngay 64–84% số cột ngay cả ở chế độ full-rank.
+3. **Ngân sách byte thô `SC3B` & Codec:**
+   - **Byte mỗi cột (`bytes_per_column`):** `fp16` = $2D$ (`1536 B` ở B/14, `768 B` ở S/14); `int8` (`B+`) = $D+2$ (`770 B` / `386 B`); `int4_raw` & `int4_dct` (`v3`) = $\lceil D/2 \rceil + 2$ (`386 B` / `194 B`).
+   - **Cấp phát khóa chính:** Sau trừ header/mean, chia đều `50/50` (`allocation_mode="equal"`), lấy cột liên tiếp (`minor_strategy="contiguous"` ở $[D-m, D-1]$, `top` ở $[0, m-1]$).
+   - **Xoay 2D-DCT (`v3`) & Mẹo bất biến span:** Mã hóa $V = C_D U_m C_m^\top \rightarrow$ packed signed INT4 $\in [-7, 7]$; lúc nạp GPU chỉ nhân nghịch đảo trái $\hat{U} = C_D^\top \hat{V}$ vì $C_m^\top$ trực giao bảo toàn nguyên vẹn $\text{span}(\hat{U})$ sau QR.
 
-4. **Cấp phát ngân sách byte thô cứng & Hai phương án Codec (`subspace_codec.py`):**
-   - **Đo dung lượng trung thực bằng byte thô không nén (raw serialized bytes):** Container `SC3B` gồm `MAGIC(4B) + HLEN(4B) + JSON Header + raw arrays` (mỗi thang lưu `mu` FP16 + ma trận `basis` + vector `scales` FP16). Nếu tổng byte sau đóng gói vẫn vượt `budget_bytes`, vòng lặp giảm dần từng cột ở thang có số cột lớn nhất để bảo đảm nghiêm ngặt `len(raw_bytes) <= budget_bytes` tới từng byte.
-   - **Chi phí lưu trữ chính xác mỗi cột cơ sở (`bytes_per_column`):**
-
-     | Codec | Công thức byte/cột | B/14 ($D=768$) | S/14 ($D=384$) | Ghi chú |
-     | :--- | :---: | :---: | :---: | :--- |
-     | `fp16` | $2D$ | `1536 B` | `768 B` | Không scale phụ |
-     | `int8` (`B+`) | $D + 2$ | `770 B` | `386 B` | `int8` $\in [-127, 127]$ + 1 scale `fp16`/cột |
-     | `int4_raw` / `int4_dct` (`v3`) | $\lceil D/2 \rceil + 2$ | `386 B` | `194 B` | `int4` $\in [-7, 7]$ đóng gói 2 hàng/`uint8` + 1 scale `fp16`/cột |
-
-   - **Cấp phát ngân sách (`64 / 128 / 256 / 512 KiB`):** Trừ overhead header/mean cố định, chia đều `50/50` (`allocation_mode="equal"`) cho hai thang `392` và `784`. Với phía `minor`, khi buộc phải cắt bớt cột, giữ $m$ eigenvector có trị riêng **nhỏ nhất liên tiếp ở đuôi phổ** (`minor_strategy="contiguous"`, chỉ số $[D-m, D-1]$); với phía `top`, giữ $m$ eigenvector lớn nhất đầu phổ ($[0, m-1]$).
-   - **Phương án chính — `SC203 B+` (`adaptive-INT8`):** Lượng tử hóa đối xứng theo cột về `int8` + scale `fp16`/cột.
-   - **Phương án siêu nén — `SC203 v3` (`adaptive-2D-DCT-INT4`):**
-     - Xoay trực giao hai phía bằng ma trận DCT-II chuẩn tắc: $V = C_D U_m C_m^\top$ nhằm dàn đều năng lượng & triệt tiêu ngoại lai trước khi lượng tử hóa 4-bit.
-     - Lượng tử hóa đối xứng theo cột về `int4` có dấu $\in [-7, 7]$ (dịch sang $[1, 15]$), đóng gói 2 hàng trên 1 byte `uint8` + 1 scale `fp16`/cột.
-     - **Mẹo bất biến span lúc nạp:** Chỉ cần nhân nghịch đảo bên trái $\hat{U} = C_D^\top \hat{V}$ (bỏ qua $C_m$ bên phải vì $C_m$ trực giao giữ nguyên hoàn toàn không gian cột $\text{span}(\hat{U})$!).
-
-5. **Tái trực chuẩn QR lúc nạp & Chấm điểm Online (`load_class_bank`, `score_multiscale_bank`):**
-   - **Load-time Reduced QR:** Thực hiện 1 lần duy nhất khi nạp class lên GPU: $\hat{U} = Q R$ để đảm bảo $Q^\top Q = I_m$ (tới sai số FP32), tạo phép chiếu trực giao chuẩn lên không gian cột sau giải mã.
-   - **Tính điểm residual không triệt tiêu số học:**
-     - Nhánh `minor`: $e(z) = \|z Q\|_2^2$ (chỉ 1 phép nhân ma trận mỏng!).
-     - Nhánh `top`: $e(z) = \|z - (z Q) Q^\top\|_2^2$ (tránh công thức $\|z\|^2 - \|zQ\|^2$ dễ gây sai số triệt tiêu / âm).
-   - **Hậu xử lý cố định:** Nội suy song tuyến tính (bilinear) lên `224×224`, làm mượt Gaussian tách rời (`k=3, sigma=4.0`), trộn đa thang $M = 0.4 M_{392} + 0.6 M_{784}$. Điểm mức ảnh là `mtop1p` (trung bình top 1% pixel cao nhất của $M$). Riêng bản nộp nhị phân cho MVTec AD 2 dùng ngưỡng cố định `val_thr_995` (phân vị 99.5% pixel trên tập `validation/good` của từng lớp $\times$ mô hình).
+4. **Load-time QR & Scoring:** Chạy reduced QR một lần lúc nạp lớp ($\hat{U} = Q R$) để khôi phục $Q^\top Q = I_m$; tính điểm trực tiếp $\|zQ\|_2^2$ (`minor`) hoặc $\|z - (zQ)Q^\top\|_2^2$ (`top`), upsample bilinear lên `224×224`, Gaussian blur (`k=3, sigma=4.0`), trộn `0.4 * M_392 + 0.6 * M_784`, image score `mtop1p`.
 
 ---
 
-## 3. Tổng hợp Toàn bộ Kết quả Thực nghiệm (`LUOT_CHAY_4`)
+## 3. Tổng hợp Toàn bộ Kết quả Thực nghiệm (Hậu bản vá `5e811ba`)
 
-> **Quy ước báo cáo nhất quán:** Dev (MVTec AD 15 + VisA 12) và DINOv2-S/14 đều báo theo **equal-dataset macro** (`0.5 × MVTec + 0.5 × VisA`). Kết quả kiểm định thống kê dùng **paired image-cluster bootstrap 10.000 lần** với biên tương đương $\pm 0.50\text{ pp}$ (`WIN`: $\text{CI}_{\text{low}} > +0.50$; `LOSS`: $\text{CI}_{\text{high}} < -0.50$; `EQUIV`: $\text{CI} \subseteq [-0.50, +0.50]$; còn lại là `INCONCLUSIVE`). Trong các bảng dưới đây, giá trị đi kèm `[CI]` là **bootstrap mean $\Delta$** (riêng điểm ước lượng quan sát trực tiếp từ CSV được ghi chú rõ là *observed CSV $\Delta$*).
+> **Quy ước thống nhất:** Mọi chỉ số Dev (15 MVTec AD + 12 VisA) và Stage 3C S/14 báo theo **equal-dataset macro** (`0.5 × MVTec + 0.5 × VisA`). Kiểm định dùng **paired image-cluster bootstrap 10.000 lần**, biên tương đương **$\pm 0.50\text{ pp}$** (`WIN`: $\text{CI}_{\text{low}} > +0.50$; `LOSS`: $\text{CI}_{\text{high}} < -0.50$; `EQUIV`: $\text{CI} \subseteq [-0.50, +0.50]$; còn lại: `INCONCLUSIVE`, xét trước khi làm tròn).
 
-### 3.1. Dev Shootout — `H1` (Full-Rank), `H2` (Ngân sách cứng) & `H4` (Codec 4-bit)
-*(Backbone DINOv2-B/14-reg4, blocks 5..8, head-free; nguồn: `stage1_h1_h2.csv`, `stage1_h4_codecs.csv`, `stage1_bootstrap_verdicts_v2_fixed.json`)*
+### 3.1. Stage 1 — Dev Shootout (`H1`, `H2`, `H4`)
+*(Nguồn: `stage1_h1_h2.csv`, `stage1_h4_codecs.csv`, `stage1_bootstrap_verdicts_v2_fixed.json`, [`STAGE1_BOOTSTRAP_REAUDIT.md`](STAGE1_BOOTSTRAP_REAUDIT.md))*
 
-| Mô hình | Raw KiB TB (MVTec / VisA) | $\sin\theta_{\max}$ | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev Macro** | So sánh & Verdict (10k Bootstrap, $\pm 0.50$ pp) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| `top_fp16_full` | 1714.5 / 1687.2 | 0.0003 | 61.28% | 86.30% | **73.79%** | Mốc gốc không nén |
-| `top_int8_full` | 861.4 / 847.6 | 0.0148 | 61.27% | 86.30% | **73.79%** | Mốc INT8 phía `top` |
-| **`adaptive_int8_full` (B+)** | **300.9 / 314.6** | 0.0526 | 61.26% | 86.30% | **73.78%** | **H1 PASS:** giảm **64.10%** byte vs `top-INT8`; vs FP16: $\Delta = -0.007\text{ pp}$ `[-0.013, -0.001]` (**EQUIV**) |
-| `adaptive_int4_raw_full` | 152.7 / 159.6 | 0.4734 | 59.87% | 84.50% | **72.18%** | Méo góc lớn khi lượng tử 4-bit trực tiếp |
-| **`adaptive_int4_dct_full` (v3)** | **152.7 / 159.6** | **0.1983** | 60.85% | 85.72% | **73.28%** | Giảm **90.85%** byte vs FP16; vs Raw-INT4: **+1.103 pp** `[+0.882, +1.330]` (**WIN**); vs FP16: −0.512 pp `[-0.607, -0.419]` (**INCONCLUSIVE**, trượt cổng ban đầu) |
+| Mô hình (`tag`) | Raw KiB (MVTec / VisA) | $\sin\theta_{\max}$ (MVTec / VisA) | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev Macro AUPRO@5** | Dev Pixel AP | Dev I-AUROC | Bootstrap Verdict vs đối chứng (10k, $\pm 0.50\text{ pp}$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `top_fp16_full` | 1714.5 / 1687.2 | 0.000 / 0.000 | 81.83% | 86.30% | **84.07%** | 56.02% | 97.43% | Mốc gốc không nén |
+| `top_int8_full` | 861.4 / 847.6 | 0.015 / 0.015 | 81.83% | 86.30% | **84.07%** | 56.02% | 97.43% | Mốc INT8 phía `top` |
+| **`adaptive_int8_full` (B+)** | **300.9 / 314.6** | 0.054 / 0.052 | 81.83% | 86.30% | **84.06%** | 56.02% | 97.43% | **H1 PASS:** giảm **64.10%** byte vs `top-INT8`; vs FP16: $\Delta = -0.004\text{ pp}$ `[-0.009, +0.001]` (**EQUIV**) |
+| `adaptive_int4_raw_full` | 152.7 / 159.6 | 0.469 / 0.477 | 80.96% | 84.50% | **82.73%** | 54.61% | 97.17% | Méo góc mạnh khi lượng tử 4-bit thẳng |
+| **`adaptive_int4_dct_full` (v3)** | **152.7 / 159.6** | **0.198 / 0.199** | 81.60% | 85.72% | **83.66%** | 55.72% | 97.37% | Giảm **90.85%** byte vs FP16; vs Raw4: **+0.931 pp** `[+0.714, +1.151]` (**WIN**); vs B+: **−0.409 pp** `[-0.496, -0.324]` (**EQUIV**); vs FP16: −0.413 pp `[-0.501, -0.328]` (**INCONC**) |
 
-**Hiệu quả dưới ngân sách byte thô cứng (Dev Macro AUPRO@0.05, sau vá evaluator):**
-- **256 KiB (`H2` chính):** `B+ INT8` vs `top-INT8`: **+1.147 pp** `[+0.890, +1.402]` (**WIN**). Độ trung thành hậu kiểm vs `top-FP16 full`: `B+@256` đạt **−0.029 pp** `[-0.103, +0.042]` (**EQUIV**), trong khi `top-INT8@256` tụt **−1.176 pp** `[-1.404, -0.953]` (**LOSS**).
-- **128 KiB:** `B+ INT8` vs `top-INT8`: **+2.775 pp** `[+2.317, +3.225]` (**WIN**); `DCT-INT4` vs `top-INT8`: **+2.560 pp** `[+2.226, +2.891]` (**WIN**); `DCT-INT4` vs `Raw-INT4`: **+1.573 pp** `[+1.302, +1.852]` (**WIN**).
-- **64 KiB (siêu nén):** `B+ INT8` vs `top-INT8`: **+4.947 pp** `[+4.211, +5.700]` (**WIN**); `DCT-INT4` vs `Raw-INT4`: **+5.633 pp** `[+5.092, +6.187]` (**WIN**); `DCT-INT4` vs `B+ INT8`: **+0.600 pp** `[+0.191, +1.011]` (INCONCLUSIVE nghiêng dương).
+**Đánh giá theo từng mức ngân sách cứng (Dev-27, `stage1_bootstrap_verdicts_v2_fixed.json` & `posthoc_fidelity_bootstrap_256k.json`):**
 
-### 3.2. Kiểm định Ngoài Dev — 3 Holdout Mù Mới + BTAD Re-Check (Stage 4)
-*(Nguồn: `STAGE3_STAGE4_FINAL_REPORT.md`, `stage4_blind_bootstrap_verdicts.json`, `posthoc_fidelity_bootstrap_256k.json`, `stage4_btad.csv`)*
+| Ngân sách | Contrast (`key_a` vs `key_b`) | Điểm CSV `A / B` (AUPRO@5) | Boot Mean $\Delta$ (pp) | 95% CI (pp) | Verdict ($\pm 0.50\text{ pp}$) |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| **512 KiB** | `H2_512k_adaptive_int8_vs_top_int8` | 84.06% vs 83.82% | +0.248 | `[+0.117, +0.382]` | **EQUIV** |
+| **256 KiB** | `H2_256k_adaptive_int8_vs_top_int8` | 83.93% vs 83.11% | **+0.836** | `[+0.611, +1.062]` | **WIN** |
+| **256 KiB** | `posthoc_dev_Bplus256_vs_FP16full` | 83.93% vs 84.07% | −0.135 | `[-0.199, -0.071]` | **EQUIV** *(trung thành FP16)* |
+| **256 KiB** | `posthoc_dev_top8_256_vs_FP16full` | 83.11% vs 84.07% | −0.971 | `[-1.174, -0.764]` | **LOSS** *(cắt top tụt mạnh)* |
+| **256 KiB** | `H4_256k_dct_int4_vs_top_int8` | 83.66% vs 83.11% | +0.558 | `[+0.361, +0.751]` | **INCONCLUSIVE** |
+| **128 KiB** | `H2_128k_adaptive_int8_vs_top_int8` | 83.35% vs 81.36% | **+2.014** | `[+1.592, +2.437]` | **WIN** |
+| **128 KiB** | `H4_128k_dct_int4_vs_top_int8` | 83.56% vs 81.36% | **+2.212** | `[+1.891, +2.531]` | **WIN** |
+| **128 KiB** | `H4_128k_dct_int4_vs_raw_int4` | 83.56% vs 82.17% | **+1.391** | `[+1.125, +1.664]` | **WIN** |
+| **64 KiB** | `H2_64k_adaptive_int8_vs_top_int8` | 81.59% vs 77.75% | **+3.889** | `[+3.211, +4.564]` | **WIN** |
+| **64 KiB** | `H4_64k_dct_int4_vs_adaptive_int8` | 82.69% vs 81.59% | **+1.063** | `[+0.690, +1.443]` | **WIN** |
+| **64 KiB** | `H4_64k_dct_int4_vs_raw_int4` | 82.69% vs 77.25% | **+5.434** | `[+4.900, +5.978]` | **WIN** |
 
-| Bộ dữ liệu (Số lớp) | `H1` Full (`B+` vs `FP16`)<br/>*boot mean Δ [CI]* | `H2` @256 KiB (`B+` vs `top-INT8`)<br/>*boot mean Δ [CI]* | Fidelity hậu kiểm @256 (`B+` vs `FP16`)<br/>*boot mean Δ [CI]* | `H4` @64 KiB (`DCT4` vs `Raw4`)<br/>*boot mean Δ [CI]* | `H4` @64 KiB (`DCT4` vs `B+ INT8`)<br/>*boot mean Δ [CI]* |
+---
+
+### 3.2. Stage 2 — Đối chứng Kiến trúc (`blocks 5..9`, `v1/v2`, `M0–M5` & `VisA small-region`)
+*(Nguồn: `stage1_v1_v2_fixed.csv`, `stage2_dev_blocks5to9_matched.csv`, `stage2_v2_ablation.csv`, `stage2_v3_ablation_M0_M5.csv`, `stage2_visa_small_audit.csv`)*
+
+- **Đối chứng `v1 / v2` tiền nhiệm trên cùng chuẩn mask mới (`stage1_v1_v2_fixed.csv`):**
+  - `v1_nested128_fixed` (~442.3 / 449.4 KiB): MVTec `82.61%`, VisA `86.55%`, Dev Macro **84.58%**.
+  - `v2_nested128_fixed` (~443.7 / 449.6 KiB): MVTec `82.95%`, VisA `86.68%`, Dev Macro **84.82%**.
+  - `v2_nested256_fixed` (~443.4 / 449.6 KiB): MVTec `82.90%`, VisA `86.85%`, Dev Macro **84.87%**.
+- **Track sạch `blocks 5..9` head-free (`stage2_dev_blocks5to9_matched.csv`):**
+  - `b59_top_fp16_full` (`1647.0 KiB`): **84.82%** (MVTec `82.44%`, VisA `87.20%`, Dev I-AUROC `97.79%`).
+  - `b59_adaptive_int8_256k` (`253.5 KiB`): **84.70%** (I-AUROC `97.86%`) thắng `b59_top_int8_256k` (`83.78%`, I-AUROC `96.96%`) **+0.913 pp** (observed CSV $\Delta$).
+  - `b59_adaptive_int4_dct_256k` (`169.7 KiB`): **84.52%** (I-AUROC `97.83%`).
+- **Ablation đầu phụ `v2` & `v3` (`stage2_v2_ablation.csv`, `stage2_v3_ablation_M0_M5.csv`):**
+  - Trên `v3` (`blocks 5..8`, `156.1 KiB`), head-free `M5_core_raw_nocal_noctx_blur` đạt **83.66%** (Pixel AP `55.72%`, I-AUROC `97.37%`); tắt blur (`noblur`) giảm nhẹ xuống `83.63%` (`55.39%` AP). Gắn `context head` (`M5_alpha0.0_ctx1`) tăng AUPRO@5 lên `84.30%` nhưng làm dung lượng tăng gần gấp đôi (`288.8 KiB`). Đổi sang `blocks 5..9` + head `alpha=0, ctx=0` (`M5_blocks5to9_alpha0.0_ctx0`) đạt `84.58%` (`169.8 KiB`). Track `blocks 5..8` head-free vẫn được giữ làm chuẩn chính để tách sạch đóng góp của codec nén không gian con.
+- **Kiểm toán vùng lỗi nhỏ VisA (`stage2_visa_small_audit.csv`):** Trên 12 lớp VisA (TB `270.1` vùng hợp lệ, `72.8` vùng `small_q25`, `248.9` vùng `small_frac05`), `adaptive_int8_full` khớp sít sao `top_fp16_full` ở cả `small_q25` (**85.03% vs 85.01%**) lẫn `small_frac05` (**87.30% vs 87.30%**).
+
+---
+
+### 3.3. Stage 4 — Kiểm định Ngoài Dev trên 3 Holdout Mù Mới + BTAD Re-Check (Full-Frame)
+*(Nguồn: `stage4_mpdd.csv`, `stage4_loco.csv`, `stage4_ad2_public.csv`, `stage4_btad.csv`, `stage4_blind_bootstrap_verdicts.json`, `posthoc_fidelity_bootstrap_256k.json`, [`STAGE3_STAGE4_FINAL_REPORT.md`](STAGE3_STAGE4_FINAL_REPORT.md))*
+
+| Bộ dữ liệu (Số lớp) | `H1` Full (`B+` vs `FP16`)<br/>*boot mean $\Delta$ [CI95]* | `H2` @256 KiB (`B+` vs `top-INT8`)<br/>*boot mean $\Delta$ [CI95]* | Fidelity hậu kiểm @256 (`B+` vs `FP16`)<br/>*boot mean $\Delta$ [CI95]* | `H4` @64 KiB (`DCT4` vs `Raw4`)<br/>*boot mean $\Delta$ [CI95]* | `H4` @64 KiB (`DCT4` vs `B+ INT8`)<br/>*boot mean $\Delta$ [CI95]* |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **MPDD** *(Blind mới, 6)* | −0.014 `[-0.028, 0.000]` **EQUIV** | **+5.556** `[+4.79, +6.35]` **WIN** *(CSV +5.58)* | +0.185 `[+0.04, +0.33]` **EQUIV** | **+6.775** `[+5.49, +8.11]` **WIN** | −0.040 `[-0.89, +0.79]` INCONC |
-| **MVTec LOCO All** *(Blind mới, 5)* | −0.031 `[-0.047, -0.014]` **EQUIV** | **+2.318** `[+1.51, +3.10]` **WIN** *(CSV +2.31)* | +0.118 `[+0.01, +0.23]` **EQUIV** | **+6.745** `[+5.42, +8.05]` **WIN** | −0.455 `[-1.35, +0.54]` INCONC |
-| ↳ *LOCO Structural* | −0.027 `[-0.043, -0.011]` **EQUIV** | **+3.690** `[+2.96, +4.47]` **WIN** *(CSV +3.69)* | +0.217 `[+0.09, +0.34]` **EQUIV** | **+11.423** `[+9.98, +12.90]` **WIN** | +0.069 `[-0.75, +0.92]` INCONC |
-| ↳ *LOCO Logical* | −0.027 `[-0.048, -0.006]` **EQUIV** | **+2.502** `[+1.43, +3.57]` **WIN** *(CSV +2.48)* | +0.186 `[+0.04, +0.33]` **EQUIV** | **+6.070** `[+4.34, +7.82]` **WIN** | −1.215 `[-2.19, -0.23]` INCONC |
-| **MVTec AD 2 `test_public`** *(Blind mới, 8)* | −0.025 `[-0.051, 0.000]` **EQUIV** | **−2.503** `[-3.12, -1.91]` **LOSS** *(CSV −2.53)* | −0.427 `[-0.56, -0.30]` INCONC | **+2.669** `[+1.78, +3.59]` **WIN** | **+1.860** `[+1.13, +2.59]` **WIN** |
-| **BTAD** *(Re-check đã xem trước, 3)* | +0.01 pp *(CSV observed)* | −0.332 pp *(CSV observed, ko CI)* | −0.16 pp *(CSV observed)* | +3.43 pp *(CSV observed)* | +0.30 pp *(CSV observed)* |
+| **MPDD** *(Blind mới, 6)* | −0.014 `[-0.028, -0.000]` **EQUIV** | **+5.556** `[+4.792, +6.351]` **WIN** | +0.185 `[+0.039, +0.331]` **EQUIV** | **+6.775** `[+5.488, +8.109]` **WIN** | −0.040 `[-0.888, +0.791]` INCONC |
+| **MVTec LOCO All** *(Blind mới, 5)* | −0.031 `[-0.047, -0.014]` **EQUIV** | **+2.318** `[+1.508, +3.102]` **WIN** | +0.118 `[+0.008, +0.231]` **EQUIV** | **+6.745** `[+5.421, +8.051]` **WIN** | −0.455 `[-1.354, +0.541]` INCONC |
+| ↳ *LOCO Structural* | −0.027 `[-0.043, -0.011]` **EQUIV** | **+3.690** `[+2.963, +4.473]` **WIN** | +0.217 `[+0.094, +0.336]` **EQUIV** | **+11.423** `[+9.976, +12.904]` **WIN** | +0.069 `[-0.753, +0.919]` INCONC |
+| ↳ *LOCO Logical* | −0.027 `[-0.048, -0.006]` **EQUIV** | **+2.502** `[+1.427, +3.573]` **WIN** | +0.186 `[+0.037, +0.333]` **EQUIV** | **+6.070** `[+4.338, +7.818]` **WIN** | −1.215 `[-2.187, -0.228]` INCONC |
+| **MVTec AD 2 `test_public`** *(Blind mới, 8)* | −0.025 `[-0.051, -0.000]` **EQUIV** | **−2.503** `[-3.117, -1.905]` **LOSS** | −0.427 `[-0.557, -0.300]` INCONC | **+2.669** `[+1.778, +3.585]` **WIN** | **+1.860** `[+1.133, +2.585]` **WIN** |
+| **BTAD** *(Re-check đã xem trước, 3)* | +0.01 pp *(CSV: 65.38% vs 65.37%)* | −0.33 pp *(CSV: 65.21% vs 65.54%)* | −0.16 pp *(CSV: 65.21% vs 65.37%)* | +3.43 pp *(CSV: 65.26% vs 61.83%)* | +0.30 pp *(CSV: 65.26% vs 64.96%)* |
 
-> **Chi tiết BTAD 3 lớp (`stage4_btad.csv` — ΔAUPRO@5 / ΔPixel AP so với `top_fp16_full`):**
-> - Lớp `01`: `B+@256` (−0.26 / +0.45), `top@256` (+0.97 / +0.29 — *phản ví dụ*: top hơn cả hai); `B+@64` (−2.24 / −1.14), `top@64` (+3.31 / −0.41).
-> - Lớp `02`: `B+@256` (−0.30 / +0.18), `top@256` (**+0.95 / −7.11**); `B+@64` (+1.98 / +3.89), `top@64` (**+4.79 / −8.14** — lặp lại rõ rệt hiện tượng tăng AUPRO nhưng tụt AP).
-> - Lớp `03`: `B+@256` (+0.07 / −0.34), `top@256` (−1.42 / −6.49); `B+@64` (−0.95 / −6.21), `top@64` (**−5.52 / −24.18** — kéo mạnh AP macro giảm −10.91 pp).
-> - **Tổng hợp 2 cách đếm minh bạch:** Trên 3 holdout mù mới, H2 @256 đạt **2 WIN (MPDD, LOCO) / 1 LOSS (AD 2 public)**; tính cả BTAD re-check theo điểm ước lượng thì B+ thấp hơn top ở 2/4 tập Stage 4, nhưng **bám sát detector FP16 gốc tốt hơn rất nhiều** (MPDD: `top@256` mất −5.37 pp AUPRO; LOCO: mất −2.20 pp; BTAD: mất −4.44 đến −10.91 pp Pixel AP).
-
-### 3.3. Giải mã cơ chế đảo chiều trên MVTec AD 2 (Stage 5 Post-Hoc — Điểm nhấn khoa học)
-Tại sao trên **MVTec AD 2 `test_public`**, `top-INT8 @256` lại có `AUPRO@0.05` cao hơn cả `B+@256` lẫn `top-FP16 full` (`45.03%` vs `42.50%` & `42.94%`), trong khi **Pixel AP lại giảm mạnh** (`22.58%` vs `25.19%` & `24.96%`)?
-
-Phân rã trực tiếp ở **FP32 chính xác tại đúng hạng 256 KiB** ($s_T = s_0 + \Delta_{\text{top}}$ và $s_M = s_0 - \Delta_{\text{minor}}$) cho thấy:
-1. **Không phải nhiễu lượng tử hóa hay QR:** Đường cong `FP32` khớp sát `Real INT8+QR` tới `0.00–0.02 pp` (`fp32_sT_top256`: `45.03% / 22.58%` vs `real_top_int8_256k`: `45.03% / 22.58%`; `fp32_sM_minor256`: `42.52% / 25.22%` vs `real_adaptive_int8_256k`: `42.50% / 25.19%`).
-2. **Cắt phía `top` làm đổi bản chất bộ dò (Detector Shift), còn `B+` bám sát bộ dò gốc:** Ở 256 KiB, `top` buộc phải vứt hơn 70% số cột của không gian chính (~400–450 cột/thang), cộng thêm năng lượng phổ trung bình $\Delta_{\text{top}}$ vào điểm bất thường. Trong khi đó `B+` giữ nguyên 100% số cột `minor` ở thang 392 trên **5/8 lớp** (và cả hai thang trên `can`), chỉ cắt nhẹ ở thang 784.
-3. **Hai chỉ số AUPRO@0.05 và Pixel AP bị chi phối bởi những vùng và lớp khác nhau:**
-   - **Phân rã đóng góp có trọng số vùng vào $\Delta\text{AUPRO@0.05} = +2.096\text{ pp}$** (khôi phục `All` chính xác tới $<3\times10^{-11}$ pp):
-     - Vùng siêu nhỏ (`<0.2%`, 8/8 lớp): **+2.078 pp** (~99% mức tăng!).
-     - Vùng vừa (`0.2–1%`, 6/8 lớp): **+0.021 pp**.
-     - Vùng lớn (`>=1%`, 7/8 lớp): **−0.003 pp**.
-   - **Phân rã Pixel AP ($\Delta\text{AP} = -2.379\text{ pp}$):** Riêng lớp **`fruit_jelly`** giảm **−16.695 pp AP** (và cũng giảm −3.38 pp AUPRO), đóng góp **−2.087 pp (~88% mức giảm AP macro ròng)**; bỏ riêng `fruit_jelly`, 7 lớp còn lại trung bình vẫn giảm **−0.334 pp AP**. Phân tích 10 bin recall cho thấy ~−2.29 pp tổn thất tập trung ở miền `0–60% recall`.
-
-### 3.4. Robustness, Độ nhạy `N_build`, Đối chứng Kiến trúc & Chi phí Hệ thống (Stage 2–3 & 5)
-- **Backbone thứ cấp DINOv2-S/14** (`stage3_s14.csv`, 27 lớp Dev, **equal-dataset macro**):
-  - `top_fp16_full` (`443.5 KiB`): **71.861%** vs `adaptive_int8_full` (`69.8 KiB`, **giảm 84.3% byte**, 0/27 lớp dùng `top`): **71.851%**.
-  - Tại **64 KiB**: `adaptive_int8_64k` đạt **71.885%** vs `top_int8_64k` **70.236%** (**+1.649 pp**). *(Ghi chú: trung bình đều 27 lớp trong báo cáo cũ là `70.574% / 70.564%` và `70.618% / 68.981%`; bản bài báo dùng chuẩn equal-dataset macro để đồng bộ với Dev B/14).*
-- **Độ nhạy số ảnh dựng bank `N_build`** (`stage3_nbuild.csv`, $N \in \{16, 64, 128\} \times 3\text{ seeds}$ = 1.701 tổ hợp; 3 seed đo độ nhạy với tập con ảnh bình thường dùng dựng bank, không phải 3 test split độc lập):
-  - Macro giữ cùng chiều qua các mức $N$: ngay ở $N=16$, `B+ full` trùng khớp `top-INT8 full` (MVTec `60.67% vs 60.67%`, VisA `84.86% vs 84.87%`); tại 256 KiB, `B+` nhỉnh hơn `top-INT8` **+1.275 pp** trên MVTec và **+0.105 pp** trên VisA.
-- **Đối chứng kiến trúc (`blocks 5..8` vs `blocks 5..9` & `v1/v2`):**
-  - `stage1_v1_v2_fixed.csv`: Macro MVTec của `v1@128`, `v2@128`, `v2@256` lần lượt là **62.388%**, **62.692%**, **62.803%** (mức ~442–450 KiB).
-  - `stage2_dev_blocks5to9_matched.csv`: Khi chạy đồng block `5..9` (head-free), lợi thế của `B+@256` trước `top-INT8@256` vẫn giữ vững (**74.898% vs 73.816%**, **+1.082 pp**), ngang sát `v2_global_full` (**74.885%**) và thấp hơn nhẹ cấu hình `v2 alpha=0 ctx=1` (**75.072%** trong `stage2_v2_ablation.csv`). Track `blocks 5..8` được giữ làm chuẩn chính vì là track so codec đã khóa sạch không bị nhiễu bởi head/context.
-- **Chi phí thực thi trên NVIDIA L4** (`stage3_l4_profile.csv`, đo trên `mvtec_ad/bottle` và `visa/candle`):
-  - **Dung lượng trên đĩa (raw bank) $\rightarrow$ Q trong VRAM:** `top_fp16_full` `1595.0 / 1578.5 KiB -> 3189 / 3156 KiB`; `B+ INT8 @256` `254.8 KiB -> 1008 KiB`; `v3 DCT-INT4 @64` `64.0 KiB -> 486 KiB`.
-  - **Thời gian nạp 1 lần (load total / trong đó QR):** `B+ INT8 @256`: **2.54–2.55 ms** (QR `1.65–1.68 ms`); `v3 DCT-INT4 @64`: **2.42–2.71 ms** (QR `0.89–0.92 ms`); `top_fp16_full`: **6.34–6.49 ms** (QR `4.81–4.87 ms`).
-  - **Độ trễ inference end-to-end (p50) & Peak VRAM:** `~58.1–62.5 ms` (`bottle`), `~43.9–45.7 ms` (`candle`), peak VRAM toàn hệ thống `233.2–239.2 MiB` (bị chi phối bởi backbone DINOv2), `all_finite=1` trên mọi cấu hình.
-- **Load-Time QR Ablation trên MVTec AD 2** (`posthoc_qr_ablation.csv`):
-  - Sai số trực chuẩn $\|Q^\top Q - I\|_F$ giảm về `~0` ở FP32 khi bật QR (từ `0.13–0.26` với INT8 và `0.61–2.20` với INT4).
-  - Tuy nhiên, AUPRO@0.05 với INT8 gần như bất biến ($\le 0.01\text{ pp}$), và với `raw-INT4 @64` bật QR còn giảm nhẹ `0.54 pp` (`36.90% -> 36.36%`). Vì vậy QR được định vị đúng thực tế là **bảo đảm hình học phép chiếu trực giao**, không tuyên bố "QR tăng AUPRO".
+**Tổng hợp Blind:**
+- `H1` đạt **EQUIV** trên cả 3 holdout mù mới (tiết kiệm ~67–69% byte so với `top-INT8` và ~83–84% so với `top-FP16`).
+- `H2 @256 KiB`: thắng lớn trên **MPDD** (`+5.556 pp`, `top@256` mất `−5.372 pp` vs FP16) và **MVTec LOCO** (`+2.318 pp`, `top@256` mất `−2.200 pp`), và bám sát FP16 gốc trên cả hai tập (`+0.185 pp` & `+0.118 pp` EQUIV). Ngoại lệ duy nhất là **MVTec AD 2 `test_public`** (`B+@256` đạt `42.50%` AUPRO / `25.19%` Pixel AP so với `top@256` `45.03%` AUPRO / `22.58%` Pixel AP). Trên BTAD, `top@256` tăng nhẹ AUPRO (`65.54%` vs `65.21%`) nhưng Pixel AP tụt **`−4.54 pp`** so với `B+@256` (`68.58%` vs `73.12%`, tức `−4.44 pp` so với `top_fp16_full` `73.02%`).
+- 4 gói submission MVTec AD 2 (`test_private` & `test_private_mixed`, tổng `58.85 GB`) đã khóa SHA-256 trong `stage4_ad2_submissions_sha256.json`.
 
 ---
 
-## 4. Các điểm cần lưu ý & Việc còn lại trước khi nộp bài
+### 3.4. Stage 5 — Giải mã Cơ chế Đảo chiều MVTec AD 2 & QR Ablation
+*(Nguồn: `posthoc_ad2_mechanism.csv`, `posthoc_ad2_pr_bins.csv`, `posthoc_qr_ablation.csv`, [`POSTHOC_MECHANISM_AND_QR_REPORT.md`](POSTHOC_MECHANISM_AND_QR_REPORT.md))*
 
-### 4.1. Những điều KHÔNG được tuyên bố quá mức (Red-Line)
-- Không gọi mô hình là *"storage-optimal detector"* tổng quát (vì chưa so sánh trực tiếp với PQ/coreset ngoài họ PCA); chỉ tuyên bố tối ưu số cột giữa hai phía biểu diễn của cùng một projector PCA cố định ngưỡng.
-- Không gọi full-rank `B+` là *"lossless"* tuyệt đối (chỉ tương đương về **macro AUPRO@0.05** trong biên $\pm 0.50\text{ pp}$).
-- Không dùng Pixel AP để thay thế endpoint chính AUPRO@0.05 sau khi thấy AD 2 thua H2; trình bày trung thực cả H2 WIN (MPDD, LOCO), H2 LOSS (AD 2 public) và giải thích cơ chế phân rã bằng đối chứng FP32.
-- Không che giấu việc H4 trượt cổng full-rank trên Dev; ghi rõ phép thử phụ 64 KiB được khóa sau Dev và trước khi mở holdout.
+1. **Nguyên nhân đảo chiều `top@256` trên MVTec AD 2 không đến từ nhiễu lượng tử hay QR:** Đối chứng FP32 chính xác tại cùng hạng (`fp32_sT_top256`: `45.03% AUPRO / 22.58% AP`; `fp32_sM_minor256`: `42.52% / 25.22%`) khớp sát `Real INT8+QR` (`45.03% / 22.58%` và `42.50% / 25.19%`).
+2. **Cắt phía `top` làm dịch bản chất bộ dò (Detector Shift):** Ở 256 KiB, `top` phải bỏ hơn 70% cột của không gian chính, cộng thêm phổ phương sai trung bình $\Delta_{\text{top}}$ vào điểm bất thường. Khi phân rã đóng góp có trọng số vùng vào $\Delta\text{AUPRO@0.05} = +2.096\text{ pp}$, **99% mức tăng (`+2.078 pp`) đến từ vùng siêu nhỏ `< 0.2%`** (`+0.021 pp` vừa, `−0.003 pp` lớn), trong khi **Pixel AP giảm ròng `−2.379 pp`** (riêng `fruit_jelly` giảm `−16.695 pp` AP và `−3.38 pp` AUPRO; 7 lớp còn lại vẫn giảm TB `−0.334 pp` AP, tập trung ở `0–60% recall`).
+3. **Vai trò thực sự của Load-time QR:** Bật `use_qr=True` đưa sai số trực chuẩn $\|Q^\top Q - I\|_F$ về `0.0000` (từ `0.13–0.26` ở INT8 và `0.61–2.20` ở INT4), nhưng `AUPRO@0.05` của INT8 gần như bất biến ($\le 0.01\text{ pp}$), thậm chí `raw-INT4 @64` giảm nhẹ `0.54 pp` (`36.90% -> 36.36%`). Vì vậy QR được diễn giải chính xác là **chuẩn hóa hình học phép chiếu trực giao**, không tuyên bố là thủ thuật tăng AUPRO.
 
-### 4.2. Checklist việc còn lại (KHÔNG cần chạy thêm GPU benchmark)
-1. **P0 — Local (0 giây GPU, ~5–10 phút):**
-   - Tạo `paper/PAPER_MASTER_NUMBERS.md` làm bảng đối chiếu số liệu chuẩn hóa duy nhất.
-   - Tạo `paper/build_tables_figures.py` để tái xuất `fig2_ad2_mechanism_v2.{png,pdf}` (bỏ vạch dọc `57.5%`, rút gọn nhãn trục X Panel (a), ghi chú `−16.70` trên cột `fruit_jelly`, bổ sung đóng góp có trọng số `+2.078 / +0.021 / −0.003` và `n=8/6/7` trong caption) và sinh bảng LaTeX tự động.
-2. **P1 — Server MVTec AD 2 & Hình phụ lục tùy chọn:**
-   - Kiểm SHA-256 của các archive thực gửi khớp với `stage4_ad2_submissions_sha256.json` + chạy official checker MVTec AD 2, rồi nộp theo thứ tự khóa: **`adaptive_int8_256k` $\rightarrow$ `top_int8_256k`** (2 gói đầu = `29.84 GB`, kiểm cặp H2 cốt lõi trên `private` & `private_mixed`) $\rightarrow$ `adaptive_int4_dct_full` $\rightarrow$ `adaptive_int4_dct_64k`, giữ nguyên `val_thr_995`.
-   - Nếu còn cache bản đồ trên Colab, vẽ lại heatmap phụ lục theo chuẩn `score / val_thr_995` kèm contour `1.0` + viền GT; nếu không còn cache thì **loại bỏ** `appendix_heatmaps.png` cũ (do 3 cột quá tối trên thang màu thô).
-3. **P2 — Viết bản thảo LaTeX (mục tiêu: TMLR / WACV):**
-   - Cấu trúc bản chính gọn sạch: **2 Hình** (`Fig. 1` Rate-Distortion Dev, `Fig. 2` AD 2 Mechanism v2) + **3 Bảng** (`Table 1` Dev Full-rank & Codec, `Table 2` Blind Holdouts + BTAD re-check + Private AD 2, `Table 3` S/14 + `N_build` + L4 Profiling) + **4 mục Appendix**.
+---
+
+### 3.5. Stage 6 — Hình học `v3`, Rò rỉ Phổ Có Dấu & Phân bổ Ngân sách (Post-Blind Dev-27)
+*(Nguồn: `stage6_v3_geometry/stage6_main_table_rotation.csv`, `stage6_bootstrap_verdicts.json`, `stage6_m2_leakage_per_cat.csv`, `stage6_supp_table_allocation.csv`, `stage6_parity_check.json`, [`STAGE6_V3_GEOMETRY_REPORT.md`](STAGE6_V3_GEOMETRY_REPORT.md))*
+
+- **Kiểm tra toàn vẹn & đồng nhất thức:** Parity so với Stage 1 khóa trên đủ `54` cặp (27 lớp $\times$ 2 arm `int4_dct_2d` & `int4_raw` full) đạt `byte_mismatches = 0`, `max_aupro_diff_pp = 0.0`. Sai số tối đa của đồng nhất thức rò rỉ phổ có dấu 3 thành phần trên build (`build_identity_residual`) là **`7.064e-09`**.
+- **Kết quả chính — Xoay trái $C_D$ gánh gần như toàn bộ hiệu ứng, tương đương đối chứng ngẫu nhiên `Haar` (`stage6_main_table_rotation.csv` & `stage6_bootstrap_verdicts.json`):**
+
+| Budget | Arm | Raw KiB | Peak/L2 Max | RMS $\sin\theta$ | Max $\sin\theta$ | Dev AUPRO@5 | Dev Pixel AP | Ghi chú & So sánh Bootstrap (10k, $\pm 0.50\text{ pp}$) |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `full` | `fp32_matched` | 1219.4 | 0.9548 | 0.0000 | 0.0000 | **84.07%** | 56.02% | Chuẩn không lượng tử |
+| `full` | `int4_raw` | 156.1 | 0.9548 | 0.1730 | 0.4734 | **82.73%** | 54.61% | Có cột outlier cực đại (`Peak/L2 = 0.9548`) |
+| `full` | `int4_dct_left` | 156.1 | 0.1690 | 0.1178 | 0.1973 | **83.69%** | 55.52% | Chỉ xoay trái $C_D U_m$ |
+| `full` | `int4_dct_right` | 156.1 | 0.2313 | 0.1458 | 0.2575 | **83.49%** | 55.26% | Chỉ xoay phải $U_m C_m^\top$ |
+| `full` | `int4_dct_2d` | 156.1 | 0.1695 | 0.1185 | 0.1983 | **83.66%** | 55.72% | vs `dct_left`: **−0.026 pp** `[-0.117, +0.066]` (**EQUIV**); vs `haar_left`: **−0.024 pp** `[-0.117, +0.070]` (**EQUIV**); vs `raw`: **+0.931 pp** (**WIN**) |
+| `full` | `int4_haar_left` | 156.1 | 0.1683 | 0.1182 | 0.1967 | **83.69%** | 55.61% | Đối chứng ma trận trực giao ngẫu nhiên Haar (`HAAR_SEED=20306`) |
+| `64k` | `fp32_matched` | 486.0 | 0.9548 | 0.0000 | 0.0000 | **83.35%** | 56.61% | Trần FP32 ở số cột `64k` (`80/80`) |
+| `64k` | `int4_raw` | 64.0 | 0.9548 | 0.2432 | 0.5104 | **77.25%** | 50.41% | Sụp nặng do rò rỉ phổ (`build_pred_delta` TB `0.513`) |
+| `64k` | `int4_dct_left` | 64.0 | 0.1603 | 0.1280 | 0.1868 | **82.62%** | 55.85% | vs `raw`: **+5.366 pp** `[+4.840, +5.888]` (**WIN**); vs `haar_left`: **−0.059 pp** `[-0.257, +0.137]` (**EQUIV**) |
+| `64k` | `int4_dct_right` | 64.0 | 0.3329 | 0.2332 | 0.3628 | **79.84%** | 53.21% | vs `raw`: **+2.573 pp** `[+2.084, +3.070]` (**WIN**), kém xa xoay trái |
+| `64k` | `int4_dct_2d` | 64.0 | 0.1642 | 0.1304 | 0.1897 | **82.69%** | 55.84% | vs `dct_left`: **+0.068 pp** `[-0.153, +0.294]` (**EQUIV**); vs `haar_left`: **+0.009 pp** `[-0.180, +0.200]` (**EQUIV**); vs `raw`: **+5.434 pp** (**WIN**) |
+| `64k` | `int4_haar_left` | 64.0 | 0.1639 | 0.1302 | 0.1900 | **82.68%** | 56.01% | Khẳng định cơ chế đến từ xoay trực giao dàn đều năng lượng theo trục chiều $D$ |
+
+> **Kỷ luật diễn giải Stage 6:** Ở `full`, bootstrap kiểm tra trực tiếp `dct_2d` vs `dct_left` (**EQUIV**) và `dct_2d` vs `haar_left` (**EQUIV**) — không suy diễn bắc cầu cho cặp `dct_left` vs `haar_left` ở `full` (chỉ có kiểm định trực tiếp ở `64k`, cũng **EQUIV**). Trong các biến thể phân bổ ngân sách (`exploratory_dev`), chỉ **`spectral_optimal` (`83.13%`)** và **`strided` (`83.26%`)** có cặp bootstrap trực tiếp với `50/50 contiguous` (`INCONCLUSIVE` ở `64k`, `EQUIV` ở `128k`); còn `fusion_40_60` (`82.89%`) và `rank_proportional` (`82.71%`) là điểm mô tả chưa chạy cặp bootstrap riêng.
+
+---
+
+### 3.6. Stage 3 — Robustness (`DINOv2-S/14`, `N_build`) & Profiling Trên NVIDIA L4
+*(Nguồn: `stage3_s14.csv`, `stage3_nbuild.csv`, `stage3_l4_profile.csv`)*
+
+- **Backbone thứ cấp DINOv2-S/14 (`stage3_s14.csv`, Equal-Dataset Macro trên Dev-27):**
+  - `top_fp16_full` (`443.5 KiB`): **81.77%** AUPRO@0.05 (MVTec `80.08%`, VisA `83.45%`), Pixel AP `52.85%`, I-AUROC `96.36%`.
+  - `adaptive_int8_full` (`69.8 KiB`, **giảm 84.3% byte vs FP16** và **68.8% vs `top-INT8`** `224.0 KiB`, 0/27 lớp dùng `top`): **81.75%** AUPRO@0.05 (MVTec `80.07%`, VisA `83.43%`), Pixel AP `52.85%`, I-AUROC `96.36%`.
+  - `adaptive_int4_dct_full` (`36.1 KiB`): **81.05%** AUPRO@0.05, Pixel AP `51.94%`, I-AUROC `96.24%`.
+  - Tại `64 KiB`: `adaptive_int8_64k` (`62.1 KiB`) đạt **81.70%** vs `top_int8_64k` (`64.0 KiB`) **80.57%** (**+1.13 pp**).
+- **Độ nhạy số ảnh dựng bank `N_build` (`stage3_nbuild.csv`, $N \in \{16, 64, 128\} \times 3\text{ seeds}$ = 1.701 tổ hợp, Equal-Dataset Macro):**
+  - Ngay tại $N=16$: `B+ full` (`334.1 KiB`) = **83.07%** khớp `top_int8_full` (`828.2 KiB`) = **83.08%**; ở 256 KiB, `B+` vượt `top-INT8` trên cả MVTec (`81.25% vs 80.64%`) và VisA (`84.48% vs 84.37%`).
+  - Tại $N=64$: `B+@256` đạt **83.58%** vs `top@256` **82.96%** (**+0.62 pp**); `B+ full` **83.76%**.
+  - Tại $N=128$: `B+@256` đạt **83.78%** vs `top@256` **83.04%** (**+0.74 pp**); `B+ full` **83.95%**.
+- **Profiling thực thi NVIDIA L4 (`stage3_l4_profile.csv`, `mvtec_ad/bottle` & `visa/candle`):**
+  - **Raw disk $\rightarrow$ Q VRAM:** `top_fp16_full` `1595.0 / 1578.5 KiB` $\rightarrow$ `3189 / 3156 KiB`; `B+ INT8 @256` `254.8 KiB` $\rightarrow$ `1008 KiB`; `v3 DCT-INT4 @64` `64.0 KiB` $\rightarrow$ `486 KiB`.
+  - **Thời gian nạp 1 lần (total / QR):** `B+ INT8 @256`: **2.54–2.55 ms** (QR `1.65–1.68 ms`); `v3 DCT-INT4 @64`: **2.42–2.71 ms** (QR `0.89–0.92 ms`); `top_fp16_full`: **6.34–6.49 ms**.
+  - **Latency end-to-end (p50) & Peak VRAM:** `58.1–62.5 ms` (`bottle`), `43.9–45.7 ms` (`candle`), peak VRAM `233.2–239.2 MiB`, `all_finite = 1` mọi cấu hình.
+
+---
+
+## 4. Nguyên tắc Trình bày Khoa học & Việc Còn lại
+
+### 4.1. Red-Lines (Không tuyên bố quá mức)
+- Không gọi `SC203 B+` là *"storage-optimal detector"* tổng quát; phạm vi tối ưu là giữa hai phía biểu diễn (`top` vs `minor`) của cùng projector PCA ngưỡng $\tau = 0.99$.
+- Không gọi full-rank `B+` là *"lossless"* tuyệt đối; chỉ tương đương về **macro AUPRO@0.05** trong biên $\pm 0.50\text{ pp}$.
+- Không dùng Pixel AP thay thế endpoint chính AUPRO@0.05 trên AD 2; trình bày song hành 2 WIN / 1 LOSS trên Blind cùng giải thích cơ chế đối chứng FP32.
+- Không che giấu việc `H4` (`v3 DCT-INT4` full-rank) đạt cận dưới `−0.501 pp` trên Dev; ghi nhận rõ nhánh `64 KiB` / `full` là nhánh siêu nén khóa trước khi mở Blind.
+
+### 4.2. Các nhánh thử nghiệm độc lập ngoài phạm vi repo chính
+Các thử nghiệm phụ nhằm giảm False Positive trên VisA (Conditional Calibration `sc203_cal_lab` dừng sau kết quả âm ở Canary-4; `visa_fp_lab` dừng ở Pilot-4; nguyên mẫu `visa_v2_fg_lab`) đã được tách khỏi thư mục làm việc hiện hành để repo tập trung hoàn toàn vào `sc203_bplus/` (mã nguồn và output các nhánh này vẫn được lưu nguyên vẹn trong lịch sử Git `5e811ba` và trên Google Drive `SC203_CAL_LAB`, `SC203_VISA_FP_LAB`).
+
+### 4.3. Đầu việc còn lại (tùy chọn theo mục tiêu)
+1. **Phục vụ môn *Scientific Method*:** Dựng 1 slide dòng thời gian khóa giả thuyết $\rightarrow$ Blind $\rightarrow$ sửa lỗi `5e811ba` $\rightarrow$ hậu kiểm Stage 5–6, chỉnh nhãn trục X của `fig2_ad2_mechanism`, và tạo commit/tag Git bản chốt cuối kèm `MANIFEST.csv`.
+2. **Nếu mở rộng công bố hội nghị/tạp chí (TMLR / WACV):** Nộp 4 gói `.tar.gz` trên server MVTec AD 2 (`https://benchmark.mvtec.com/submit`) sau khi đối chiếu `stage4_ad2_submissions_sha256.json`, tái xuất figure + bảng LaTeX từ `../results/`, và đối soát đủ `21/21` unit test của `sc203_bplus` trong môi trường có `timm` (local hiện pass `19/21` do thiếu `timm`).

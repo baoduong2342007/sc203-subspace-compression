@@ -1,9 +1,10 @@
-# Result images (explicitly excluded from Git)
+# Result images & generated figure PDFs (explicitly excluded from Git)
 *.png
 *.jpg
 *.jpeg
 *.tif
 *.tiff
+sc203_bplus/results/figures/*.pdf
 
 # Large numerical arrays, anomaly map dumps & model checkpoints
 *.npz

@@ -14,9 +14,9 @@ OUT_ZIP = PKG_DIR / "sc203_colab_bundle.zip"
 
 def build_bundle() -> Path:
     files: list[tuple[Path, str]] = []
-    # Package sc203_bplus source, runners, and tests
+    # Package sc203_bplus source, runners, and tests (exclude Colab notebooks/cells)
     for p in sorted(PKG_DIR.rglob("*.py")):
-        if "__pycache__" in p.parts or p.name == "build_colab_bundle.py":
+        if "__pycache__" in p.parts or "notebooks" in p.parts or p.name == "build_colab_bundle.py":
             continue
         files.append((p, p.relative_to(ROOT).as_posix()))
 

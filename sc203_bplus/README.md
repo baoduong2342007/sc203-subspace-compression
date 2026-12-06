@@ -1,27 +1,41 @@
-# `sc203_bplus` — SC203 B+ (`adaptive-INT8`) & `v3` (`2D-DCT-INT4`)
+# `sc203_bplus` — `SC203 B+` (`adaptive-INT8`) & `SC203 v3` (`2D-DCT-INT4`)
 
-Mô hình chính của dự án SC203: nén không gian con PCA cố định ngưỡng phương sai ($\tau = 0.99$) trên backbone **DINOv2-B/14-reg4** đóng băng (`392×392` + `784×784`, blocks `5..8`, head-free) bằng đối ngẫu không gian bù thích nghi (`adaptive top/minor`), lượng tử hóa **INT8** (`SC203 B+`) hoặc xoay **2D-DCT + Packed INT4** (`v3`), và tái trực chuẩn QR lúc nạp lên GPU.
+Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố định ngưỡng phương sai ($\tau = 0.99$) trên backbone **DINOv2-B/14-reg4** đóng băng (`392×392` + `784×784`, blocks `5..8`, head-free) bằng đối ngẫu không gian bù thích nghi (`adaptive top/minor`), lượng tử hóa **INT8** (`SC203 B+`) hoặc xoay **2D-DCT + Packed INT4** (`SC203 v3`), và tái trực chuẩn QR lúc nạp lên GPU.
+
+- **Google Drive lưu trữ toàn bộ kết quả, cache, figures & submissions:** https://drive.google.com/drive/folders/1cpKJ78CwmpLPKRYYzScuE_r3V0bmqAvN (`SC203_FINAL_MODEL`)
 
 ## Cấu trúc thư mục
 
 | Đường dẫn | Vai trò |
 | :--- | :--- |
-| `features.py`, `subspace_codec.py`, `ablation_heads.py`, `datasets_extra.py`, `metrics.py`, `checkpointing.py`, `visualization.py` | Mã nguồn lõi của pipeline `SC203 B+` và `v3 2D-DCT-INT4`. |
-| `runners/` | Các script điều phối thực nghiệm Stage 0 → Stage 5 (`stage0_setup.py` → `stage5_posthoc_mechanism_and_qr.py`). |
-| `tests/test_sc203_bplus.py` | Bộ unit test toán học và kỹ thuật (chạy CPU `< 10s`). |
-| `SC203_Colab_Setup.ipynb` & `build_colab_bundle.py` | Notebook chạy trên Google Colab (L4/T4) và script đóng gói `sc203_colab_bundle.zip`. |
-| `docs/` | Toàn bộ báo cáo tổng kết và nhận xét riêng của dòng `SC203 B+ / v3`: |
-| ├── `docs/BAO_CAO_DE_HIEU_SC203.md` | Báo cáo tóm tắt dễ hiểu (bài toán, 4 giả thuyết `H1–H4`, kết quả). |
-| ├── `docs/TONG_KET_SC203_BPLUS_FINAL.md` | Báo cáo kỹ thuật tổng hợp đầy đủ (Stage 0 → Stage 5). |
-| ├── `docs/STAGE1_BOOTSTRAP_REAUDIT.md` | Báo cáo rà soát lại bộ bootstrap Stage 1. |
-| ├── `docs/STAGE2_CHECKPOINT_REPORT.md` | Báo cáo ablation Stage 2 và khóa Pre-Blind. |
-| ├── `docs/STAGE3_STAGE4_FINAL_REPORT.md` | Báo cáo tổng hợp Stage 3 (robustness/profiling) & Stage 4 (Blind Holdout). |
-| └── `docs/POSTHOC_MECHANISM_AND_QR_REPORT.md` | Báo cáo giải mã cơ chế MVTec AD 2 & QR ablation (Stage 5). |
-| `results/` | Toàn bộ kết quả định lượng chính thức (CSV/JSON) từ lượt chạy chốt (`protocol_v3.json`, `stage0`–`stage4`, `posthoc_*`). *(Các hình ảnh `.png` trong `results/figures/` và dữ liệu bản đồ định tính trong `results/qualitative_maps/` chỉ lưu cục bộ, không push lên Git.)* |
+| `features.py`, `subspace_codec.py`, `ablation_heads.py`, `datasets_extra.py`, `metrics.py`, `checkpointing.py`, `visualization.py` | Mã nguồn lõi của pipeline `SC203 B+` và `v3 2D-DCT-INT4` (bao gồm bản vá căn chỉnh center-crop MVTec AD `5e811ba`). |
+| `runners/` | Các script điều phối thực nghiệm Stage 0 $\rightarrow$ Stage 6 (`stage0_setup.py` $\rightarrow$ `stage6_v3_geometry_ablation.py`). |
+| `tests/` | `test_sc203_bplus.py` & `test_stage6_v3_geometry.py` — 21 unit test toán học, căn chỉnh mask, lock guard và Stage 6 geometry. |
+| `notebooks/` | `SC203_Colab_Setup.ipynb`, `MVTec_AD_Fix_Rerun_Colab.ipynb`, `cell7_stage6_v3_geometry.py` (không đóng gói vào bundle code). |
+| `build_colab_bundle.py` | Script đóng gói `sc203_colab_bundle.zip` (gồm code lõi, runners, tests và 30 locked manifests từ `../legacy_handoff/test/`). |
+| `docs/` | Toàn bộ báo cáo kỹ thuật hậu bản vá `5e811ba` & Stage 6: |
+| ├── [`docs/BAO_CAO_DE_HIEU_SC203.md`](docs/BAO_CAO_DE_HIEU_SC203.md) | Báo cáo tóm tắt dễ hiểu (bài toán, `H1–H4`, cơ chế Stage 6, kết quả chuẩn). |
+| ├── [`docs/TONG_KET_SC203_BPLUS_FINAL.md`](docs/TONG_KET_SC203_BPLUS_FINAL.md) | Báo cáo kỹ thuật tổng hợp đầy đủ (Stage 0 $\rightarrow$ Stage 6). |
+| ├── [`docs/STAGE1_BOOTSTRAP_REAUDIT.md`](docs/STAGE1_BOOTSTRAP_REAUDIT.md) | Kiểm định bootstrap Stage 1 & đối chứng `blocks 5..9`. |
+| ├── [`docs/STAGE2_CHECKPOINT_REPORT.md`](docs/STAGE2_CHECKPOINT_REPORT.md) | Báo cáo ablation Stage 1/2 & `M0–M5`. |
+| ├── [`docs/STAGE3_STAGE4_FINAL_REPORT.md`](docs/STAGE3_STAGE4_FINAL_REPORT.md) | Báo cáo Stage 3C (`S/14`) & Stage 4 (Blind Holdouts + BTAD). |
+| ├── [`docs/POSTHOC_MECHANISM_AND_QR_REPORT.md`](docs/POSTHOC_MECHANISM_AND_QR_REPORT.md) | Giải mã cơ chế đảo chiều MVTec AD 2, fidelity CIs & QR ablation (Stage 5). |
+| └── [`docs/STAGE6_V3_GEOMETRY_REPORT.md`](docs/STAGE6_V3_GEOMETRY_REPORT.md) | Phân tích hình học xoay `v3`, rò rỉ phổ có dấu & phân bổ ngân sách (Stage 6). |
+| `results/` | Toàn bộ kết quả CSV/JSON chính thức đồng bộ từ Google Drive: |
+| ├── [`results/MANIFEST.csv`](results/MANIFEST.csv) | Bảng danh mục SHA-256, dung lượng, trạng thái & đường dẫn Drive của 42 artifact. |
+| ├── `results/stage6_v3_geometry/` | 9 file CSV/JSON của Stage 6 (`stage6_main_table_rotation.csv`, `stage6_bootstrap_verdicts.json`, ...). |
+| ├── `results/legacy_snapshots/` | 2 bản lưu lịch sử đã thay thế / bằng chứng khóa (`v1_old`, `v1_pre_blind`). |
+| └── `results/figures/` | 6 file hình `.png`/`.pdf` tải từ Drive (gitignored để giữ repo gọn nhẹ). |
 
-## Chạy Unit Test & Đóng gói Bundle
+## Kiểm chứng SHA-256, Unit Test & Đóng gói Bundle
 
 ```powershell
-py -m pytest -v sc203_bplus/tests/test_sc203_bplus.py
+# 1) Kiểm khớp SHA-256 toàn bộ artifact đã đồng bộ từ Drive
+py -c "import csv,hashlib,pathlib; R=pathlib.Path('sc203_bplus/results'); rows=list(csv.DictReader((R/'MANIFEST.csv').open())); bad=[r['local_path'] for r in rows if hashlib.sha256((R/r['local_path']).read_bytes()).hexdigest()!=r['sha256']]; assert not bad, bad; print(f'OK {len(rows)}/{len(rows)} files verified')"
+
+# 2) Chạy Unit Test & đóng gói Colab bundle
+py -m pytest -v sc203_bplus/tests
 py sc203_bplus/build_colab_bundle.py
 ```
+
+> *Lưu ý môi trường local:* Trong `test_sc203_bplus.py`, 2 test kiểm tra `build_transform` và `run_stage4_blind` import `timm`; nếu máy local chưa cài `timm`, 2 test đó báo `ModuleNotFoundError` trong khi toàn bộ **19/21** test còn lại (gồm **8/8** `test_stage6_v3_geometry.py` và **11/13** `test_sc203_bplus.py`) pass trên CPU. Đủ **21/21** test chạy xanh trong môi trường Colab có `timm`.

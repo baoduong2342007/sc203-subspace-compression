@@ -3,15 +3,15 @@
     "pair": "H1_adaptive_int8_vs_top_int8_full",
     "key_a": "h1__adaptive_int8",
     "key_b": "h1__top_int8",
-    "exact_csv_delta_pp": -0.0013182169759602402,
-    "dev_delta_pp": -0.0015465187681502814,
-    "dev_ci95_low_pp": -0.01046924486641746,
-    "dev_ci95_high_pp": 0.00715618528714126,
+    "exact_csv_delta_pp": -0.0006232430060890692,
+    "dev_delta_pp": -0.0009225263172147471,
+    "dev_ci95_low_pp": -0.009291453574035605,
+    "dev_ci95_high_pp": 0.007258067149650001,
     "verdict_050pp": "EQUIVALENT (within +-0.50 pp)",
-    "mvtec_delta_pp": -0.005544168880773324,
+    "mvtec_delta_pp": -0.004296183978902256,
     "mvtec_ci95": [
-      -0.015289516944130008,
-      0.0033945426756954696
+      -0.011799389528115378,
+      0.0024711226930878567
     ],
     "visa_delta_pp": 0.0024511313444727616,
     "visa_ci95": [
@@ -28,15 +28,15 @@
     "pair": "H1_adaptive_int8_vs_top_fp16_full",
     "key_a": "h1__adaptive_int8",
     "key_b": "h1__top_fp16",
-    "exact_csv_delta_pp": -0.007443862572969806,
-    "dev_delta_pp": -0.006927238364053569,
-    "dev_ci95_low_pp": -0.012603143223650408,
-    "dev_ci95_high_pp": -0.0014875634863052015,
+    "exact_csv_delta_pp": -0.00422877794179044,
+    "dev_delta_pp": -0.003962379245609339,
+    "dev_ci95_low_pp": -0.008996214266259734,
+    "dev_ci95_high_pp": 0.0009216893472956598,
     "verdict_050pp": "EQUIVALENT (within +-0.50 pp)",
-    "mvtec_delta_pp": -0.012975149640122485,
+    "mvtec_delta_pp": -0.00704543140323402,
     "mvtec_ci95": [
-      -0.019868816873569544,
-      -0.006027169289718535
+      -0.012094046463509589,
+      -0.002021633440860335
     ],
     "visa_delta_pp": -0.0008793270879846546,
     "visa_ci95": [
@@ -53,15 +53,15 @@
     "pair": "H4_dct_int4_vs_top_fp16_full",
     "key_a": "h4__adaptive_int4_dct_full",
     "key_b": "h1__top_fp16",
-    "exact_csv_delta_pp": -0.5064185690594911,
-    "dev_delta_pp": -0.5121448966440836,
-    "dev_ci95_low_pp": -0.6067805537120957,
-    "dev_ci95_high_pp": -0.4189898929805823,
+    "exact_csv_delta_pp": -0.4092953142661031,
+    "dev_delta_pp": -0.41299860483052714,
+    "dev_ci95_low_pp": -0.5005868377710256,
+    "dev_ci95_high_pp": -0.32807438569709374,
     "verdict_050pp": "INCONCLUSIVE",
-    "mvtec_delta_pp": -0.4341715443332665,
+    "mvtec_delta_pp": -0.2358789607061538,
     "mvtec_ci95": [
-      -0.5424709581391435,
-      -0.3310836714888938
+      -0.3144942322826908,
+      -0.16032151377114268
     ],
     "visa_delta_pp": -0.5901182489549006,
     "visa_ci95": [
@@ -78,15 +78,15 @@
     "pair": "H4_dct_int4_vs_raw_int4_full",
     "key_a": "h4__adaptive_int4_dct_full",
     "key_b": "h4__adaptive_int4_raw_full",
-    "exact_csv_delta_pp": 1.1001965768545006,
-    "dev_delta_pp": 1.103378034964746,
-    "dev_ci95_low_pp": 0.8824889691511719,
-    "dev_ci95_high_pp": 1.3301951396725438,
+    "exact_csv_delta_pp": 0.9305396516480897,
+    "dev_delta_pp": 0.9308438694286321,
+    "dev_ci95_low_pp": 0.7137374924403171,
+    "dev_ci95_high_pp": 1.151153926109917,
     "verdict_050pp": "WIN (> +0.50 pp)",
-    "mvtec_delta_pp": 0.9886361015723265,
+    "mvtec_delta_pp": 0.6435677705000987,
     "mvtec_ci95": [
-      0.8047075159077067,
-      1.1746927552155753
+      0.4829320351369208,
+      0.803470735610951
     ],
     "visa_delta_pp": 1.2181199683571653,
     "visa_ci95": [
@@ -103,15 +103,15 @@
     "pair": "H4_dct_int4_vs_adaptive_int8_full",
     "key_a": "h4__adaptive_int4_dct_full",
     "key_b": "h1__adaptive_int8",
-    "exact_csv_delta_pp": -0.4989747064865213,
-    "dev_delta_pp": -0.50521765828003,
-    "dev_ci95_low_pp": -0.5996998193112747,
-    "dev_ci95_high_pp": -0.41197335518362843,
-    "verdict_050pp": "INCONCLUSIVE",
-    "mvtec_delta_pp": -0.42119639469314407,
+    "exact_csv_delta_pp": -0.40506653632431266,
+    "dev_delta_pp": -0.4090362255849178,
+    "dev_ci95_low_pp": -0.4958533279645375,
+    "dev_ci95_high_pp": -0.32448205466370367,
+    "verdict_050pp": "EQUIVALENT (within +-0.50 pp)",
+    "mvtec_delta_pp": -0.22883352930291975,
     "mvtec_ci95": [
-      -0.5287234553034957,
-      -0.3187948798601316
+      -0.30704945383623317,
+      -0.15460868053339688
     ],
     "visa_delta_pp": -0.589238921866916,
     "visa_ci95": [
@@ -128,15 +128,15 @@
     "pair": "H2_256k_adaptive_int8_vs_top_int8",
     "key_a": "h2_256__adaptive_int8",
     "key_b": "h2_256__top_int8",
-    "exact_csv_delta_pp": 1.1275888762123571,
-    "dev_delta_pp": 1.146956939110094,
-    "dev_ci95_low_pp": 0.8901958658723612,
-    "dev_ci95_high_pp": 1.401605996090949,
+    "exact_csv_delta_pp": 0.8224186497369317,
+    "dev_delta_pp": 0.8357581586354689,
+    "dev_ci95_low_pp": 0.6113300783037809,
+    "dev_ci95_high_pp": 1.061883305093887,
     "verdict_050pp": "WIN (> +0.50 pp)",
-    "mvtec_delta_pp": 1.3507375562816866,
+    "mvtec_delta_pp": 0.7283399953324362,
     "mvtec_ci95": [
-      1.0063894928601125,
-      1.6893419242624468
+      0.4586664021548117,
+      1.0020340542200414
     ],
     "visa_delta_pp": 0.9431763219385015,
     "visa_ci95": [
@@ -153,15 +153,15 @@
     "pair": "H2_128k_adaptive_int8_vs_top_int8",
     "key_a": "h2_128__adaptive_int8",
     "key_b": "h2_128__top_int8",
-    "exact_csv_delta_pp": 2.745763129553538,
-    "dev_delta_pp": 2.7749693555627193,
-    "dev_ci95_low_pp": 2.3171781136740717,
-    "dev_ci95_high_pp": 3.2254128439775505,
+    "exact_csv_delta_pp": 1.9873908547102275,
+    "dev_delta_pp": 2.013800168597971,
+    "dev_ci95_low_pp": 1.5921121807532526,
+    "dev_ci95_high_pp": 2.4366330699333916,
     "verdict_050pp": "WIN (> +0.50 pp)",
-    "mvtec_delta_pp": 3.1295132225246225,
+    "mvtec_delta_pp": 1.6071748485951254,
     "mvtec_ci95": [
-      2.55456299691235,
-      3.6859330753676245
+      1.135585069953887,
+      2.0803868027915327
     ],
     "visa_delta_pp": 2.420425488600816,
     "visa_ci95": [
@@ -175,15 +175,15 @@
     "pair": "H2_64k_adaptive_int8_vs_top_int8",
     "key_a": "h2_64__adaptive_int8",
     "key_b": "h2_64__top_int8",
-    "exact_csv_delta_pp": 4.88723426573948,
-    "dev_delta_pp": 4.947379802992748,
-    "dev_ci95_low_pp": 4.211133919606464,
-    "dev_ci95_high_pp": 5.700467269689044,
+    "exact_csv_delta_pp": 3.8371815249485905,
+    "dev_delta_pp": 3.889332896954793,
+    "dev_ci95_low_pp": 3.2112417944610963,
+    "dev_ci95_high_pp": 4.564022692976104,
     "verdict_050pp": "WIN (> +0.50 pp)",
-    "mvtec_delta_pp": 4.986774908563554,
+    "mvtec_delta_pp": 2.870681096487645,
     "mvtec_ci95": [
-      3.9555358472610904,
-      5.986995365640157
+      2.054008798989561,
+      3.669086001369615
     ],
     "visa_delta_pp": 4.907984697421943,
     "visa_ci95": [
@@ -200,15 +200,15 @@
     "pair": "H2_512k_adaptive_int8_vs_top_int8",
     "key_a": "h2_512__adaptive_int8",
     "key_b": "h2_512__top_int8",
-    "exact_csv_delta_pp": 0.28558947803388435,
-    "dev_delta_pp": 0.2951310654345127,
-    "dev_ci95_low_pp": 0.1462611596606648,
-    "dev_ci95_high_pp": 0.44410192785323155,
+    "exact_csv_delta_pp": 0.24115360071661485,
+    "dev_delta_pp": 0.24808567370560278,
+    "dev_ci95_low_pp": 0.11679617363049659,
+    "dev_ci95_high_pp": 0.3815179846143318,
     "verdict_050pp": "EQUIVALENT (within +-0.50 pp)",
-    "mvtec_delta_pp": 0.5401940320039031,
+    "mvtec_delta_pp": 0.44610324854608324,
     "mvtec_ci95": [
-      0.325579039028785,
-      0.7503829925202956
+      0.28139887352822623,
+      0.609653183138169
     ],
     "visa_delta_pp": 0.050068098865122264,
     "visa_ci95": [
@@ -225,15 +225,15 @@
     "pair": "H4_128k_dct_int4_vs_top_int8",
     "key_a": "h4_128__adaptive_int4_dct",
     "key_b": "h2_128__top_int8",
-    "exact_csv_delta_pp": 2.5484683198120166,
-    "dev_delta_pp": 2.5601529951664608,
-    "dev_ci95_low_pp": 2.225912106271787,
-    "dev_ci95_high_pp": 2.8913836624582547,
+    "exact_csv_delta_pp": 2.2040474835142305,
+    "dev_delta_pp": 2.212156558470874,
+    "dev_ci95_low_pp": 1.8914040979728375,
+    "dev_ci95_high_pp": 2.5311357760480098,
     "verdict_050pp": "WIN (> +0.50 pp)",
-    "mvtec_delta_pp": 2.183311918604585,
+    "mvtec_delta_pp": 1.4873190452134102,
     "mvtec_ci95": [
-      1.8010760070842016,
-      2.567371439056786
+      1.145528671765225,
+      1.8390161173742556
     ],
     "visa_delta_pp": 2.9369940717283374,
     "visa_ci95": [
@@ -250,15 +250,15 @@
     "pair": "H4_128k_dct_int4_vs_raw_int4",
     "key_a": "h4_128__adaptive_int4_dct",
     "key_b": "h4_128__adaptive_int4_raw",
-    "exact_csv_delta_pp": 1.571000848919283,
-    "dev_delta_pp": 1.5727566327534703,
-    "dev_ci95_low_pp": 1.3016417269947285,
-    "dev_ci95_high_pp": 1.8519306830958486,
+    "exact_csv_delta_pp": 1.3941000491685571,
+    "dev_delta_pp": 1.391061353907857,
+    "dev_ci95_low_pp": 1.1246399441478008,
+    "dev_ci95_high_pp": 1.6638622424069989,
     "verdict_050pp": "WIN (> +0.50 pp)",
-    "mvtec_delta_pp": 1.2339763197961264,
+    "mvtec_delta_pp": 0.8705857621048999,
     "mvtec_ci95": [
-      1.0187826174806076,
-      1.4555414631769366
+      0.6818697938683514,
+      1.0574597010230664
     ],
     "visa_delta_pp": 1.9115369457108142,
     "visa_ci95": [
@@ -275,15 +275,15 @@
     "pair": "H4_256k_dct_int4_vs_top_int8",
     "key_a": "h4_256__adaptive_int4_dct",
     "key_b": "h2_256__top_int8",
-    "exact_csv_delta_pp": 0.6522808225857233,
-    "dev_delta_pp": 0.6639176324042025,
-    "dev_ci95_low_pp": 0.45155859110795665,
-    "dev_ci95_high_pp": 0.8781683152617515,
+    "exact_csv_delta_pp": 0.5487418965642803,
+    "dev_delta_pp": 0.5580120379125106,
+    "dev_ci95_low_pp": 0.36053498692970076,
+    "dev_ci95_high_pp": 0.7506641913071911,
     "verdict_050pp": "INCONCLUSIVE",
-    "mvtec_delta_pp": 0.7457303562147094,
+    "mvtec_delta_pp": 0.5339191672313253,
     "mvtec_ci95": [
-      0.4508780442341618,
-      1.0424874386836147
+      0.2931983661078075,
+      0.7797058361172801
     ],
     "visa_delta_pp": 0.582104908593696,
     "visa_ci95": [
@@ -300,15 +300,15 @@
     "pair": "H4_64k_dct_int4_vs_adaptive_int8",
     "key_a": "h4_64__adaptive_int4_dct",
     "key_b": "h2_64__adaptive_int8",
-    "exact_csv_delta_pp": 0.6446597203837001,
-    "dev_delta_pp": 0.5998784153177599,
-    "dev_ci95_low_pp": 0.19065841056470365,
-    "dev_ci95_high_pp": 1.0108909720825336,
-    "verdict_050pp": "INCONCLUSIVE",
-    "mvtec_delta_pp": -0.04693554140929132,
+    "exact_csv_delta_pp": 1.1038379819356692,
+    "dev_delta_pp": 1.0631371390271154,
+    "dev_ci95_low_pp": 0.6898510894922482,
+    "dev_ci95_high_pp": 1.4426905647091017,
+    "verdict_050pp": "WIN (> +0.50 pp)",
+    "mvtec_delta_pp": 0.8795819060094194,
     "mvtec_ci95": [
-      -0.6054300728749575,
-      0.5303639383849669
+      0.4408980379298956,
+      1.380044236602967
     ],
     "visa_delta_pp": 1.246692372044811,
     "visa_ci95": [
@@ -322,15 +322,15 @@
     "pair": "H4_64k_dct_int4_vs_raw_int4",
     "key_a": "h4_64__adaptive_int4_dct",
     "key_b": "h4_64__adaptive_int4_raw",
-    "exact_csv_delta_pp": 5.626257440703668,
-    "dev_delta_pp": 5.63292127268381,
-    "dev_ci95_low_pp": 5.092382408194138,
-    "dev_ci95_high_pp": 6.18731424737175,
+    "exact_csv_delta_pp": 5.441699001851603,
+    "dev_delta_pp": 5.434198407368334,
+    "dev_ci95_low_pp": 4.899548973421185,
+    "dev_ci95_high_pp": 5.978493052671169,
     "verdict_050pp": "WIN (> +0.50 pp)",
-    "mvtec_delta_pp": 4.407807588268772,
+    "mvtec_delta_pp": 4.010361857637821,
     "mvtec_ci95": [
-      3.8831404386545403,
-      4.944792458013084
+      3.5180366203967814,
+      4.5026066945108
     ],
     "visa_delta_pp": 6.858034957098847,
     "visa_ci95": [
