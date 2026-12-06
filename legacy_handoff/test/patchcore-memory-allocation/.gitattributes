@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.npz binary
+*.npy binary
+# Published run manifests carry byte-level pre-test hashes. Keep their original
+# line endings on every platform so a fresh checkout preserves those hashes.
+results/pilot_v2_summary_20261105/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

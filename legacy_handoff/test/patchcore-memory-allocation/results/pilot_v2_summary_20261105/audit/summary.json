@@ -1,0 +1,148 @@
+{
+  "audit_script_sha256": "b6774ce23b832b4c9e216171a9eee1cdd15e0cc943862615146ecb190fd7f14c",
+  "local_metrics_sha256": "c2d6dbb7dff90ff6c08574af5167d90540bfe7c58e5510cc2a6a90c732a24a70",
+  "passed": true,
+  "checks": 181,
+  "max_absolute_error": 1.1714362535553136e-08,
+  "tolerance": 1e-06,
+  "tolerance_reason": "Official PRO FPR coordinates use float32; local evaluator uses float64",
+  "reference_version": "MVTec AD evaluation 1.0; downloaded separately, source unchanged",
+  "reference_hashes": {
+    "pro_curve_util.py": "80feff3b5c96023a93ec3a28494583c7732f639547f572982952bb6d0469a29d",
+    "generic_util.py": "96ed3135f23f49a75a767891dd1e3c975973590af31cad0cc39f655f6d76fef2",
+    "roc_curve_util.py": "fccc992991caf973d2c34a49d3a174662ac2cf90651f4ca026d09d21f1044c96"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "Pillow": "13.0.0",
+    "matplotlib": "3.11.2",
+    "tifffile": "2026.10.15"
+  },
+  "alignments": [
+    {
+      "category": "bottle",
+      "images_checked": 83,
+      "all_masks_match": true,
+      "anomalous_images_empty_after_crop": [],
+      "cache_sha256": "30f4f586633e781c02e55ed12d9aded68349dae569de84760ae980c028c2cbdd",
+      "extractor": {
+        "backbone": "resnet18",
+        "center_crop": 224,
+        "extractor_version": 1,
+        "fusion": "bilinear-layer3-to-layer2-then-concat",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "local_pool": "avg3-stride1-pad1",
+        "normalization": "ImageNet mean/std",
+        "random_weight_seed": null,
+        "resize_short_edge": 256,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "weights": "IMAGENET1K_V1"
+      }
+    },
+    {
+      "category": "carpet",
+      "images_checked": 117,
+      "all_masks_match": true,
+      "anomalous_images_empty_after_crop": [],
+      "cache_sha256": "8011a53b0fd2998736b54f14dc8805cf3849004b21d185bca45998757e88a501",
+      "extractor": {
+        "backbone": "resnet18",
+        "center_crop": 224,
+        "extractor_version": 1,
+        "fusion": "bilinear-layer3-to-layer2-then-concat",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "local_pool": "avg3-stride1-pad1",
+        "normalization": "ImageNet mean/std",
+        "random_weight_seed": null,
+        "resize_short_edge": 256,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "weights": "IMAGENET1K_V1"
+      }
+    },
+    {
+      "category": "hazelnut",
+      "images_checked": 110,
+      "all_masks_match": true,
+      "anomalous_images_empty_after_crop": [],
+      "cache_sha256": "5d2439bff9cd0f195e014dd9bbba5bc6658a073ea3bae4cdf91c36df4d4ae166",
+      "extractor": {
+        "backbone": "resnet18",
+        "center_crop": 224,
+        "extractor_version": 1,
+        "fusion": "bilinear-layer3-to-layer2-then-concat",
+        "layers": [
+          "layer2",
+          "layer3"
+        ],
+        "local_pool": "avg3-stride1-pad1",
+        "normalization": "ImageNet mean/std",
+        "random_weight_seed": null,
+        "resize_short_edge": 256,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "weights": "IMAGENET1K_V1"
+      }
+    }
+  ],
+  "panels": [
+    {
+      "prediction": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\bottle\\seed_0\\predictions\\joint__b524288.npz",
+      "sha256": "ba5d955591a960e228a200917675fc3aaa42aaac11ad0a9ae13458ab4be995d1",
+      "examples": [
+        {
+          "image_id": "bottle/test/good/015.png",
+          "image_score": 1.3009907038410764,
+          "selection_rule": "Highest scoring normal"
+        },
+        {
+          "image_id": "bottle/test/contamination/003.png",
+          "image_score": 1.516696851802219,
+          "selection_rule": "Lowest scoring anomaly"
+        }
+      ]
+    },
+    {
+      "prediction": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\carpet\\seed_0\\predictions\\joint__b524288.npz",
+      "sha256": "353b599c22bf9f5f1b137b835b63d828cbe30f79b0d085c2ee10252024571442",
+      "examples": [
+        {
+          "image_id": "carpet/test/good/023.png",
+          "image_score": 0.8368058250229496,
+          "selection_rule": "Highest scoring normal"
+        },
+        {
+          "image_id": "carpet/test/color/013.png",
+          "image_score": 0.6119784854727164,
+          "selection_rule": "Lowest scoring anomaly"
+        }
+      ]
+    },
+    {
+      "prediction": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\hazelnut\\seed_0\\predictions\\joint__b524288.npz",
+      "sha256": "93e609cf484b60577f6bfa0c5ae698fb56eb3e98f28e0667c012abced38d840e",
+      "examples": [
+        {
+          "image_id": "hazelnut/test/good/039.png",
+          "image_score": 1.512708257155442,
+          "selection_rule": "Highest scoring normal"
+        },
+        {
+          "image_id": "hazelnut/test/cut/012.png",
+          "image_score": 1.4124895528912478,
+          "selection_rule": "Lowest scoring anomaly"
+        }
+      ]
+    }
+  ],
+  "scope": "Same cropped masks/maps for numerical comparison; not full original-resolution official CLI or upstream detector reproduction"
+}

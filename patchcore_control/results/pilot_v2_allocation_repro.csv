@@ -1,0 +1,9 @@
+scope,category,budget_kib,reference,seeds,aupro_0_3_delta_pp,aupro_0_3_delta_seed_sd_pp,image_auroc_delta_pp,pixel_auroc_delta_pp,joint_aupro_oracle_regret_pp
+category,bottle,256,fixed_d64,"0,1,2",-0.721913,0.235865,0.0,-0.245173,0.721913
+category,bottle,512,fixed_d64,"0,1,2",0.0,0.0,0.0,0.0,0.124888
+category,carpet,256,fixed_d64,"0,1,2",-3.586025,0.544485,-4.05297,-0.775684,3.586025
+category,carpet,512,fixed_d64,"0,1,2",-4.156129,0.256965,-4.547887,-0.844869,4.233967
+category,hazelnut,256,fixed_d64,"0,1,2",-0.757122,1.096628,-1.214286,-0.336986,0.757122
+category,hazelnut,512,fixed_d64,"0,1,2",-1.560495,0.616447,-1.595238,-0.670054,1.852725
+macro_3cat,equal_3cat_macro,256,fixed_d64,"0,1,2",-1.688353,,-1.755752,-0.452615,1.688353
+macro_3cat,equal_3cat_macro,512,fixed_d64,"0,1,2",-1.905541,,-2.047708,-0.504974,2.070527

@@ -1,0 +1,87 @@
+{
+  "analysis_module_sha256": "cc6ac1b02caf6f608d12532935f92becef1fa20e800c19981c73457d077dc781",
+  "run_code_versions": [
+    "70ce159b7a191d2aa37bf9c8f48a040dc7fc2051"
+  ],
+  "feature_signatures": [
+    "c82537630dc2105a70b044034810a2f75a90b19f04959fc6c5bed250a171aa07"
+  ],
+  "inputs": [
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\bottle\\seed_0",
+      "metrics_sha256": "412eb652c7a34218983308385d713c6683720bfaec5f549d281281c0dd61dffc",
+      "candidate_metrics_sha256": "e8866483b7c070c9761316b71b8b312734cd16e872e0dcfe867d356675313ccc"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\bottle\\seed_1",
+      "metrics_sha256": "72bf3d260975c8d87492593a031e993b4c7dc5152ac1ea9a09e715d4d8c499f4",
+      "candidate_metrics_sha256": "b680a49a8ab15bd48a2ec6dbd64e468030540d3a45f4e5e9c0a4fed5738e8ed0"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\bottle\\seed_2",
+      "metrics_sha256": "029ebd5768448ab5644aec7460a6ca71b4deb3f3a5cbbc4d6fb1e4836a7b633c",
+      "candidate_metrics_sha256": "d7723587291eab9ccd5812a6f080bad8e116d7fe23ebabd8bfdb2c5620025dde"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\carpet\\seed_0",
+      "metrics_sha256": "fafd693190d98a2e86370cd7e69601e9722b511d1e9b4744edbc2a12d2848f45",
+      "candidate_metrics_sha256": "1439bdb911e0df68c8631228473f8866707f619cffecac6cc5b476f97577e6bf"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\carpet\\seed_1",
+      "metrics_sha256": "fc55c275425fe74eb26c4af65d39b4c53101f806a5f61fcc370eb8822bf3d648",
+      "candidate_metrics_sha256": "d93957a3fe73a59523e74306b5e3a402c4c04f0bf23c94c4ad56be646f563f34"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\carpet\\seed_2",
+      "metrics_sha256": "5294d51feae55e9dfc1502b6d2a2020b4ba27440fd2333b2cb27fc133a6593b6",
+      "candidate_metrics_sha256": "3ae0513d038c55af773cbf199aa954cceb7011c0b0e6648f3197d806ac2d87c6"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\hazelnut\\seed_0",
+      "metrics_sha256": "86cdcf5b241b26da35d95120f5099bdb62be9a003884803bc72eacb7fe8088fc",
+      "candidate_metrics_sha256": "d93f0139c685c9a49d7a7433d610f9858bcd212d54e24e291b528e2d6ca11301"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\hazelnut\\seed_1",
+      "metrics_sha256": "3857541621a42e188b92956590e89e5e537cbcbbcc5ad6132b8a5c2cfa668d87",
+      "candidate_metrics_sha256": "7c9e5e9e0e6999bef5457ecc5614d9f12158166ec77ef2ca433745aa05fa9025"
+    },
+    {
+      "run": "D:\\APCS\\year 2\\sc203 Scientific Method\\PatchCore\\results\\pilot_v2_20261105\\hazelnut\\seed_2",
+      "metrics_sha256": "8001dbe48528b403e2d4b06d8e078ecaf5c737a3affcd62c7827a64db5a1bbdb",
+      "candidate_metrics_sha256": "48da690dc87adc4b309aa1c8e1cf0276643e6445e0b262b2872b7bc2409206cc"
+    }
+  ],
+  "configuration": {
+    "dimensions": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "budgets_bytes": [
+      262144,
+      524288
+    ],
+    "methods": [
+      "raw",
+      "fixed",
+      "variance",
+      "joint",
+      "reconstruction",
+      "coverage",
+      "whitened_joint"
+    ],
+    "fixed_dimension": 64,
+    "variance_threshold": 0.95,
+    "reconstruction_weight": 0.5,
+    "whitening_regularization": 0.01,
+    "max_fit_patches": 4096,
+    "max_bank_pool": 8192,
+    "max_calibration_patches": 4096,
+    "sampler": "coreset",
+    "map_smoothing_sigma": 4.0
+  },
+  "scope": "exploratory pilot; no population CI or significance test"
+}

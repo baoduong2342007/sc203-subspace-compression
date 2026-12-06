@@ -1,0 +1,2 @@
+# Minimal CPU/cache pipeline. Install optional image support with: pip install -e ".[images]"
+numpy>=1.26,<3

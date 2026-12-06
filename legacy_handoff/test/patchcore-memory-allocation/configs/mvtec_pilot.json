@@ -1,0 +1,15 @@
+{
+  "dimensions": [16, 32, 64, 128],
+  "budgets_bytes": [524288, 1048576, 4194304],
+  "methods": ["raw", "fixed", "variance", "joint", "reconstruction", "coverage", "whitened_joint"],
+  "fixed_dimension": 64,
+  "variance_threshold": 0.95,
+  "reconstruction_weight": 0.5,
+  "whitening_regularization": 0.01,
+  "max_fit_patches": 4096,
+  "max_bank_pool": 2048,
+  "max_calibration_patches": 4096,
+  "sampler": "coreset",
+  "seed": 0,
+  "map_smoothing_sigma": 4.0
+}

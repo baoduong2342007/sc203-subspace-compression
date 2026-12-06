@@ -1,0 +1,33 @@
+{
+  "build_sha256": "c68d78f617b30f592c859e0cd5c7b69339e2e209aad176f9d2e4b75c132a8720",
+  "calibration_sha256": "fc385d3032192f2fe5178f5a21d7fb5e57c7df77d026b893f5a7afcbc2012ce8",
+  "metadata": {
+    "benchmark_eligible_weights": true,
+    "category": "hazelnut",
+    "dataset": "mvtec_ad",
+    "extractor": {
+      "backbone": "resnet18",
+      "center_crop": 224,
+      "extractor_version": 1,
+      "fusion": "bilinear-layer3-to-layer2-then-concat",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "local_pool": "avg3-stride1-pad1",
+      "normalization": "ImageNet mean/std",
+      "random_weight_seed": null,
+      "resize_short_edge": 256,
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "weights": "IMAGENET1K_V1"
+    },
+    "feature_signature": "c82537630dc2105a70b044034810a2f75a90b19f04959fc6c5bed250a171aa07",
+    "manifest_sha256": "ef62b179cc27bc1c76e79f0984bac83613d2550b9e97e5f38a7075da62f7978c",
+    "synthetic": false
+  },
+  "candidate_manifest_sha256_before_test": "88c3fbd7f319807f34004b107ea960e6f40778cbe664e8fce3a7d64c6baa3b7e",
+  "selection_sha256_before_test": "16536ff6ed7936ffcf55c8b9a80efa8f43aad085d42b88abc6507c2058a47f81",
+  "test_opened_after_selection": true,
+  "test_sha256": "5d2439bff9cd0f195e014dd9bbba5bc6658a073ea3bae4cdf91c36df4d4ae166"
+}

@@ -1,0 +1,17 @@
+{
+  "repo1_patchcore_memory_allocation": {
+    "url": "https://github.com/MikaelVo639/patchcore-memory-allocation",
+    "commit": "657a6bd2487300c0f6d349f856f79ec58c32388a",
+    "integrated_path": "legacy_handoff/test/patchcore-memory-allocation/",
+    "evidence_bundle": "legacy_handoff/test/patchcore-memory-allocation/results/pilot_v2_summary_20261105/"
+  },
+  "repo2_patchcore_hybrid_agreement": {
+    "url": "https://github.com/MikaelVo639/patchcore-hybrid-agreement",
+    "commit": "f9bacbe7689b4c08caac99c7ff0181c9b9574e94",
+    "evolved_code_path": "legacy_handoff/test/patchcore-hybrid-agreement/",
+    "raw_csv_evidence_path": "legacy_handoff/test/KET_QUA_CHAY/04_hybrid_reports_results/",
+    "models_manifest": "legacy_handoff/test/patchcore-hybrid-agreement/release_provenance/models_manifest.json",
+    "encoders_manifest": "legacy_handoff/test/patchcore-hybrid-agreement/release_provenance/encoders.json",
+    "note": "Large binary checkpoints (models/banks/*.zip and models/encoders/*.safetensors) stay out of Git per .gitignore and are tracked via SHA-256 and byte sizes in models_manifest.json."
+  }
+}

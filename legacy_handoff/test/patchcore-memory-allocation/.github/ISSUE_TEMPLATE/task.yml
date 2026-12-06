@@ -1,0 +1,27 @@
+name: Research or implementation task
+description: A bounded task with an owner, output and completion criteria
+body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner
+      options: [Minh, Huy, Bao, Duong]
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective and scope
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Deliverables and acceptance criteria
+      description: Include paths, expected behavior and meaningful validation.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies, protocol changes and evidence

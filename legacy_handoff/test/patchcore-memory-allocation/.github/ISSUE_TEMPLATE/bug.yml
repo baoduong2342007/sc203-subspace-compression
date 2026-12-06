@@ -1,0 +1,19 @@
+name: Bug or invalid experiment
+description: Report a failing command or a problem with experimental validity
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction command, config and environment
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected behavior and actual output
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Affected runs and scientific conclusions

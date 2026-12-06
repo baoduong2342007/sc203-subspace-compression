@@ -1,0 +1,8 @@
+{
+  "runs": [
+    "artifacts\\validated-sweep\\seed_0",
+    "artifacts\\validated-sweep\\seed_1",
+    "artifacts\\validated-sweep\\seed_2"
+  ],
+  "aggregation": "seed mean within category, then equal-category mean within dataset"
+}

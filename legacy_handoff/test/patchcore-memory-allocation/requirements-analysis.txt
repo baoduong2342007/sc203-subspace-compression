@@ -1,0 +1,8 @@
+# Optional analysis environment tested with Python 3.12 on Windows.
+# Install separately from the core environment; these are top-level pins.
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+Pillow==13.0.0
+tifffile==2026.10.15

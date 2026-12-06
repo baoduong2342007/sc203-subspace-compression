@@ -1,0 +1,208 @@
+{
+  "scope": "exploratory three-category pilot; no population inference",
+  "run_code_commit": "70ce159b7a191d2aa37bf9c8f48a040dc7fc2051",
+  "runs": 9,
+  "selected_evaluations": 126,
+  "candidate_evaluations": 180,
+  "artifact_files_audited": 306,
+  "all_artifacts_reload_hash_match_fit_budget_and_maximize_N": true,
+  "pool_saturated_candidates": 0,
+  "minimum_candidate_budget_utilization": 0.9980430603027344,
+  "fixed_contrasts": [
+    {
+      "dataset": "mvtec_ad",
+      "budget_bytes": 262144,
+      "reference": "fixed",
+      "category_count": 3,
+      "aupro_0_3_delta": -0.01688353160869295,
+      "aupro_0_3_min_category_delta": -0.03586024789300524,
+      "aupro_0_3_max_category_delta": -0.007219128888034517,
+      "aupro_0_3_defined_categories": 3,
+      "image_auroc_delta": -0.017557517388978088,
+      "image_auroc_min_category_delta": -0.04052969502407714,
+      "image_auroc_max_category_delta": 0.0,
+      "image_auroc_defined_categories": 3,
+      "pixel_auroc_delta": -0.0045261468278241755,
+      "pixel_auroc_min_category_delta": -0.007756843937062663,
+      "pixel_auroc_max_category_delta": -0.002451733905411905,
+      "pixel_auroc_defined_categories": 3
+    },
+    {
+      "dataset": "mvtec_ad",
+      "budget_bytes": 524288,
+      "reference": "fixed",
+      "category_count": 3,
+      "aupro_0_3_delta": -0.019055413938370167,
+      "aupro_0_3_min_category_delta": -0.041561293061397366,
+      "aupro_0_3_max_category_delta": 0.0,
+      "aupro_0_3_defined_categories": 3,
+      "image_auroc_delta": -0.020477082218655258,
+      "image_auroc_min_category_delta": -0.04547886570358491,
+      "image_auroc_max_category_delta": 0.0,
+      "image_auroc_defined_categories": 3,
+      "pixel_auroc_delta": -0.005049744123813649,
+      "pixel_auroc_min_category_delta": -0.008448688423080108,
+      "pixel_auroc_max_category_delta": 0.0,
+      "pixel_auroc_defined_categories": 3
+    }
+  ],
+  "fixed_category_contrasts": [
+    {
+      "dataset": "mvtec_ad",
+      "category": "bottle",
+      "budget_bytes": 262144,
+      "reference": "fixed",
+      "seed_count": 3,
+      "seeds": "0,1,2",
+      "aupro_0_3_delta": -0.007219128888034517,
+      "aupro_0_3_delta_seed_sd": 0.0023586492473581435,
+      "aupro_0_3_defined_pairs": 3,
+      "image_auroc_delta": 0.0,
+      "image_auroc_delta_seed_sd": 0.0,
+      "image_auroc_defined_pairs": 3,
+      "pixel_auroc_delta": -0.002451733905411905,
+      "pixel_auroc_delta_seed_sd": 0.0003722940379561176,
+      "pixel_auroc_defined_pairs": 3
+    },
+    {
+      "dataset": "mvtec_ad",
+      "category": "bottle",
+      "budget_bytes": 524288,
+      "reference": "fixed",
+      "seed_count": 3,
+      "seeds": "0,1,2",
+      "aupro_0_3_delta": 0.0,
+      "aupro_0_3_delta_seed_sd": 0.0,
+      "aupro_0_3_defined_pairs": 3,
+      "image_auroc_delta": 0.0,
+      "image_auroc_delta_seed_sd": 0.0,
+      "image_auroc_defined_pairs": 3,
+      "pixel_auroc_delta": 0.0,
+      "pixel_auroc_delta_seed_sd": 0.0,
+      "pixel_auroc_defined_pairs": 3
+    },
+    {
+      "dataset": "mvtec_ad",
+      "category": "carpet",
+      "budget_bytes": 262144,
+      "reference": "fixed",
+      "seed_count": 3,
+      "seeds": "0,1,2",
+      "aupro_0_3_delta": -0.03586024789300524,
+      "aupro_0_3_delta_seed_sd": 0.005444848610953997,
+      "aupro_0_3_defined_pairs": 3,
+      "image_auroc_delta": -0.04052969502407714,
+      "image_auroc_delta_seed_sd": 0.005911284054035324,
+      "image_auroc_defined_pairs": 3,
+      "pixel_auroc_delta": -0.007756843937062663,
+      "pixel_auroc_delta_seed_sd": 0.001368375669765419,
+      "pixel_auroc_defined_pairs": 3
+    },
+    {
+      "dataset": "mvtec_ad",
+      "category": "carpet",
+      "budget_bytes": 524288,
+      "reference": "fixed",
+      "seed_count": 3,
+      "seeds": "0,1,2",
+      "aupro_0_3_delta": -0.041561293061397366,
+      "aupro_0_3_delta_seed_sd": 0.002569654735044551,
+      "aupro_0_3_defined_pairs": 3,
+      "image_auroc_delta": -0.04547886570358491,
+      "image_auroc_delta_seed_sd": 0.00894002397619429,
+      "image_auroc_defined_pairs": 3,
+      "pixel_auroc_delta": -0.008448688423080108,
+      "pixel_auroc_delta_seed_sd": 0.00038047240229879,
+      "pixel_auroc_defined_pairs": 3
+    },
+    {
+      "dataset": "mvtec_ad",
+      "category": "hazelnut",
+      "budget_bytes": 262144,
+      "reference": "fixed",
+      "seed_count": 3,
+      "seeds": "0,1,2",
+      "aupro_0_3_delta": -0.0075712180450390925,
+      "aupro_0_3_delta_seed_sd": 0.010966282762529898,
+      "aupro_0_3_defined_pairs": 3,
+      "image_auroc_delta": -0.012142857142857122,
+      "image_auroc_delta_seed_sd": 0.004024795596280256,
+      "image_auroc_defined_pairs": 3,
+      "pixel_auroc_delta": -0.0033698626409979595,
+      "pixel_auroc_delta_seed_sd": 0.0024786310853298073,
+      "pixel_auroc_defined_pairs": 3
+    },
+    {
+      "dataset": "mvtec_ad",
+      "category": "hazelnut",
+      "budget_bytes": 524288,
+      "reference": "fixed",
+      "seed_count": 3,
+      "seeds": "0,1,2",
+      "aupro_0_3_delta": -0.015604948753713136,
+      "aupro_0_3_delta_seed_sd": 0.00616447460855284,
+      "aupro_0_3_defined_pairs": 3,
+      "image_auroc_delta": -0.015952380952380867,
+      "image_auroc_delta_seed_sd": 0.002152754919050521,
+      "image_auroc_defined_pairs": 3,
+      "pixel_auroc_delta": -0.0067005439483608376,
+      "pixel_auroc_delta_seed_sd": 0.00030321833452749973,
+      "pixel_auroc_defined_pairs": 3
+    }
+  ],
+  "joint_aupro_oracle_regret": [
+    {
+      "budget_bytes": 262144,
+      "mean_regret_pp": 1.688353160869295
+    },
+    {
+      "budget_bytes": 524288,
+      "mean_regret_pp": 2.070526826606516
+    }
+  ],
+  "joint_dimensions": [
+    {
+      "category": "bottle",
+      "budget_bytes": 262144,
+      "dimension_counts": {
+        "32": 3
+      }
+    },
+    {
+      "category": "bottle",
+      "budget_bytes": 524288,
+      "dimension_counts": {
+        "64": 3
+      }
+    },
+    {
+      "category": "carpet",
+      "budget_bytes": 262144,
+      "dimension_counts": {
+        "16": 3
+      }
+    },
+    {
+      "category": "carpet",
+      "budget_bytes": 524288,
+      "dimension_counts": {
+        "16": 3
+      }
+    },
+    {
+      "category": "hazelnut",
+      "budget_bytes": 262144,
+      "dimension_counts": {
+        "32": 3
+      }
+    },
+    {
+      "category": "hazelnut",
+      "budget_bytes": 524288,
+      "dimension_counts": {
+        "32": 3
+      }
+    }
+  ],
+  "notes": "No images, weights, caches, model banks or prediction archives are included. Real-image overlays remain under artifacts/pilot-v2-audit-reviewed."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "evaluated_models": 14,
+  "evaluated_candidates": 20,
+  "infeasible_selections": 0,
+  "process_lifetime_peak_rss_bytes": 1133346816,
+  "memory_scope": "Lifetime process peak, not isolated per method; GPU memory not measured",
+  "completed_utc": "2026-11-05T02:33:12.761487+00:00"
+}

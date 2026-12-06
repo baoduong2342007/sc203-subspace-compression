@@ -1,0 +1,122 @@
+[
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 262144,
+    "reconstruction_weight": 0,
+    "category_count": 3,
+    "aupro_0_3": 0.8767854443827557,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9528905831995714,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.9661707547224315,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 262144,
+    "reconstruction_weight": 0.25,
+    "category_count": 3,
+    "aupro_0_3": 0.8783517325983752,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9528905831995714,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.9669432989563457,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 262144,
+    "reconstruction_weight": 0.5,
+    "category_count": 3,
+    "aupro_0_3": 0.9012487383519661,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9715016943106826,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.9734838681112324,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 262144,
+    "reconstruction_weight": 0.75,
+    "category_count": 3,
+    "aupro_0_3": 0.918132269960659,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9890592116996607,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.9780100149390565,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 262144,
+    "reconstruction_weight": 1,
+    "category_count": 3,
+    "aupro_0_3": 0.8962157189827719,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9821893268335212,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.970391075290471,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 524288,
+    "reconstruction_weight": 0,
+    "category_count": 3,
+    "aupro_0_3": 0.877722475835521,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9518504646969062,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.966607167448798,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 524288,
+    "reconstruction_weight": 0.25,
+    "category_count": 3,
+    "aupro_0_3": 0.8793229655593625,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9518504646969062,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.9674096166410115,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 524288,
+    "reconstruction_weight": 0.5,
+    "category_count": 3,
+    "aupro_0_3": 0.9047569937447061,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9708275370073118,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.9755422967652856,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 524288,
+    "reconstruction_weight": 0.75,
+    "category_count": 3,
+    "aupro_0_3": 0.9241853960569241,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.991304619225967,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.980684504834355,
+    "pixel_auroc_defined_categories": 3
+  },
+  {
+    "dataset": "mvtec_ad",
+    "budget_bytes": 524288,
+    "reconstruction_weight": 1,
+    "category_count": 3,
+    "aupro_0_3": 0.9241835148738851,
+    "aupro_0_3_defined_categories": 3,
+    "image_auroc": 0.9915658997681466,
+    "image_auroc_defined_categories": 3,
+    "pixel_auroc": 0.9805623699099472,
+    "pixel_auroc_defined_categories": 3
+  }
+]

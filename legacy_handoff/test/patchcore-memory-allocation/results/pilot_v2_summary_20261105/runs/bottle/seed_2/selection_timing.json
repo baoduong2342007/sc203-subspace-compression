@@ -1,0 +1,5 @@
+{
+  "pca_seconds": 0.1525023999856785,
+  "selection_total_seconds": 48.59741260006558,
+  "note": "Includes all candidates and calibration; excludes feature extraction and final artifact writes"
+}

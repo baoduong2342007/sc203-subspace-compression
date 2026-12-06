@@ -1,0 +1,33 @@
+{
+  "build_sha256": "f4ffe2814043c00c3ca04b8f3fa2283a52a989c65a6c375c17067ff8e84a902a",
+  "calibration_sha256": "36f4ff3cff54a9dd6eb1dee8e5e71458bd745f5789c25bb2ff5959be008d56a9",
+  "metadata": {
+    "benchmark_eligible_weights": true,
+    "category": "carpet",
+    "dataset": "mvtec_ad",
+    "extractor": {
+      "backbone": "resnet18",
+      "center_crop": 224,
+      "extractor_version": 1,
+      "fusion": "bilinear-layer3-to-layer2-then-concat",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "local_pool": "avg3-stride1-pad1",
+      "normalization": "ImageNet mean/std",
+      "random_weight_seed": null,
+      "resize_short_edge": 256,
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "weights": "IMAGENET1K_V1"
+    },
+    "feature_signature": "c82537630dc2105a70b044034810a2f75a90b19f04959fc6c5bed250a171aa07",
+    "manifest_sha256": "c65b6e64eced8e3886357d27eb451f62d96a9debf8ff40fc7642846c89340fa3",
+    "synthetic": false
+  },
+  "candidate_manifest_sha256_before_test": "9faed91bc3b0e61cdb68cb359c3c9c932040db4c488ee80c6c81133e3bd19284",
+  "selection_sha256_before_test": "1ad38d1e84b17a7983e17440bf3467f468cec79fcb826c6ca212b66206580980",
+  "test_opened_after_selection": true,
+  "test_sha256": "8011a53b0fd2998736b54f14dc8805cf3849004b21d185bca45998757e88a501"
+}

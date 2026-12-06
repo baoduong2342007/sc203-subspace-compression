@@ -1,0 +1,11 @@
+include README.md LICENSE CITATION.cff CONTRIBUTING.md THIRD_PARTY_NOTICES.md requirements.txt
+include requirements-analysis.txt
+recursive-include configs *.json
+recursive-include docs *.md *.txt
+recursive-include phan_cong *.md
+recursive-include scripts *.ps1 *.sh *.py
+recursive-include tests *.py
+recursive-include results/examples *.md *.csv *.json *.svg
+recursive-include results/pilot_v2_summary_20261105 *.md *.csv *.json *.png *.svg
+global-exclude *.py[cod]
+global-exclude __pycache__

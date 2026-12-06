@@ -1,0 +1,15 @@
+dataset,category,method,budget_bytes,seed_count,seeds,image_auroc,image_auroc_std,pixel_auroc,pixel_auroc_std,aupro_0_3,aupro_0_3_std
+synthetic,low_rank_demo,coverage,4096,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,coverage,8192,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,fixed,4096,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,fixed,8192,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,joint,4096,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,joint,8192,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,raw,4096,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,raw,8192,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,reconstruction,4096,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,reconstruction,8192,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,variance,4096,3,"0,1,2",0.9947916666666666,0.009021097956087904,0.9998319892473119,0.00029100315987379505,0.9994399641577062,0.0009700105329126287
+synthetic,low_rank_demo,variance,8192,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,whitened_joint,4096,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0
+synthetic,low_rank_demo,whitened_joint,8192,3,"0,1,2",1.0,0.0,1.0,0.0,1.0,0.0

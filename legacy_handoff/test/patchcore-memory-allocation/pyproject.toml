@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patchcore-memory-allocation"
+version = "0.1.0"
+description = "Reproducible normal-only N-D allocation experiments for PatchCore-style detectors"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3"]
+authors = [{name = "Minh, Huy, Bao, Duong"}]
+
+[project.optional-dependencies]
+images = ["torch>=2.2,<3", "torchvision>=0.17,<1", "Pillow>=10,<14"]
+dev = ["ruff>=0.9,<1", "build>=1.2,<2"]
+
+[project.scripts]
+pcbudget = "patchcore_budget.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["artifacts", "data", "results", "dist", "build", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

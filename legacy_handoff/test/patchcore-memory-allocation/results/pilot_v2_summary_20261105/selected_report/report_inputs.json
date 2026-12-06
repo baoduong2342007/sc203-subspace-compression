@@ -1,0 +1,14 @@
+{
+  "runs": [
+    "results\\pilot_v2_20261105\\bottle\\seed_0",
+    "results\\pilot_v2_20261105\\bottle\\seed_1",
+    "results\\pilot_v2_20261105\\bottle\\seed_2",
+    "results\\pilot_v2_20261105\\carpet\\seed_0",
+    "results\\pilot_v2_20261105\\carpet\\seed_1",
+    "results\\pilot_v2_20261105\\carpet\\seed_2",
+    "results\\pilot_v2_20261105\\hazelnut\\seed_0",
+    "results\\pilot_v2_20261105\\hazelnut\\seed_1",
+    "results\\pilot_v2_20261105\\hazelnut\\seed_2"
+  ],
+  "aggregation": "seed mean within category, then equal-category mean within dataset"
+}

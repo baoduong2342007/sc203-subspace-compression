@@ -1,0 +1,15 @@
+dataset,method,budget_bytes,category_count,categories,seed_sets_match,image_auroc,image_auroc_defined_categories,pixel_auroc,pixel_auroc_defined_categories,aupro_0_3,aupro_0_3_defined_categories
+synthetic,coverage,4096,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,coverage,8192,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,fixed,4096,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,fixed,8192,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,joint,4096,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,joint,8192,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,raw,4096,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,raw,8192,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,reconstruction,4096,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,reconstruction,8192,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,variance,4096,1,low_rank_demo,True,0.9947916666666666,1,0.9998319892473119,1,0.9994399641577062,1
+synthetic,variance,8192,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,whitened_joint,4096,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1
+synthetic,whitened_joint,8192,1,low_rank_demo,True,1.0,1,1.0,1,1.0,1

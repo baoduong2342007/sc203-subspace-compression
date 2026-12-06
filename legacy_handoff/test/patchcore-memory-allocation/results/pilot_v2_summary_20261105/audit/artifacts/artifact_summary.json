@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "files_checked": 306,
+  "script_sha256": "9750df77fe4b51f4ee2795800187faff9eff9f9131a823b3e6a33a264bece931",
+  "checks": [
+    "recorded hash",
+    "byte ceiling",
+    "reloaded N/D",
+    "roundtrip byte count",
+    "maximal N within pool"
+  ]
+}

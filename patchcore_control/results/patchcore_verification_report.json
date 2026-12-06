@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "repo1_patchcore_memory_allocation": {
+    "status": "PASS",
+    "runs_verified": 9,
+    "pretest_hashes_verified": 18,
+    "metric_hashes_verified": 18,
+    "manifest_sha256_matches": {
+      "bottle": "19d5b0b09cf57571c2eba193629e05758681cc600fb9097531fae1fbc0bc0e90",
+      "carpet": "c65b6e64eced8e3886357d27eb451f62d96a9debf8ff40fc7642846c89340fa3",
+      "hazelnut": "ef62b179cc27bc1c76e79f0984bac83613d2550b9e97e5f38a7075da62f7978c"
+    },
+    "reproduced_reports": [
+      "paired_macro_summary.json",
+      "paired_category_summary.json",
+      "oracle_gaps.json",
+      "alpha_macro_summary.json"
+    ]
+  },
+  "repo2_patchcore_hybrid_agreement": {
+    "status": "PASS",
+    "configurations_verified": 271,
+    "quality_rows_checked": 10553,
+    "max_aggregation_diff": 1.1102230246251565e-16,
+    "manifest_sha256_verified_categories": 15,
+    "release_manifest_banks": 15,
+    "release_manifest_encoders": 2,
+    "inference_verification_categories": 15,
+    "codec_and_scoring_parity": {
+      "budget_bytes": 4096,
+      "signed_int4_raw_bytes": 4092,
+      "unsigned_int4_raw_bytes": 4085,
+      "transcoded_bytes": {
+        "deflate-planes3": 3114,
+        "lzma-planes3": 3133
+      },
+      "lossless_bit_exact": true,
+      "scoring_max_abs_diff": 0.0
+    }
+  },
+  "control_benchmark_rows": 36,
+  "input_checksums": {
+    "all_configurations_csv": "35534a1582a2712e4fd343be83144ea64b45fce4c8ae583820e191411b06493f",
+    "all_quality_csv": "d1df13a8755ec65a70e18d85b753fb09446aacef5f9299d264059caaa1097085",
+    "models_manifest_json": "fdf036d943f0b2cd1626761ecea70542ba72bd19061fd0fc26f3154c8048bf00",
+    "stage1_h1_h2_csv": "1803887e43046c77e3b459ddf6b1f0bfd4d286dfd8fc31dc04fe3dbcb5b08ca6",
+    "stage1_h4_codecs_csv": "6cec49a298087c711d9e07b0ffe373c8a88f1e370f4c426b65a148ac2aa24161",
+    "stage3_s14_csv": "688585f7c759d7b50129144218f1a38a345eb467c120571a6f1450b8b58003bf"
+  },
+  "output_checksums": {
+    "pilot_v2_allocation_repro_csv": "df01fa69eb807fd1c2a11a29ddc18daeb1bdcd17ccc6b4ce07a14843eded20ad",
+    "patchcore_vs_sc203_mvtec15_csv": "eec7a348a09f3f13c197ddb767ff52f9c083676d107d55287e3ef0b53067fd59"
+  }
+}

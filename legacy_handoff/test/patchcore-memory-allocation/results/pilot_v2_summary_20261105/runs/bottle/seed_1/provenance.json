@@ -1,0 +1,33 @@
+{
+  "build_sha256": "0fb7721ad5582514e2d62b6920aab9daf8cd753111ae9a91401145e2af6d4a60",
+  "calibration_sha256": "0c9527c86eb4a1e6017a37ea9cecf256d0b776cba02af47aad4db212a31c7eb3",
+  "metadata": {
+    "benchmark_eligible_weights": true,
+    "category": "bottle",
+    "dataset": "mvtec_ad",
+    "extractor": {
+      "backbone": "resnet18",
+      "center_crop": 224,
+      "extractor_version": 1,
+      "fusion": "bilinear-layer3-to-layer2-then-concat",
+      "layers": [
+        "layer2",
+        "layer3"
+      ],
+      "local_pool": "avg3-stride1-pad1",
+      "normalization": "ImageNet mean/std",
+      "random_weight_seed": null,
+      "resize_short_edge": 256,
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "weights": "IMAGENET1K_V1"
+    },
+    "feature_signature": "c82537630dc2105a70b044034810a2f75a90b19f04959fc6c5bed250a171aa07",
+    "manifest_sha256": "19d5b0b09cf57571c2eba193629e05758681cc600fb9097531fae1fbc0bc0e90",
+    "synthetic": false
+  },
+  "candidate_manifest_sha256_before_test": "89736c71d6c63a1ac197cc22ea8e026d64c8966e09ce52ca50e06560d65c7f85",
+  "selection_sha256_before_test": "bdf05ce2cbbc46147081d91c0cf4e62a8c510f3d822398353c71a50d87624a19",
+  "test_opened_after_selection": true,
+  "test_sha256": "30f4f586633e781c02e55ed12d9aded68349dae569de84760ae980c028c2cbdd"
+}

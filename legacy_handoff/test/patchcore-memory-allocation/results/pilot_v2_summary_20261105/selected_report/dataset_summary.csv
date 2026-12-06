@@ -1,0 +1,15 @@
+dataset,method,budget_bytes,category_count,categories,seed_sets_match,image_auroc,image_auroc_defined_categories,pixel_auroc,pixel_auroc_defined_categories,aupro_0_3,aupro_0_3_defined_categories
+mvtec_ad,coverage,262144,3,"bottle,carpet,hazelnut",True,0.9528905831995714,3,0.9661707547224315,3,0.8767854443827557,3
+mvtec_ad,coverage,524288,3,"bottle,carpet,hazelnut",True,0.9518504646969062,3,0.966607167448798,3,0.877722475835521,3
+mvtec_ad,fixed,262144,3,"bottle,carpet,hazelnut",True,0.9890592116996607,3,0.9780100149390565,3,0.918132269960659,3
+mvtec_ad,fixed,524288,3,"bottle,carpet,hazelnut",True,0.991304619225967,3,0.9805920408890993,3,0.9238124076830764,3
+mvtec_ad,joint,262144,3,"bottle,carpet,hazelnut",True,0.9715016943106826,3,0.9734838681112324,3,0.9012487383519661,3
+mvtec_ad,joint,524288,3,"bottle,carpet,hazelnut",True,0.9708275370073118,3,0.9755422967652856,3,0.9047569937447061,3
+mvtec_ad,raw,262144,3,"bottle,carpet,hazelnut",True,0.9931425004458708,3,0.9782548861485664,3,0.9150795796691774,3
+mvtec_ad,raw,524288,3,"bottle,carpet,hazelnut",True,0.9935892634207238,3,0.98010567954333,3,0.9235003202702625,3
+mvtec_ad,reconstruction,262144,3,"bottle,carpet,hazelnut",True,0.9821893268335212,3,0.970391075290471,3,0.8962157189827719,3
+mvtec_ad,reconstruction,524288,3,"bottle,carpet,hazelnut",True,0.9915658997681466,3,0.9805623699099472,3,0.9241835148738851,3
+mvtec_ad,variance,262144,3,"bottle,carpet,hazelnut",True,0.981186017478152,3,0.971346954197179,3,0.9007229291629851,3
+mvtec_ad,variance,524288,3,"bottle,carpet,hazelnut",True,0.9913786338505437,3,0.9793403184547528,3,0.922179075994253,3
+mvtec_ad,whitened_joint,262144,3,"bottle,carpet,hazelnut",True,0.9076949448110492,3,0.9569285562362406,3,0.8491755237973132,3
+mvtec_ad,whitened_joint,524288,3,"bottle,carpet,hazelnut",True,0.9273219487545324,3,0.964310703383039,3,0.8733431179465011,3

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research starter, cite this software and the original methods independently."
+type: software
+title: "PatchCore Memory Allocation"
+version: 0.1.0
+date-released: 2026-11-03
+authors:
+  - name: "Minh, Duong, Bao and Huy research team"
+abstract: "A research starter for normal-only selection of PatchCore-style descriptor count and dimension under an exact serialized storage ceiling. No benchmark improvement is claimed."
+license: MIT
