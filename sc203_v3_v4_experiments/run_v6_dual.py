@@ -48,11 +48,9 @@ from exp_codecs_and_v4 import (
     quantize_int4_gptq,
 )
 
+from exp_paths import ENC_V2_PATH, ENC_V3_PATH, MVTEC_RAW, VISA_RAW, locked_manifest
+
 ROOT = Path(__file__).resolve().parent
-MVTEC_RAW = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\cg-mix-experiment\data\mvtec_ad")
-VISA_RAW = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\sota-competitors-benchmark\data\visa")
-ENC_V2_PATH = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\patchcore-hybrid-agreement\models\encoders-subspace\dinov2-base-reg4-block10-fp16.safetensors")
-ENC_V3_PATH = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\patchcore-hybrid-agreement\models\encoders-subspace\dinov3-base-block12-fp16.safetensors")
 
 HARD8 = [
     ("mvtec_ad", "transistor"),
@@ -309,7 +307,7 @@ def run_category_v6(
         return json.loads(ckpt_json.read_text(encoding="utf-8"))
 
     raw_root = MVTEC_RAW if dataset == "mvtec_ad" else VISA_RAW
-    manifest_path = ROOT / "manifests" / dataset / f"{category}.json"
+    manifest_path = locked_manifest(dataset, category)
     pp = DATASET_SOURCES[dataset]["preprocessing"]
     split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224), preprocessing=pp)
     build_paths = split["splits"]["build"]["paths"]

@@ -35,7 +35,7 @@ for name, bk, cw, cdims, ncent, upos, ugh, ghks in configs:
         cal_v2_d=(gdc if ugh else None), cal_v2_e=(gdc if ugh else None), cal_v3_d=(gdc if ugh else None),
         scale_weights=(0.18, 0.30, 0.36, 0.48), alloc_weights=(0.18, 0.30, 0.37, 0.15), ctx_weights=cw,
         tail_div_per_scale=(2.5, 2.5, 2.5, 2.5), ctx_dims=cdims, n_centers=ncent,
-        use_pos_head=upos, use_ghead=ugh, gh_ks=ghks, budget_bytes=bk * 1024, device=dev,
+        use_pos_head=upos, use_ghead=ugh, gh_ks=ghks, cnn_gate_t=1.6, cnn_gate_s=0.40, budget_bytes=bk * 1024, device=dev,
     )
     ld = load_v11_bank(enc["payload"], dev, true_bases=enc["true_bases"], compute_diagnostics=True)
     rdef = any(d["rank_deficient"] for d in ld["diagnostics"])

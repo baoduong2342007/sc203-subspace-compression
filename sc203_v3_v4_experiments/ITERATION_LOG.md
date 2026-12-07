@@ -264,9 +264,9 @@ Nguồn kiểm chứng: `outputs_v14_final_dev27/macro_summary.csv`, `outputs_v1
 
 | Cấu hình (`SC3B` raw uncompressed) | Max KiB | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev-27 AUPRO@5** | **SmallPRO@5** | **Pixel AP** | **I-AUROC** |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `top_fp16_full` (uncompressed FP16) | ~1–2 MiB | 81.84% | 86.31% | 84.07% | — | — | — |
+| `top_fp16_full` (uncompressed FP16) | ~1–2 MiB | 81.83% | 86.31% | 84.07% | — | — | — |
 | `V4_b59_int8_256k` | 255.55 | 82.663% | 87.208% | 84.935% | 84.190% | 56.976% | 97.802% |
-| `V6_dual_l2_w25_256k` | 255.7 | 82.67% | 87.30% | 84.984% | — | 60.471% | 97.717% |
+| `V6_dual_l2_w25_256k` | 252.39 | 82.63% | 87.34% | 84.984% | — | 60.471% | 97.717% |
 | `V7_dual_v3b59_896_w45_256k` (vô địch cũ) | 255.41 | 84.199% | 88.168% | 86.183% | 84.923% | 61.108% | 97.926% |
 | `V14_final_singlepass_256k` (single-pass) | 254.71 | 86.128% | 88.403% | 87.265% | 85.728% | 64.084% | 98.718% |
 | `V14_final_autohflip_256k` (`w=0.48, t=1.6`) | 254.71 | 86.159% | 88.403% | 87.281% | 85.741% | **64.121%** | 98.728% |
@@ -280,6 +280,6 @@ Nguồn kiểm chứng: `outputs_v14_final_dev27/macro_summary.csv`, `outputs_v1
   - `V14_autohflip_256k` vs `V4_b59_256k`: **`+2.346 pp`** `95% CI [+2.077, +2.619]`
   - `V14_autohflip_256k` vs `top_fp16_full`: **`+3.204 pp`** `95% CI [+2.867, +3.547]`
   - `V14_autohflip_256k` vs `B0_int8_256k`: **`+3.336 pp`** `95% CI [+2.989, +3.686]`
-  - `V14_autohflip_256k` vs `V14_singlepass_256k`: **`+0.015 pp`** `95% CI [+0.0005, +0.0307]` (có ý nghĩa thống kê `> 0`)
-  - `V14_w55_256k` vs `V14_autohflip_256k`: **`+0.032 pp`** `95% CI [+0.023, +0.040]` (có ý nghĩa thống kê `> 0` trên cả MVTec và VisA!)
+  - `V14_autohflip_256k` vs `V14_singlepass_256k`: **`+0.015 pp`** `95% CI [+0.0005, +0.0307]` (CI > 0 nhưng EQUIV theo biên ±0.5 pp)
+  - `V14_w55_256k` vs `V14_autohflip_256k`: **`+0.032 pp`** `95% CI [+0.023, +0.040]` (CI > 0 nhưng EQUIV theo biên ±0.5 pp)
 - **Báo cáo tổng kết đầy đủ:** `RESULTS_FINAL_OPTIMIZED.md`.

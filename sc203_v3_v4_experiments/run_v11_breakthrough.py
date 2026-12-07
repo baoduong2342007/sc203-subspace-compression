@@ -76,8 +76,9 @@ from run_v10_breakthrough import (
     smooth_tokens_3x3,
 )
 
+from exp_paths import ENC_WRN50_PATH, locked_manifest
+
 ROOT = Path(__file__).resolve().parent
-ENC_WRN50_PATH = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\patchcore-hybrid-agreement\models\encoders\wide-resnet50-layer1-layer2-fp16.safetensors")
 
 
 class WRN50Layer12(torch.nn.Module):
@@ -746,7 +747,7 @@ def run_category_v11(
         return json.loads(ckpt_json.read_text(encoding="utf-8"))
 
     raw_root = MVTEC_RAW if dataset == "mvtec_ad" else VISA_RAW
-    manifest_path = ROOT / "manifests" / dataset / f"{category}.json"
+    manifest_path = locked_manifest(dataset, category)
     pp = DATASET_SOURCES[dataset]["preprocessing"]
     split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224), preprocessing=pp)
     build_paths = split["splits"]["build"]["paths"]

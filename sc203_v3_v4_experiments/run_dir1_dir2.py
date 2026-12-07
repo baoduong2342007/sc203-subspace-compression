@@ -40,10 +40,9 @@ from exp_codecs_and_v4 import (
     score_v4_raw_maps,
 )
 
+from exp_paths import ENC_V2_PATH as ENCODER_PATH, MVTEC_RAW, VISA_RAW, locked_manifest
+
 ROOT = Path(__file__).resolve().parent
-MVTEC_RAW = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\cg-mix-experiment\data\mvtec_ad")
-VISA_RAW = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\sota-competitors-benchmark\data\visa")
-ENCODER_PATH = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\patchcore-hybrid-agreement\models\encoders-subspace\dinov2-base-reg4-block10-fp16.safetensors")
 REF_STAGE1_H12 = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\newwest result\03_results\stage1_dev_h1_h2_h4\stage1_h1_h2.csv")
 REF_STAGE1_H4 = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\newwest result\03_results\stage1_dev_h1_h2_h4\stage1_h4_codecs.csv")
 
@@ -164,7 +163,7 @@ def process_category(
         return json.loads(ckpt_json.read_text(encoding="utf-8"))
 
     raw_root = MVTEC_RAW if dataset == "mvtec_ad" else VISA_RAW
-    manifest_path = ROOT / "manifests" / dataset / f"{category}.json"
+    manifest_path = locked_manifest(dataset, category)
     pp = DATASET_SOURCES[dataset]["preprocessing"]
     split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224), preprocessing=pp)
     build_paths = split["splits"]["build"]["paths"]
@@ -472,7 +471,7 @@ def run_bootstrap_contrasts(out_dir: Path, categories: list[tuple[str, str]]) ->
 
 def benchmark_load_latency(device: torch.device) -> dict:
     """Measure isolated B0 vs B1 load latency (100 trials after 10 warmup) on bottle spectra."""
-    split = load_locked_manifest_split(ROOT / "manifests" / "mvtec_ad" / "bottle.json", MVTEC_RAW, mask_size=(224, 224), preprocessing="center-crop")
+    split = load_locked_manifest_split(locked_manifest("mvtec_ad", "bottle"), MVTEC_RAW, mask_size=(224, 224), preprocessing="center-crop")
     enc_model = load_offline_dinov2_b14(ENCODER_PATH, device)
     feats = extract_single_pass_features(split["splits"]["build"]["paths"][:32], enc_model, device, "center-crop", batch_size=4, include_v1_v2=False)
     sp0 = fit_pca_spectrum(feats["sub_392"], device=device)

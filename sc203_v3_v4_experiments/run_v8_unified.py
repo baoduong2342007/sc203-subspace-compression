@@ -59,6 +59,8 @@ from run_v7_breakthrough import (
     _compute_whiten_weights,
 )
 
+from exp_paths import locked_manifest
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -757,7 +759,7 @@ def run_category_v8(
         return json.loads(ckpt_json.read_text(encoding="utf-8"))
 
     raw_root = MVTEC_RAW if dataset == "mvtec_ad" else VISA_RAW
-    manifest_path = ROOT / "manifests" / dataset / f"{category}.json"
+    manifest_path = locked_manifest(dataset, category)
     pp = DATASET_SOURCES[dataset]["preprocessing"]
     split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224), preprocessing=pp)
     build_paths = split["splits"]["build"]["paths"]
