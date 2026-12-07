@@ -1,0 +1,228 @@
+{
+  "pilot_categories": [
+    [
+      "mvtec_ad",
+      "bottle"
+    ],
+    [
+      "visa",
+      "candle"
+    ]
+  ],
+  "runtime_fingerprint": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_tier": "L4",
+    "compute_capability": "sm_89",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "sdp_backends": {
+      "flash_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true,
+      "math_sdp_enabled": true
+    },
+    "fingerprint_sha256": "a7cf9430c0a48ffdd29d89662af1600bbb2af158bcd999fdf75bfec2ca8bf0a4"
+  },
+  "same_spectra_c0_parity": "verified_bit_exact",
+  "status": "passed",
+  "passed": true,
+  "parity": {
+    "checked": true,
+    "mode": "exact_same_gpu",
+    "gpu_name": "NVIDIA L4",
+    "gpu_tier": "L4",
+    "status": "passed",
+    "h4_csv": "/content/drive/MyDrive/SC203_FINAL_MODEL/03_results/stage1_dev_h1_h2_h4/stage1_h4_codecs.csv",
+    "h12_csv": "/content/drive/MyDrive/SC203_FINAL_MODEL/03_results/stage1_dev_h1_h2_h4/stage1_h1_h2.csv",
+    "expected_pairs": 14,
+    "n_pairs": 14,
+    "missing_refs": 0,
+    "duplicate_pairs": 0,
+    "non_finite_values": 0,
+    "byte_mismatches": 0,
+    "unexplained_byte_mismatches": 0,
+    "fixed_budget_col_mismatches": 0,
+    "full_rank_max_abs_dk_top": 0,
+    "max_aupro_diff_pp": 0.0,
+    "max_group_mean_abs_aupro_diff_pp": 0.0,
+    "mean_abs_aupro_diff_by_tag_pp": {
+      "B0_128k": 0.0,
+      "B0_64k": 0.0,
+      "B0_full": 0.0,
+      "C0_128k": 0.0,
+      "C0_64k": 0.0,
+      "C0_full": 0.0,
+      "top_fp16_full": 0.0
+    },
+    "outliers_vs_l4_exact": [],
+    "passed": true
+  },
+  "s2_vs_c1_post_qr_energy": {
+    "cells": [
+      {
+        "dataset": "mvtec_ad",
+        "category": "bottle",
+        "budget": "full",
+        "scale": 392,
+        "rank_m_c1": 229,
+        "rank_m_s2": 229,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.642983671052611,
+        "c1_post_qr_energy": 0.9995818892652664,
+        "s2_post_qr_energy": 0.6812957078825124,
+        "delta_s2_minus_c1": -0.318286181382754
+      },
+      {
+        "dataset": "mvtec_ad",
+        "category": "bottle",
+        "budget": "full",
+        "scale": 784,
+        "rank_m_c1": 246,
+        "rank_m_s2": 246,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.5928543716957342,
+        "c1_post_qr_energy": 0.9447455805842946,
+        "s2_post_qr_energy": 0.6296682436722602,
+        "delta_s2_minus_c1": -0.31507733691203443
+      },
+      {
+        "dataset": "mvtec_ad",
+        "category": "bottle",
+        "budget": "128k",
+        "scale": 392,
+        "rank_m_c1": 164,
+        "rank_m_s2": 164,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.3844443049412746,
+        "c1_post_qr_energy": 0.6405387323730979,
+        "s2_post_qr_energy": 0.4135139853208832,
+        "delta_s2_minus_c1": -0.2270247470522147
+      },
+      {
+        "dataset": "mvtec_ad",
+        "category": "bottle",
+        "budget": "128k",
+        "scale": 784,
+        "rank_m_c1": 164,
+        "rank_m_s2": 164,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.31539323495320415,
+        "c1_post_qr_energy": 0.5453868101426307,
+        "s2_post_qr_energy": 0.3412945704378583,
+        "delta_s2_minus_c1": -0.20409223970477236
+      },
+      {
+        "dataset": "mvtec_ad",
+        "category": "bottle",
+        "budget": "64k",
+        "scale": 392,
+        "rank_m_c1": 80,
+        "rank_m_s2": 80,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.13455967042338418,
+        "c1_post_qr_energy": 0.2632382840779603,
+        "s2_post_qr_energy": 0.1501766527437246,
+        "delta_s2_minus_c1": -0.11306163133423569
+      },
+      {
+        "dataset": "mvtec_ad",
+        "category": "bottle",
+        "budget": "64k",
+        "scale": 784,
+        "rank_m_c1": 80,
+        "rank_m_s2": 80,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.11022439553692394,
+        "c1_post_qr_energy": 0.22174969506223138,
+        "s2_post_qr_energy": 0.12344714839201085,
+        "delta_s2_minus_c1": -0.09830254667022054
+      },
+      {
+        "dataset": "visa",
+        "category": "candle",
+        "budget": "full",
+        "scale": 392,
+        "rank_m_c1": 225,
+        "rank_m_s2": 225,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.658247653464888,
+        "c1_post_qr_energy": 1.0137137286114926,
+        "s2_post_qr_energy": 0.6967043586779275,
+        "delta_s2_minus_c1": -0.3170093699335651
+      },
+      {
+        "dataset": "visa",
+        "category": "candle",
+        "budget": "full",
+        "scale": 784,
+        "rank_m_c1": 261,
+        "rank_m_s2": 261,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.6061241219590884,
+        "c1_post_qr_energy": 0.982150961052122,
+        "s2_post_qr_energy": 0.6424207252436962,
+        "delta_s2_minus_c1": -0.33973023580842576
+      },
+      {
+        "dataset": "visa",
+        "category": "candle",
+        "budget": "128k",
+        "scale": 392,
+        "rank_m_c1": 164,
+        "rank_m_s2": 164,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.40614640301255334,
+        "c1_post_qr_energy": 0.6693362336042147,
+        "s2_post_qr_energy": 0.4356760428452173,
+        "delta_s2_minus_c1": -0.23366019075899735
+      },
+      {
+        "dataset": "visa",
+        "category": "candle",
+        "budget": "128k",
+        "scale": 784,
+        "rank_m_c1": 164,
+        "rank_m_s2": 164,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.2929141109378204,
+        "c1_post_qr_energy": 0.524840258029958,
+        "s2_post_qr_energy": 0.3171457405219274,
+        "delta_s2_minus_c1": -0.20769451750803064
+      },
+      {
+        "dataset": "visa",
+        "category": "candle",
+        "budget": "64k",
+        "scale": 392,
+        "rank_m_c1": 80,
+        "rank_m_s2": 80,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.14297608280188215,
+        "c1_post_qr_energy": 0.26570976517326256,
+        "s2_post_qr_energy": 0.15803017431901106,
+        "delta_s2_minus_c1": -0.1076795908542515
+      },
+      {
+        "dataset": "visa",
+        "category": "candle",
+        "budget": "64k",
+        "scale": 784,
+        "rank_m_c1": 80,
+        "rank_m_s2": 80,
+        "rank_matched": true,
+        "true_basis_build_energy": 0.10265495646092343,
+        "c1_post_qr_energy": 0.20971909463992883,
+        "s2_post_qr_energy": 0.11493502138820949,
+        "delta_s2_minus_c1": -0.09478407325171934
+      }
+    ],
+    "n_cells_64k": 4,
+    "n_reduced_64k": 4,
+    "mean_delta_s2_minus_c1_64k": -0.10345696052760676,
+    "max_delta_s2_minus_c1_64k": -0.09478407325171934,
+    "energy_reduced_64k": true
+  },
+  "energy_override_reason": null,
+  "resume_verified": true,
+  "failures": [],
+  "pilot_summary_sha256": "3b2079d1b4148a86c6e2d77620f1aee3c0e6d2179a9aee1047706a027b1804ed"
+}

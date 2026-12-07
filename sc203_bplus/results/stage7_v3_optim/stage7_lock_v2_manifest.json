@@ -1,0 +1,217 @@
+{
+  "frozen_at_utc": "2026-12-07T08:01:24.212919+00:00",
+  "protocol_version": "sc203-stage7-v3.1-2026-12",
+  "status": "promoted_S2",
+  "selected_v3_arm": "S2",
+  "bplus_arm": "B0",
+  "runtime_fingerprint": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_tier": "L4",
+    "compute_capability": "sm_89",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "sdp_backends": {
+      "flash_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true,
+      "math_sdp_enabled": true
+    },
+    "fingerprint_sha256": "a7cf9430c0a48ffdd29d89662af1600bbb2af158bcd999fdf75bfec2ca8bf0a4"
+  },
+  "locked_encoder_spec": {
+    "arm": "S2",
+    "sc3b_codec_header": "int4_dct",
+    "s1_alphas": null,
+    "s2_gamma": 0.01,
+    "s2_actorder": true,
+    "s2_blocksize": 1,
+    "use_qr": true
+  },
+  "decision_summary": {
+    "protocol_version": "sc203-stage7-v3.1-2026-12",
+    "status": "promoted_S2",
+    "selected_arm": "S2",
+    "bplus_locked_arm": "B0",
+    "reason": "Only S2 passed all V3.1 promotion gates.",
+    "s2_minus_s1_64k_obs_pp": 0.2706978006234806,
+    "s2_minus_s1_64k_boot": {
+      "boot_mean_pp": 0.2720613574277609,
+      "ci95_low_pp": 0.1553253934211549,
+      "ci95_high_pp": 0.39409220465505485
+    },
+    "candidates": {
+      "S1": {
+        "passed_all_gates": false,
+        "gates": {
+          "delta_64k_vs_c0_ge_030": false,
+          "bonf975_low_64k_vs_c0_gt_0": true,
+          "mvtec_64k_vs_c0_ge_neg020": true,
+          "visa_64k_vs_c0_ge_neg020": true,
+          "delta_128k_vs_c0_ge_neg010": true,
+          "full_vs_c0_ci95_low_ge_neg010": true,
+          "full_vs_fp16_obs_ge_neg050": true,
+          "sp5_q25_drop_64k_le_030": true,
+          "pixel_ap_drop_64k_le_030": true,
+          "min_sigma_min_W_ge_050": true,
+          "no_rank_deficiency": true,
+          "all_finite": true,
+          "zero_byte_overhead_all": true,
+          "all_under_cap": true
+        },
+        "metrics": {
+          "obs_aupro_64k_dev": 82.90067080608225,
+          "c0_aupro_64k_dev": 82.68947843506209,
+          "delta_64k_vs_c0_pp": 0.21119237102016086,
+          "bonf975_ci_64k_vs_c0_pp": [
+            0.02669289162380608,
+            0.40808441024266867
+          ],
+          "mvtec_delta_64k_vs_c0_pp": -0.06447565139967537,
+          "visa_delta_64k_vs_c0_pp": 0.4868603934400255,
+          "delta_128k_vs_c0_pp": 0.09382118106763926,
+          "full_vs_c0_ci95_pp": [
+            0.11665072167612273,
+            0.26591029000841515
+          ],
+          "full_vs_fp16_obs_pp": -0.21532472108523848,
+          "full_vs_fp16_ci95_pp": [
+            -0.288917411917727,
+            -0.1571424643606356
+          ],
+          "full_vs_fp16_equivalent_label": true,
+          "sp5_q25_drop_64k_pp": -0.4722090862882169,
+          "pixel_ap_drop_64k_pp": -0.35752523705911443,
+          "min_sigma_min_W": 0.9006397139072793
+        }
+      },
+      "S2": {
+        "passed_all_gates": true,
+        "gates": {
+          "delta_64k_vs_c0_ge_030": true,
+          "bonf975_low_64k_vs_c0_gt_0": true,
+          "mvtec_64k_vs_c0_ge_neg020": true,
+          "visa_64k_vs_c0_ge_neg020": true,
+          "delta_128k_vs_c0_ge_neg010": true,
+          "full_vs_c0_ci95_low_ge_neg010": true,
+          "full_vs_fp16_obs_ge_neg050": true,
+          "sp5_q25_drop_64k_le_030": true,
+          "pixel_ap_drop_64k_le_030": true,
+          "min_sigma_min_W_ge_050": true,
+          "no_rank_deficiency": true,
+          "all_finite": true,
+          "zero_byte_overhead_all": true,
+          "all_under_cap": true
+        },
+        "metrics": {
+          "obs_aupro_64k_dev": 83.17136860670573,
+          "c0_aupro_64k_dev": 82.68947843506209,
+          "delta_64k_vs_c0_pp": 0.48189017164364145,
+          "bonf975_ci_64k_vs_c0_pp": [
+            0.2995166984383035,
+            0.6801328786927852
+          ],
+          "mvtec_delta_64k_vs_c0_pp": 0.08044002942320105,
+          "visa_delta_64k_vs_c0_pp": 0.8833403138640961,
+          "delta_128k_vs_c0_pp": 0.2770032040299242,
+          "full_vs_c0_ci95_pp": [
+            0.2422211645382442,
+            0.4091779905657462
+          ],
+          "full_vs_fp16_obs_pp": -0.0873935585220238,
+          "full_vs_fp16_ci95_pp": [
+            -0.1189028482088699,
+            -0.05596378762099619
+          ],
+          "full_vs_fp16_equivalent_label": true,
+          "sp5_q25_drop_64k_pp": -0.7280826055493463,
+          "pixel_ap_drop_64k_pp": -0.49671680272184204,
+          "min_sigma_min_W": 0.8044953438164868
+        }
+      }
+    },
+    "c1_simplification": {
+      "ci95_within_050pp_all_budgets": true,
+      "sp5_q25_drops_by_budget_pp": {
+        "full": -0.06193554095587217,
+        "128k": 0.19075598269196803,
+        "64k": -0.044069304698837186
+      },
+      "pixel_ap_drops_by_budget_pp": {
+        "full": 0.19912614288517716,
+        "128k": -0.019621998394384832,
+        "64k": -0.01377993170012104
+      },
+      "sp5_q25_drop_64k_le_030": true,
+      "pixel_ap_drop_64k_le_030": true,
+      "sp5_q25_drop_all_budgets_le_030": true,
+      "pixel_ap_drop_all_budgets_le_030": true,
+      "encode_p50_speedup_pct": 16.791349991605674,
+      "encode_p50_speedup_ge_10pct": true,
+      "passed_simplification": true
+    }
+  },
+  "stage1_parity": {
+    "same_spectra_c0_parity": "verified_bit_exact",
+    "stage1_csv_comparison": {
+      "checked": true,
+      "mode": "exact_same_gpu",
+      "gpu_name": "NVIDIA L4",
+      "gpu_tier": "L4",
+      "status": "passed",
+      "h4_csv": "/content/drive/MyDrive/SC203_FINAL_MODEL/03_results/stage1_dev_h1_h2_h4/stage1_h4_codecs.csv",
+      "h12_csv": "/content/drive/MyDrive/SC203_FINAL_MODEL/03_results/stage1_dev_h1_h2_h4/stage1_h1_h2.csv",
+      "expected_pairs": 189,
+      "n_pairs": 189,
+      "missing_refs": 0,
+      "duplicate_pairs": 0,
+      "non_finite_values": 0,
+      "byte_mismatches": 0,
+      "unexplained_byte_mismatches": 0,
+      "fixed_budget_col_mismatches": 0,
+      "full_rank_max_abs_dk_top": 0,
+      "max_aupro_diff_pp": 0.0,
+      "max_group_mean_abs_aupro_diff_pp": 0.0,
+      "mean_abs_aupro_diff_by_tag_pp": {
+        "B0_128k": 0.0,
+        "B0_64k": 0.0,
+        "B0_full": 0.0,
+        "C0_128k": 0.0,
+        "C0_64k": 0.0,
+        "C0_full": 0.0,
+        "top_fp16_full": 0.0
+      },
+      "outliers_vs_l4_exact": [],
+      "passed": true
+    }
+  },
+  "pilot_gate": {
+    "pilot_summary_found": true,
+    "status": "passed",
+    "pilot_summary_sha256": "3b2079d1b4148a86c6e2d77620f1aee3c0e6d2179a9aee1047706a027b1804ed",
+    "override_reason": null
+  },
+  "stage4_core_verification": {
+    "lock_manifest_path": "/content/drive/MyDrive/SC203_FINAL_MODEL/03_results/stage4_blind_eval/stage4_lock_manifest.json",
+    "lock_manifest_file_sha256": "57c27b71b6e8100f722928c16c2a76b7089a7765a4991646788e98b91546b7ac",
+    "lock_manifest_declared_sha256": "293cae01031c4c40bc284951035f22310aac5dbedfb435a093f5e2c17c74a398",
+    "n_core_files_verified": 12,
+    "n_stage4_invariant_matched": 7,
+    "n_post_5e811ba_matched": 5,
+    "core_hashes": {
+      "__init__.py": "50735b6416fef0a57fffc76301c15904ab77a09ba030dab358e7c5d9e3344a87",
+      "ablation_heads.py": "d1b14f28290ef3a414aac9768f91631816eff43a1298af6eef8a89fbc1fb4f62",
+      "checkpointing.py": "ccb9e61ada13d34b47ea907d68818ef945bc4ac13cdfb954a4e2acbb0c314425",
+      "datasets_extra.py": "10086a275d207456d27e040b5aaf988cb589a1ab196958bb4f93f924ba5c66ba",
+      "features.py": "ef78573275d58369ee9efff8c26208b9186c5981f45f44da333306898fbb7ea9",
+      "metrics.py": "e22b048c2524bc3efc86bd16bafed5bcab1c6a9a0eac97efd149b93fdb7660dd",
+      "runners/__init__.py": "1ab15cf9b3ebb74002e88127c05e9608274fdcdf460b7b7a38805044cd6b1df3",
+      "runners/stage0_setup.py": "48cd859687789af776eed3fe3ce74ce9d3c593f307eda690171d6d3f5cf05b29",
+      "runners/stage1_stage2_dev.py": "78487e4ab808932620148f8eccdd8e0fc796a1ff30056c063f22c1bd4bdf5deb",
+      "runners/stage2_reaudit_and_b59.py": "047dd44fae6bf78c793a62ab444e3ff371f4395b1c44f8386c39cdcf572824c8",
+      "runners/stage3_stage4_blind.py": "cfa5c065e32a9783d311966be2b158fd58c8397c9a315b09c5b32f5766c26169",
+      "subspace_codec.py": "a1ee54759df039121e6d0fd828d5d64ffb19331c796d18bfec309d65d0b7b761"
+    },
+    "all_matched": true
+  },
+  "stage7_runner_sha256": "4abbeee87ad112693fb4a8158e85a0fa0ab6b6719e8b06428db84be50df9939e",
+  "manifest_sha256": "2245729ee2a5370d88f9d8d5dd1b5fa98a7ba6f5e42e0984c8a91ddf1de68526"
+}

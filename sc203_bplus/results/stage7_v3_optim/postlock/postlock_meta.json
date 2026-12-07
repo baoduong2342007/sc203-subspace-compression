@@ -1,0 +1,13 @@
+{
+  "evaluation_tag": "POST_LOCK_RE_EVALUATION_NOT_BLIND",
+  "manifest_sha256": "2245729ee2a5370d88f9d8d5dd1b5fa98a7ba6f5e42e0984c8a91ddf1de68526",
+  "selected_arm": "S2",
+  "mpdd_locked_manifest_sha256": {
+    "bracket_black": "64e68428606ab22d55c05244cd76e578957dd3005cf1b3ca5769ebbe8fb2878f",
+    "bracket_brown": "18ac0b8253496f4195250224d79afe5a0ac1c5ee671d73a404c072ff6677117c",
+    "bracket_white": "561d34cf41898a298d4ca79cb3bee4205e247a3caf425777530a637d20139564",
+    "connector": "8b7bf8eedf07a0d72e5d382a141cd3a68c56af344fc9f196bc6606fd238ac097",
+    "metal_plate": "3068462f0084d0e5337db233bc67089e3087d00c54b4ea0b5e736eb0a8999b3d",
+    "tubes": "c626eb9283c1be193fe88d59d3ec316bbeb058a6117dc50c09875876c7805c86"
+  }
+}

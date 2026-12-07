@@ -1,0 +1,54 @@
+{
+  "checked_at_utc": "2026-12-07T07:27:47.210071+00:00",
+  "protocol_version": "sc203-stage7-v3.1-2026-12",
+  "stage7_out_dir": "/content/drive/MyDrive/SC203_FINAL_MODEL/09_stage7_v3_optim",
+  "python_version": "3.13.16",
+  "numpy_version": "2.4.6",
+  "scipy_version": "1.16.3",
+  "torch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA L4",
+  "runtime_fingerprint": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_tier": "L4",
+    "compute_capability": "sm_89",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "sdp_backends": {
+      "flash_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true,
+      "math_sdp_enabled": true
+    },
+    "fingerprint_sha256": "a7cf9430c0a48ffdd29d89662af1600bbb2af158bcd999fdf75bfec2ca8bf0a4"
+  },
+  "free_disk_gb_at_out": 217.036,
+  "datasets_dir_exists": true,
+  "manifests_dir_exists": true,
+  "root_seed": 20307,
+  "runner_sha256": "4abbeee87ad112693fb4a8158e85a0fa0ab6b6719e8b06428db84be50df9939e",
+  "config_hash": "b8888c52ad07b6722dd2ead2fe51d583dbc18930b5063e4c4ac25d22651a8025",
+  "stage4_core_verification": {
+    "lock_manifest_path": "/content/drive/MyDrive/SC203_FINAL_MODEL/03_results/stage4_blind_eval/stage4_lock_manifest.json",
+    "lock_manifest_file_sha256": "57c27b71b6e8100f722928c16c2a76b7089a7765a4991646788e98b91546b7ac",
+    "lock_manifest_declared_sha256": "293cae01031c4c40bc284951035f22310aac5dbedfb435a093f5e2c17c74a398",
+    "n_core_files_verified": 12,
+    "n_stage4_invariant_matched": 7,
+    "n_post_5e811ba_matched": 5,
+    "core_hashes": {
+      "__init__.py": "50735b6416fef0a57fffc76301c15904ab77a09ba030dab358e7c5d9e3344a87",
+      "ablation_heads.py": "d1b14f28290ef3a414aac9768f91631816eff43a1298af6eef8a89fbc1fb4f62",
+      "checkpointing.py": "ccb9e61ada13d34b47ea907d68818ef945bc4ac13cdfb954a4e2acbb0c314425",
+      "datasets_extra.py": "10086a275d207456d27e040b5aaf988cb589a1ab196958bb4f93f924ba5c66ba",
+      "features.py": "ef78573275d58369ee9efff8c26208b9186c5981f45f44da333306898fbb7ea9",
+      "metrics.py": "e22b048c2524bc3efc86bd16bafed5bcab1c6a9a0eac97efd149b93fdb7660dd",
+      "runners/__init__.py": "1ab15cf9b3ebb74002e88127c05e9608274fdcdf460b7b7a38805044cd6b1df3",
+      "runners/stage0_setup.py": "48cd859687789af776eed3fe3ce74ce9d3c593f307eda690171d6d3f5cf05b29",
+      "runners/stage1_stage2_dev.py": "78487e4ab808932620148f8eccdd8e0fc796a1ff30056c063f22c1bd4bdf5deb",
+      "runners/stage2_reaudit_and_b59.py": "047dd44fae6bf78c793a62ab444e3ff371f4395b1c44f8386c39cdcf572824c8",
+      "runners/stage3_stage4_blind.py": "cfa5c065e32a9783d311966be2b158fd58c8397c9a315b09c5b32f5766c26169",
+      "subspace_codec.py": "a1ee54759df039121e6d0fd828d5d64ffb19331c796d18bfec309d65d0b7b761"
+    },
+    "all_matched": true
+  }
+}

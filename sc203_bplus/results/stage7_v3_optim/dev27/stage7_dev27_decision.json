@@ -1,0 +1,123 @@
+{
+  "protocol_version": "sc203-stage7-v3.1-2026-12",
+  "status": "promoted_S2",
+  "selected_arm": "S2",
+  "bplus_locked_arm": "B0",
+  "reason": "Only S2 passed all V3.1 promotion gates.",
+  "s2_minus_s1_64k_obs_pp": 0.2706978006234806,
+  "s2_minus_s1_64k_boot": {
+    "boot_mean_pp": 0.2720613574277609,
+    "ci95_low_pp": 0.1553253934211549,
+    "ci95_high_pp": 0.39409220465505485
+  },
+  "candidates": {
+    "S1": {
+      "passed_all_gates": false,
+      "gates": {
+        "delta_64k_vs_c0_ge_030": false,
+        "bonf975_low_64k_vs_c0_gt_0": true,
+        "mvtec_64k_vs_c0_ge_neg020": true,
+        "visa_64k_vs_c0_ge_neg020": true,
+        "delta_128k_vs_c0_ge_neg010": true,
+        "full_vs_c0_ci95_low_ge_neg010": true,
+        "full_vs_fp16_obs_ge_neg050": true,
+        "sp5_q25_drop_64k_le_030": true,
+        "pixel_ap_drop_64k_le_030": true,
+        "min_sigma_min_W_ge_050": true,
+        "no_rank_deficiency": true,
+        "all_finite": true,
+        "zero_byte_overhead_all": true,
+        "all_under_cap": true
+      },
+      "metrics": {
+        "obs_aupro_64k_dev": 82.90067080608225,
+        "c0_aupro_64k_dev": 82.68947843506209,
+        "delta_64k_vs_c0_pp": 0.21119237102016086,
+        "bonf975_ci_64k_vs_c0_pp": [
+          0.02669289162380608,
+          0.40808441024266867
+        ],
+        "mvtec_delta_64k_vs_c0_pp": -0.06447565139967537,
+        "visa_delta_64k_vs_c0_pp": 0.4868603934400255,
+        "delta_128k_vs_c0_pp": 0.09382118106763926,
+        "full_vs_c0_ci95_pp": [
+          0.11665072167612273,
+          0.26591029000841515
+        ],
+        "full_vs_fp16_obs_pp": -0.21532472108523848,
+        "full_vs_fp16_ci95_pp": [
+          -0.288917411917727,
+          -0.1571424643606356
+        ],
+        "full_vs_fp16_equivalent_label": true,
+        "sp5_q25_drop_64k_pp": -0.4722090862882169,
+        "pixel_ap_drop_64k_pp": -0.35752523705911443,
+        "min_sigma_min_W": 0.9006397139072793
+      }
+    },
+    "S2": {
+      "passed_all_gates": true,
+      "gates": {
+        "delta_64k_vs_c0_ge_030": true,
+        "bonf975_low_64k_vs_c0_gt_0": true,
+        "mvtec_64k_vs_c0_ge_neg020": true,
+        "visa_64k_vs_c0_ge_neg020": true,
+        "delta_128k_vs_c0_ge_neg010": true,
+        "full_vs_c0_ci95_low_ge_neg010": true,
+        "full_vs_fp16_obs_ge_neg050": true,
+        "sp5_q25_drop_64k_le_030": true,
+        "pixel_ap_drop_64k_le_030": true,
+        "min_sigma_min_W_ge_050": true,
+        "no_rank_deficiency": true,
+        "all_finite": true,
+        "zero_byte_overhead_all": true,
+        "all_under_cap": true
+      },
+      "metrics": {
+        "obs_aupro_64k_dev": 83.17136860670573,
+        "c0_aupro_64k_dev": 82.68947843506209,
+        "delta_64k_vs_c0_pp": 0.48189017164364145,
+        "bonf975_ci_64k_vs_c0_pp": [
+          0.2995166984383035,
+          0.6801328786927852
+        ],
+        "mvtec_delta_64k_vs_c0_pp": 0.08044002942320105,
+        "visa_delta_64k_vs_c0_pp": 0.8833403138640961,
+        "delta_128k_vs_c0_pp": 0.2770032040299242,
+        "full_vs_c0_ci95_pp": [
+          0.2422211645382442,
+          0.4091779905657462
+        ],
+        "full_vs_fp16_obs_pp": -0.0873935585220238,
+        "full_vs_fp16_ci95_pp": [
+          -0.1189028482088699,
+          -0.05596378762099619
+        ],
+        "full_vs_fp16_equivalent_label": true,
+        "sp5_q25_drop_64k_pp": -0.7280826055493463,
+        "pixel_ap_drop_64k_pp": -0.49671680272184204,
+        "min_sigma_min_W": 0.8044953438164868
+      }
+    }
+  },
+  "c1_simplification": {
+    "ci95_within_050pp_all_budgets": true,
+    "sp5_q25_drops_by_budget_pp": {
+      "full": -0.06193554095587217,
+      "128k": 0.19075598269196803,
+      "64k": -0.044069304698837186
+    },
+    "pixel_ap_drops_by_budget_pp": {
+      "full": 0.19912614288517716,
+      "128k": -0.019621998394384832,
+      "64k": -0.01377993170012104
+    },
+    "sp5_q25_drop_64k_le_030": true,
+    "pixel_ap_drop_64k_le_030": true,
+    "sp5_q25_drop_all_budgets_le_030": true,
+    "pixel_ap_drop_all_budgets_le_030": true,
+    "encode_p50_speedup_pct": 16.791349991605674,
+    "encode_p50_speedup_ge_10pct": true,
+    "passed_simplification": true
+  }
+}

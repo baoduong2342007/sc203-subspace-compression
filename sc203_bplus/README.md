@@ -9,11 +9,12 @@ Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố đ�
 | Đường dẫn | Vai trò |
 | :--- | :--- |
 | `features.py`, `subspace_codec.py`, `ablation_heads.py`, `datasets_extra.py`, `metrics.py`, `checkpointing.py`, `visualization.py` | Mã nguồn lõi của pipeline `SC203 B+` và `v3 2D-DCT-INT4` (bao gồm bản vá căn chỉnh center-crop MVTec AD `5e811ba`). |
-| `runners/` | Các script điều phối thực nghiệm Stage 0 $\rightarrow$ Stage 6 (`stage0_setup.py` $\rightarrow$ `stage6_v3_geometry_ablation.py`). |
-| `tests/` | `test_sc203_bplus.py` & `test_stage6_v3_geometry.py` — 21 unit test toán học, căn chỉnh mask, lock guard và Stage 6 geometry. |
-| `notebooks/` | `SC203_Colab_Setup.ipynb`, `MVTec_AD_Fix_Rerun_Colab.ipynb`, `cell7_stage6_v3_geometry.py` (không đóng gói vào bundle code). |
+| `runners/` | Các script điều phối thực nghiệm Stage 0 $\rightarrow$ **Stage 7** (`stage0_setup.py` $\rightarrow$ `stage7_v3_optim.py`). |
+| `tests/` | `test_sc203_bplus.py`, `test_stage6_v3_geometry.py` & `test_stage7_v3_optim.py` — **40 unit test** toán học, căn chỉnh mask, lock guard, Stage 6 geometry & Stage 7 V3.1 GPTQ/protocol. |
+| `notebooks/` | `SC203_Colab_Setup.ipynb`, `MVTec_AD_Fix_Rerun_Colab.ipynb`, `SC203_Stage7_V3_1_Colab.ipynb`, `cell7_stage6_v3_geometry.py`, `cell8_stage7_v3_optim.py` (không đóng gói vào bundle code). |
 | `build_colab_bundle.py` | Script đóng gói `sc203_colab_bundle.zip` (gồm code lõi, runners, tests và 30 locked manifests từ `../legacy_handoff/test/`). |
-| `docs/` | Toàn bộ báo cáo kỹ thuật hậu bản vá `5e811ba` & Stage 6: |
+| `docs/` | Toàn bộ báo cáo kỹ thuật hậu bản vá `5e811ba`, Stage 6 & **Stage 7 (`lock_v2: S2`)**: |
+| ├── [`docs/STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md`](docs/STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md) | **Nhận xét đồng thẩm định (Antigravity × Codex) & kiểm toán độc lập Stage 7 (`lock_v2: S2`), parity `305/305`, provenance & giới hạn công bố.** |
 | ├── [`docs/BAO_CAO_DE_HIEU_SC203.md`](docs/BAO_CAO_DE_HIEU_SC203.md) | Báo cáo tóm tắt dễ hiểu (bài toán, `H1–H4`, cơ chế Stage 6, kết quả chuẩn). |
 | ├── [`docs/TONG_KET_SC203_BPLUS_FINAL.md`](docs/TONG_KET_SC203_BPLUS_FINAL.md) | Báo cáo kỹ thuật tổng hợp đầy đủ (Stage 0 $\rightarrow$ Stage 6). |
 | ├── [`docs/AUDIT_REPORT_SC203_FINAL_MODEL.md`](docs/AUDIT_REPORT_SC203_FINAL_MODEL.md) | Báo cáo kiểm toán Drive `SC203_FINAL_MODEL`, tái tính độc lập Stage 0–6 & phản biện chéo Codex. |
@@ -25,6 +26,7 @@ Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố đ�
 | `results/` | Toàn bộ kết quả CSV/JSON chính thức đồng bộ từ Google Drive: |
 | ├── [`results/MANIFEST.csv`](results/MANIFEST.csv) | Bảng danh mục SHA-256, dung lượng, trạng thái & đường dẫn Drive của 42 artifact. |
 | ├── `results/stage6_v3_geometry/` | 9 file CSV/JSON của Stage 6 (`stage6_main_table_rotation.csv`, `stage6_bootstrap_verdicts.json`, ...). |
+| ├── `results/stage7_v3_optim/` | 15 file CSV/JSON/MD của **Stage 7** (`preflight.json`, `pilot/`, `dev27/`, `stage7_lock_v2_manifest.json` + `.sha256`, `postlock/`). |
 | ├── `results/legacy_snapshots/` | 2 bản lưu lịch sử đã thay thế / bằng chứng khóa (`v1_old`, `v1_pre_blind`). |
 | └── `results/figures/` | 6 file hình `.png`/`.pdf` tải từ Drive (gitignored để giữ repo gọn nhẹ). |
 
@@ -39,4 +41,4 @@ py -m pytest -v sc203_bplus/tests
 py sc203_bplus/build_colab_bundle.py
 ```
 
-> *Lưu ý môi trường local:* Trong `test_sc203_bplus.py`, 2 test kiểm tra `build_transform` và `run_stage4_blind` import `timm`; nếu máy local chưa cài `timm`, 2 test đó báo `ModuleNotFoundError` trong khi toàn bộ **19/21** test còn lại (gồm **8/8** `test_stage6_v3_geometry.py` và **11/13** `test_sc203_bplus.py`) pass trên CPU. Đủ **21/21** test chạy xanh trong môi trường Colab có `timm`.
+> *Lưu ý môi trường local:* Trong `test_sc203_bplus.py`, 2 test kiểm tra `build_transform` và `run_stage4_blind` import `timm`; nếu máy local chưa cài `timm`, 2 test đó báo `ModuleNotFoundError` trong khi toàn bộ **38/40** test còn lại (gồm **19/19** `test_stage7_v3_optim.py`, **8/8** `test_stage6_v3_geometry.py` và **11/13** `test_sc203_bplus.py`) pass trên CPU. Đủ **40/40** test chạy xanh trong môi trường Colab có `timm`.

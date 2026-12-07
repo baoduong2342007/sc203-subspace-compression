@@ -1,0 +1,192 @@
+{
+  "mpdd__all": [
+    {
+      "dataset": "mpdd",
+      "subset": "all",
+      "contrast": "POSTLOCK_full_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 0.5893762759588451,
+      "ci95_low_pp": 0.350626115426062,
+      "ci95_high_pp": 0.8372966576231764
+    },
+    {
+      "dataset": "mpdd",
+      "subset": "all",
+      "contrast": "POSTLOCK_128k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 0.8084804351433679,
+      "ci95_low_pp": 0.5336811633621136,
+      "ci95_high_pp": 1.0941201798179858
+    },
+    {
+      "dataset": "mpdd",
+      "subset": "all",
+      "contrast": "POSTLOCK_64k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 1.4661998640301428,
+      "ci95_low_pp": 1.067812637452716,
+      "ci95_high_pp": 1.8785185845329118
+    },
+    {
+      "dataset": "mpdd",
+      "subset": "all",
+      "contrast": "POSTLOCK_full_S2_vs_top_fp16_full",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.2539482780282378,
+      "ci95_low_pp": -0.32046230597705166,
+      "ci95_high_pp": -0.19007341385436677
+    }
+  ],
+  "mvtec_loco__all": [
+    {
+      "dataset": "mvtec_loco",
+      "subset": "all",
+      "contrast": "POSTLOCK_full_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.01822181116677999,
+      "ci95_low_pp": -0.2879267422030185,
+      "ci95_high_pp": 0.26261177451641593
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "all",
+      "contrast": "POSTLOCK_128k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 0.1446124527049013,
+      "ci95_low_pp": -0.1616264503550672,
+      "ci95_high_pp": 0.4393797539739088
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "all",
+      "contrast": "POSTLOCK_64k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 0.24415960150583263,
+      "ci95_low_pp": -0.17493136802611037,
+      "ci95_high_pp": 0.6600046530559615
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "all",
+      "contrast": "POSTLOCK_full_S2_vs_top_fp16_full",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.11365494881946292,
+      "ci95_low_pp": -0.19076648082339862,
+      "ci95_high_pp": -0.03958761796449723
+    }
+  ],
+  "mvtec_loco__structural": [
+    {
+      "dataset": "mvtec_loco",
+      "subset": "structural",
+      "contrast": "POSTLOCK_full_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 1.1541548154997432,
+      "ci95_low_pp": 0.8218572874977684,
+      "ci95_high_pp": 1.5090966421861856
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "structural",
+      "contrast": "POSTLOCK_128k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 0.9557334736264387,
+      "ci95_low_pp": 0.6359115042319117,
+      "ci95_high_pp": 1.2855888893648624
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "structural",
+      "contrast": "POSTLOCK_64k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 1.5440201698975478,
+      "ci95_low_pp": 1.033529794199122,
+      "ci95_high_pp": 2.0503648544075928
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "structural",
+      "contrast": "POSTLOCK_full_S2_vs_top_fp16_full",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.24589622469014993,
+      "ci95_low_pp": -0.34253455993037063,
+      "ci95_high_pp": -0.15261715264267192
+    }
+  ],
+  "mvtec_loco__logical": [
+    {
+      "dataset": "mvtec_loco",
+      "subset": "logical",
+      "contrast": "POSTLOCK_full_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.30301013025876816,
+      "ci95_low_pp": -0.650281570536886,
+      "ci95_high_pp": 0.05458196370601104
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "logical",
+      "contrast": "POSTLOCK_128k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 0.05868338952456256,
+      "ci95_low_pp": -0.3442437590967572,
+      "ci95_high_pp": 0.45646093734977994
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "logical",
+      "contrast": "POSTLOCK_64k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.015263255850725643,
+      "ci95_low_pp": -0.5431354034831712,
+      "ci95_high_pp": 0.5211294891543367
+    },
+    {
+      "dataset": "mvtec_loco",
+      "subset": "logical",
+      "contrast": "POSTLOCK_full_S2_vs_top_fp16_full",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.10115699975826742,
+      "ci95_low_pp": -0.19936780422715294,
+      "ci95_high_pp": -0.0024029097948781403
+    }
+  ],
+  "mvtec_ad2__test_public": [
+    {
+      "dataset": "mvtec_ad2",
+      "subset": "test_public",
+      "contrast": "POSTLOCK_full_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 0.27581029052728206,
+      "ci95_low_pp": 0.028071555066140806,
+      "ci95_high_pp": 0.5198283898034212
+    },
+    {
+      "dataset": "mvtec_ad2",
+      "subset": "test_public",
+      "contrast": "POSTLOCK_128k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.24120125032712464,
+      "ci95_low_pp": -0.46399969223069415,
+      "ci95_high_pp": -0.028583592411306855
+    },
+    {
+      "dataset": "mvtec_ad2",
+      "subset": "test_public",
+      "contrast": "POSTLOCK_64k_S2_vs_C0",
+      "n_finite": 10000,
+      "boot_mean_pp": 1.0684984512155025,
+      "ci95_low_pp": 0.5934367648949621,
+      "ci95_high_pp": 1.5370155798601737
+    },
+    {
+      "dataset": "mvtec_ad2",
+      "subset": "test_public",
+      "contrast": "POSTLOCK_full_S2_vs_top_fp16_full",
+      "n_finite": 10000,
+      "boot_mean_pp": -0.0413348270698809,
+      "ci95_low_pp": -0.13338715044677246,
+      "ci95_high_pp": 0.049627257343282105
+    }
+  ]
+}
