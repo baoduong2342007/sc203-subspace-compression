@@ -78,6 +78,8 @@ from run_v13_breakthrough import (
     extract_v13_features,
 )
 
+from exp_paths import locked_manifest
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -105,6 +107,30 @@ def fit_tail_aware_qcal(raw_cal: torch.Tensor, tail_div: float = 0.0) -> np.ndar
     return out.astype(np.float16)
 
 
+SCORE_KEYS = (
+    "ctx_weights", "cnn_scale_idx", "cnn_gate_mode", "cnn_gate_alpha", "cnn_gate_t", "cnn_gate_s",
+    "cnn_softcap", "pos_weight", "pos_max_mult",
+)
+
+
+def resolve_score_cfg(header: dict, overrides: dict) -> dict:
+    unknown = set(overrides) - set(SCORE_KEYS)
+    if unknown:
+        raise TypeError(f"Unknown scoring settings: {sorted(unknown)}")
+    given = {k: (list(v) if isinstance(v, tuple) else v) for k, v in overrides.items()}
+    stored = header.get("score_cfg")
+    if stored is None:
+        missing = set(SCORE_KEYS) - set(given)
+        if missing:
+            raise ValueError(f"Bank header has no score_cfg; pass {sorted(missing)}")
+        return given
+    cfg = dict(zip(SCORE_KEYS, stored, strict=True))
+    wrong = {k: (v, cfg[k]) for k, v in given.items() if v != cfg[k]}
+    if wrong:
+        raise ValueError(f"Scoring settings differ from the bank header (given, stored): {wrong}")
+    return cfg
+
+
 @torch.no_grad()
 def score_v14_bank(
     test_raw: list[torch.Tensor],
@@ -119,21 +145,24 @@ def score_v14_bank(
     v2_deep: torch.Tensor | None = None,
     v2_early: torch.Tensor | None = None,
     v3_deep: torch.Tensor | None = None,
-    ctx_weights: tuple[float, ...],
-    cnn_scale_idx: int | None = 3,
-    cnn_gate_mode: str = "pos_boost",
-    cnn_gate_alpha: float = 0.0,
-    cnn_gate_t: float = 1.3,
-    cnn_gate_s: float = 0.35,
-    cnn_softcap: float = 0.0,
-    pos_weight: float = 0.65,
-    pos_max_mult: float = 1.00,
     out_size: tuple[int, int] = (224, 224),
     batch_size: int = 32,
+    **overrides,
 ) -> tuple[torch.Tensor, torch.Tensor]:
+    """Score with the settings stored in the bank header; an override that disagrees with them is an error.
+
+    Banks written before score_cfg existed carry no settings, so there every key of SCORE_KEYS must be passed.
+    """
     heads = loaded["heads"]
     sw = loaded["header"]["sw"]
-    use_hf = bool(loaded["header"].get("use_hflip_tta", False)) and (test_raw_hf is not None)
+    cfg = resolve_score_cfg(loaded["header"], overrides)
+    ctx_weights = cfg["ctx_weights"]
+    cnn_scale_idx, cnn_gate_mode = cfg["cnn_scale_idx"], cfg["cnn_gate_mode"]
+    cnn_gate_alpha, cnn_gate_t, cnn_gate_s = cfg["cnn_gate_alpha"], cfg["cnn_gate_t"], cfg["cnn_gate_s"]
+    cnn_softcap, pos_weight, pos_max_mult = cfg["cnn_softcap"], cfg["pos_weight"], cfg["pos_max_mult"]
+    use_hf = bool(loaded["header"].get("use_hflip_tta", False))
+    if use_hf and test_raw_hf is None:
+        raise ValueError("Bank was calibrated with H-flip averaging: flipped test features are required")
 
     vit_maps: list[tuple[float, torch.Tensor]] = []
     cnn_map: torch.Tensor | None = None
@@ -385,19 +414,23 @@ def encode_v14_bank(
             "alloc": "weighted",
             "sw": list(scale_weights),
             "use_hflip_tta": bool(use_hflip_flag),
+            "score_cfg": [
+                list(ctx_weights), cnn_scale_idx, cnn_gate_mode, cnn_gate_alpha, cnn_gate_t, cnn_gate_s,
+                cnn_softcap, pos_weight, pos_max_mult,
+            ],
             "scales": scale_metas,
             "extra_arrays": extra_meta,
         }
         return serialize_class_bank(header, ordered), header, true_bases
 
     cur_caps = list(caps)
-    raw_bytes, header, true_bases = _pack(cur_caps, use_hflip_flag=(cal_raw_hf is not None))
+    raw_bytes, header, true_bases = _pack(cur_caps, use_hflip_flag=False)
     feasible = alloc_ok
     if len(raw_bytes) > budget_bytes:
         while len(raw_bytes) > budget_bytes and any(c > 0 for c in cur_caps):
             idx_max = int(np.argmax(cur_caps))
             cur_caps[idx_max] -= 1
-            raw_bytes, header, true_bases = _pack(cur_caps, use_hflip_flag=(cal_raw_hf is not None))
+            raw_bytes, header, true_bases = _pack(cur_caps, use_hflip_flag=False)
         feasible = len(raw_bytes) <= budget_bytes
 
     ld0 = load_v11_bank(raw_bytes, device, compute_diagnostics=False)
@@ -491,7 +524,7 @@ def run_category_v14(
         return json.loads(ckpt_json.read_text(encoding="utf-8"))
 
     raw_root = MVTEC_RAW if dataset == "mvtec_ad" else VISA_RAW
-    manifest_path = ROOT / "manifests" / dataset / f"{category}.json"
+    manifest_path = locked_manifest(dataset, category)
     pp = DATASET_SOURCES[dataset]["preprocessing"]
     split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224), preprocessing=pp)
     build_paths = split["splits"]["build"]["paths"]

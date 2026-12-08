@@ -5,11 +5,14 @@ import run_v11_breakthrough as v11
 
 dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # Verify CNN forward shape on 448x448
-cnn = v11.load_offline_wrn50_l12(v11.ENC_WRN50_PATH, dev)
-y = cnn(torch.randn(2, 3, 448, 448, device=dev, dtype=torch.float16))
-assert y.shape == (2, 3136, 768) and torch.isfinite(y).all(), y.shape
-print("WRN50_L12 OK:", y.shape, flush=True)
-del cnn, y
+if v11.ENC_WRN50_PATH.exists():
+    cnn = v11.load_offline_wrn50_l12(v11.ENC_WRN50_PATH, dev)
+    y = cnn(torch.randn(2, 3, 448, 448, device=dev, dtype=torch.float16))
+    assert y.shape == (2, 3136, 768) and torch.isfinite(y).all(), y.shape
+    print("WRN50_L12 OK:", y.shape, flush=True)
+    del cnn, y
+else:
+    print("WRN50_L12 SKIPPED: set SC203_WRN50_PATH", flush=True)
 
 g = torch.Generator().manual_seed(0)
 b0 = F.normalize(torch.randn(10, 784, 768, generator=g), dim=-1)

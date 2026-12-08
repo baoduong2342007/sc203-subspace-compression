@@ -14,10 +14,13 @@ from run_v12_breakthrough import (
 dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # 1. Verify WRN50SplitL1L2 shapes
-cnn = load_offline_wrn50_split(ENC_WRN50_PATH, dev)
-t1, t2 = cnn(torch.randn(2, 3, 448, 448, device=dev, dtype=torch.float16))
-assert t1.shape == (2, 3136, 256) and t2.shape == (2, 3136, 512), (t1.shape, t2.shape)
-print("WRN50SplitL1L2 OK:", t1.shape, t2.shape)
+if ENC_WRN50_PATH.exists():
+    cnn = load_offline_wrn50_split(ENC_WRN50_PATH, dev)
+    t1, t2 = cnn(torch.randn(2, 3, 448, 448, device=dev, dtype=torch.float16))
+    assert t1.shape == (2, 3136, 256) and t2.shape == (2, 3136, 512), (t1.shape, t2.shape)
+    print("WRN50SplitL1L2 OK:", t1.shape, t2.shape)
+else:
+    print("WRN50SplitL1L2 SKIPPED: set SC203_WRN50_PATH")
 
 # 2. Verify Half-Patch Shift -> Unshift geometry (exact peak alignment!)
 # Create a 56x56 map where an impulse moved from (10, 20) to (10.5, 20.5) (split across (10,20),(10,21),(11,20),(11,21))

@@ -12,7 +12,8 @@ Runs 10,000-resample paired image-cluster bootstrap against prior Dev-27 referen
   - V6_dual_l2_w25_256k, V6_l2norm_s2_64k (outputs_v6_dev27)
   - B0_int8_256k, top_fp16_full (outputs_dev27)
 
-Strictly normal-only (`build` + `calibration`), zero test leakage, raw uncompressed SC3B <= budget_kib.
+Banks are fitted on normal images only (`build` + `calibration`). Settings were chosen on Dev test labels, so Dev-27 is a
+development result, not a held-out one. Raw uncompressed SC3B <= budget_kib.
 """
 
 from __future__ import annotations
@@ -54,6 +55,9 @@ from run_v14_breakthrough import (
     summarize,
 )
 
+from exp_paths import locked_manifest, run_fingerprint
+from exp_small_bootstrap import category_deltas, protocol_verdict
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -70,11 +74,15 @@ def run_category_v14_final(
 ) -> list[dict]:
     ckpt_json = out_dir / "checkpoints" / f"{dataset}__{category}.json"
     maps_npz = out_dir / "maps_cache" / f"{dataset}__{category}.npz"
+    fingerprint = run_fingerprint(locked_manifest(dataset, category))
     if ckpt_json.exists() and maps_npz.exists():
-        return json.loads(ckpt_json.read_text(encoding="utf-8"))
+        saved = json.loads(ckpt_json.read_text(encoding="utf-8"))
+        if isinstance(saved, dict) and saved.get("fingerprint") == fingerprint:
+            return saved["rows"]
+        raise RuntimeError(f"{ckpt_json} was written by different code; move {out_dir.name} away before rerunning")
 
     raw_root = MVTEC_RAW if dataset == "mvtec_ad" else VISA_RAW
-    manifest_path = ROOT / "manifests" / dataset / f"{category}.json"
+    manifest_path = locked_manifest(dataset, category)
     pp = DATASET_SOURCES[dataset]["preprocessing"]
     split = load_locked_manifest_split(manifest_path, raw_root, mask_size=(224, 224), preprocessing=pp)
     build_paths = split["splits"]["build"]["paths"]
@@ -227,7 +235,7 @@ def run_category_v14_final(
     maps_npz.parent.mkdir(parents=True, exist_ok=True)
     np.savez(maps_npz, masks=masks_224, labels=labels, valid_loc=valid_loc, **{f"map__{k}": v for k, v in cached_maps.items()})
     ckpt_json.parent.mkdir(parents=True, exist_ok=True)
-    ckpt_json.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    ckpt_json.write_text(json.dumps({"fingerprint": fingerprint, "rows": rows}, indent=2), encoding="utf-8")
 
     hf_flag = rows[1]["hflip_on"]
     del bf, cf, tf, bf_nb392, cf_nb392, tf_nb392, cf_nb392_hf, tf_nb392_hf, evaluator
@@ -313,6 +321,27 @@ def run_bootstrap_v14(out_dir: Path, cats: list[tuple[str, str]]) -> dict:
             "visa_ci95": [rv["macro_ci95_low_pp"], rv["macro_ci95_high_pp"]],
             "eq_macro_delta_mean_pp": float(np.mean(eq)),
             "eq_macro_ci95": [float(np.percentile(eq, 2.5)), float(np.percentile(eq, 97.5))],
+        }
+        v = verdicts[cname]
+        v["protocol_verdict"] = {
+            "eq_macro": protocol_verdict(*v["eq_macro_ci95"]),
+            "mvtec_ad": protocol_verdict(*v["mvtec_ci95"]),
+            "visa": protocol_verdict(*v["visa_ci95"]),
+        }
+        small = {}
+        for ds, ds_dict, seed in (("mvtec_ad", mv_data, 14003), ("visa", vi_data, 14004)):
+            rng = np.random.default_rng(seed)
+            small[ds] = np.nanmean([
+                category_deltas(
+                    d["masks"][d["valid_loc"]], d[f"map__{tag_a}"][d["valid_loc"]], d[f"map__{tag_b}"][d["valid_loc"]], rng
+                )[1][1]
+                for _, d in sorted(ds_dict.items())
+            ], axis=0)
+        small["eq_macro"] = 0.5 * (small["mvtec_ad"] + small["visa"])
+        v["small_aupro_05"] = {
+            k: {"delta_mean_pp": float(np.mean(s)), "ci95": np.percentile(s, [2.5, 97.5]).tolist(),
+                "verdict": protocol_verdict(*np.percentile(s, [2.5, 97.5]))}
+            for k, s in small.items()
         }
         print(f"[BOOT] {cname}: EqMacro={verdicts[cname]['eq_macro_delta_mean_pp']:+.3f} pp {verdicts[cname]['eq_macro_ci95']}", flush=True)
     return verdicts
