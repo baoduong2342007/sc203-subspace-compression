@@ -9,9 +9,9 @@ Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố đ�
 | Đường dẫn | Vai trò |
 | :--- | :--- |
 | `features.py`, `subspace_codec.py`, `ablation_heads.py`, `datasets_extra.py`, `metrics.py`, `checkpointing.py`, `visualization.py`, `stage8_baselines.py`, `stage8_mechanisms.py` | Mã nguồn lõi của pipeline `SC203 B+`, `v3/S2`, các baseline Bảng 8 (`coreset/PQ/RP-PCA/Mahalanobis/A1–A5`) và công cụ chứng minh cơ chế Stage 8 (bao gồm bản vá căn chỉnh center-crop MVTec AD `5e811ba`). |
-| `runners/` | Các script điều phối thực nghiệm Stage 0 $\rightarrow$ **Stage 8 & 8B** (`stage0_setup.py` $\rightarrow$ `stage7_v3_optim.py`, `stage8_paper_closure.py`, `stage8_cross_family.py`). |
-| `tests/` | `test_sc203_bplus.py`, `test_stage6_v3_geometry.py`, `test_stage7_v3_optim.py`, `test_stage8_paper_closure.py` & `test_stage8_cross_family.py` — **60 unit test** toán học, căn chỉnh mask, lock guard, Stage 6–8B baselines, định lý M1/M3 & cross-family. |
-| `notebooks/` | `SC203_Colab_Setup.ipynb`, `MVTec_AD_Fix_Rerun_Colab.ipynb`, `SC203_Stage7_V3_1_Colab.ipynb`, `SC203_Stage8_Paper_Closure_Colab.ipynb`, `cell7_stage6_v3_geometry.py`, `cell8_stage7_v3_optim.py`, `cell9_stage8_paper_closure.py`, `cell10_stage8_cross_family.py` (không đóng gói vào bundle code). |
+| `runners/` | Các script điều phối thực nghiệm Stage 0 $\rightarrow$ **Stage 8, 8B & 8C Patch** (`stage0_setup.py` $\rightarrow$ `stage7_v3_optim.py`, `stage8_paper_closure.py`, `stage8_cross_family.py`, `stage8c_patch.py`). |
+| `tests/` | `test_sc203_bplus.py`, `test_stage6_v3_geometry.py`, `test_stage7_v3_optim.py`, `test_stage8_paper_closure.py`, `test_stage8_cross_family.py` & `test_stage8c_patch.py` — **64 unit test** toán học, căn chỉnh mask, lock guard, Stage 6–8C baselines, định lý M1/M3, cross-family & Tight RP-PCA. |
+| `notebooks/` | `SC203_Colab_Setup.ipynb`, `MVTec_AD_Fix_Rerun_Colab.ipynb`, `SC203_Stage7_V3_1_Colab.ipynb`, `SC203_Stage8_Paper_Closure_Colab.ipynb`, `cell7_stage6_v3_geometry.py`, `cell8_stage7_v3_optim.py`, `cell9_stage8_paper_closure.py`, `cell10_stage8_cross_family.py`, `cell11_stage8c_patch.py` (không đóng gói vào bundle code). |
 | `build_colab_bundle.py` | Script đóng gói `sc203_colab_bundle.zip` (gồm code lõi, runners, tests và 30 locked manifests từ `../legacy_handoff/test/`). |
 | `docs/` | Toàn bộ báo cáo kỹ thuật hậu bản vá `5e811ba`, Stage 6, **Stage 7 (`lock_v2: S2`)** & **Stage 8 Paper Closure**: |
 | ├── **[`docs/STAGE8_PAPER_CLOSURE_REPORT.md`](docs/STAGE8_PAPER_CLOSURE_REPORT.md)** | **Báo cáo tổng hợp & khép kín bài báo Stage 8 + 8B (Antigravity × Codex): Bảng đóng `[PENDING]`, Bảng 8 Dev-27 + External + KolektorSDD2, cơ chế M1/M3, WRN50 & CLIP, MVTec-FF & profiling L4/CPU.** |
@@ -41,8 +41,8 @@ py -c "import csv,hashlib,pathlib; R=pathlib.Path('sc203_bplus/results'); rows=l
 py -c "import csv,hashlib,pathlib; R=pathlib.Path('sc203_bplus/results/stage8_paper_closure'); rows=list(csv.DictReader((R/'MANIFEST.csv').open())); bad=[r['rel_path'] for r in rows if hashlib.sha256((R/r['rel_path']).read_bytes()).hexdigest()!=r['sha256']]; assert not bad, bad; print(f'OK Stage 8: {len(rows)}/{len(rows)} files verified')"
 
 # 2) Chạy Unit Test & đóng gói Colab bundle
-py -m pytest -v sc203_bplus/tests/test_stage8_paper_closure.py sc203_bplus/tests/test_stage8_cross_family.py sc203_bplus/tests/test_stage7_v3_optim.py sc203_bplus/tests/test_stage6_v3_geometry.py
+py -m pytest -v sc203_bplus/tests/test_stage8c_patch.py sc203_bplus/tests/test_stage8_paper_closure.py sc203_bplus/tests/test_stage8_cross_family.py sc203_bplus/tests/test_stage7_v3_optim.py sc203_bplus/tests/test_stage6_v3_geometry.py
 py sc203_bplus/build_colab_bundle.py
 ```
 
-> *Lưu ý môi trường local:* Trong `test_sc203_bplus.py`, 2 test kiểm tra `build_transform` và `run_stage4_blind` import `timm`; nếu máy local chưa cài `timm`, 2 test đó báo `ModuleNotFoundError` trong khi toàn bộ **58/60** test còn lại (gồm **15/15** `test_stage8_paper_closure.py`, **5/5** `test_stage8_cross_family.py`, **19/19** `test_stage7_v3_optim.py`, **8/8** `test_stage6_v3_geometry.py` và **11/13** `test_sc203_bplus.py`) pass trên CPU. Đủ **60/60** test chạy xanh trong môi trường Colab có `timm`.
+> *Lưu ý môi trường local:* Trong `test_sc203_bplus.py`, 2 test kiểm tra `build_transform` và `run_stage4_blind` import `timm`; nếu máy local chưa cài `timm`, 2 test đó báo `ModuleNotFoundError` trong khi toàn bộ **62/64** test còn lại (gồm **4/4** `test_stage8c_patch.py`, **15/15** `test_stage8_paper_closure.py`, **5/5** `test_stage8_cross_family.py`, **19/19** `test_stage7_v3_optim.py`, **8/8** `test_stage6_v3_geometry.py` và **11/13** `test_sc203_bplus.py`) pass trên CPU. Đủ **64/64** test chạy xanh trong môi trường Colab có `timm`.
