@@ -41,7 +41,7 @@ from run_v6_dual import (
     load_offline_dinov3_b16,
     write_csv,
 )
-from run_v7_breakthrough import PILOT10
+from run_v7_breakthrough import PILOT10, _load_v7_heads, encode_v7_bank, score_v7_bank
 from run_v10_breakthrough import smooth_tokens_3x3
 from run_v11_breakthrough import (
     ENC_WRN50_PATH,
@@ -55,7 +55,7 @@ from run_v14_breakthrough import (
     summarize,
 )
 
-from exp_paths import locked_manifest, run_fingerprint
+from exp_paths import STAGE1_MAPS_CACHE, locked_manifest, run_fingerprint
 from exp_small_bootstrap import category_deltas, protocol_verdict
 
 ROOT = Path(__file__).resolve().parent
@@ -141,9 +141,9 @@ def run_category_v14_final(
             cal_raw_hf=(cal_hf_r if use_hf else None),
             cal_ctx_hf=(cal_hf_c if use_hf else None),
             auto_hflip_thresh=0.14,
-            pos_sp_a=(sp_v2_392 if use_pos else None),
-            pos_build_a=(bf["v2_392"] if use_pos else None),
-            pos_cal_a=(cf["v2_392"] if use_pos else None),
+            pos_sp_a=sp_v2_392,
+            pos_build_a=bf["v2_392"],
+            pos_cal_a=cf["v2_392"],
             build_v2_d=(bf["v2_deep"] if use_gh else None),
             build_v2_e=(bf["v2_early"] if use_gh else None),
             build_v3_d=(bf["v3_deep"] if use_gh else None),
@@ -218,19 +218,37 @@ def run_category_v14_final(
         sw=(0.18, 0.30, 0.36, 0.55), aw=(0.18, 0.30, 0.37, 0.15),
         gt=1.7, use_hf=True,
     )
-    # 4. 128 KiB Ultra-Compact Final (2x smaller raw SC3B!)
+    # 4. 128 KiB Ultra-Compact Final (2x smaller raw SC3B; coarse-only ctx + compact dual GlobalHead -> 2x more U_minor rank)
     _run_arm(
         "V14_final_autohflip_128k", 128,
-        sw=(0.18, 0.30, 0.36, 0.48), aw=(0.18, 0.30, 0.37, 0.15),
-        ctx_dims=16, n_centers=256, gh_ks=(6, 4, 6), gt=1.6, use_hf=True,
+        sw=(0.18, 0.30, 0.36, 0.48), aw=(0.18, 0.30, 0.38, 0.14),
+        cw=(0.24, 0.0, 0.0, 0.0), ctx_dims=16, n_centers=256,
+        gh_ks=(4, 0, 4), gt=1.6, use_hf=True,
     )
-    # 5. 64 KiB Extreme-Compact Final (4x smaller raw SC3B!)
+    # 5. 64 KiB Extreme-Compact Final (4x smaller raw SC3B; pure Tri-Hybrid S_minor, pos_gate still guards Auto-HFlip)
     _run_arm(
         "V14_final_autohflip_64k", 64,
-        sw=(0.18, 0.30, 0.36, 0.48), aw=(0.18, 0.30, 0.37, 0.15),
-        cw=(0.0, 0.0, 0.16, 0.0), ctx_dims=16, n_centers=128,
+        sw=(0.18, 0.30, 0.36, 0.48), aw=(0.17, 0.32, 0.39, 0.12),
+        cw=(0.0, 0.0, 0.0, 0.0), ctx_dims=16, n_centers=128,
         use_pos=False, use_gh=False, gt=1.6, use_hf=True,
     )
+
+    # Also cache exact V7 reference maps on the already-extracted features so paired bootstrap runs self-contained.
+    v7_specs = [sp_v2_392, sp_v2_784, sp_v3_896]
+    v7_toks = [tf["v2_392"], tf["v2_784"], tf["v3_896"]]
+    for v7_tag, v7_sw, v7_bk in (
+        ("V7_dual_v3b59_896_w45_256k", (0.20, 0.35, 0.45), 256),
+        ("V7_dual_v3b59_896_w35_128k", (0.25, 0.40, 0.35), 128),
+        ("V7_dual_v3b59_896_w35_64k",  (0.25, 0.40, 0.35), 64),
+    ):
+        v7_enc = encode_v7_bank(
+            v7_specs, codec="int4_dct", use_gptq=True, scale_weights=v7_sw, alloc_weights=v7_sw,
+            norm_balance_mode="matched_minor", whiten_beta=0.0, whiten_alpha=0.0, fusion_mode="linear",
+            cal_tokens_per_scale=None, budget_bytes=v7_bk * 1024, device=device,
+        )
+        v7_ld = _load_v7_heads(v7_enc["payload"], device, compute_diagnostics=False)
+        _, v7_mp = score_v7_bank(v7_toks, v7_ld, device, fusion_mode="linear", batch_size=32)
+        cached_maps[v7_tag] = v7_mp.detach().cpu().numpy().astype(np.float16)
 
     maps_npz.parent.mkdir(parents=True, exist_ok=True)
     np.savez(maps_npz, masks=masks_224, labels=labels, valid_loc=valid_loc, **{f"map__{k}": v for k, v in cached_maps.items()})
@@ -261,6 +279,12 @@ def run_bootstrap_v14(out_dir: Path, cats: list[tuple[str, str]]) -> dict:
                 for k in ("map__top_fp16_full", "map__B0_int8_256k"):
                     if k in rz.files:
                         d[k] = rz[k]
+        elif (STAGE1_MAPS_CACHE / f"{ds}__{cat}_maps.npz").exists():
+            with np.load(STAGE1_MAPS_CACHE / f"{ds}__{cat}_maps.npz") as rz:
+                if "h1__top_fp16" in rz.files and np.array_equal(rz["masks"], d["masks"]):
+                    d["map__top_fp16_full"] = rz["h1__top_fp16"]
+                if "h2_256__adaptive_int8" in rz.files and np.array_equal(rz["masks"], d["masks"]):
+                    d["map__B0_int8_256k"] = rz["h2_256__adaptive_int8"]
         if (ref_v6_dir / f"{ds}__{cat}.npz").exists():
             with np.load(ref_v6_dir / f"{ds}__{cat}.npz") as rz6:
                 for k in ("map__V6_dual_l2_w25_256k", "map__V6_l2norm_s2_64k"):
@@ -338,11 +362,15 @@ def run_bootstrap_v14(out_dir: Path, cats: list[tuple[str, str]]) -> dict:
                 for _, d in sorted(ds_dict.items())
             ], axis=0)
         small["eq_macro"] = 0.5 * (small["mvtec_ad"] + small["visa"])
-        v["small_aupro_05"] = {
-            k: {"delta_mean_pp": float(np.mean(s)), "ci95": np.percentile(s, [2.5, 97.5]).tolist(),
-                "verdict": protocol_verdict(*np.percentile(s, [2.5, 97.5]))}
-            for k, s in small.items()
-        }
+        v["small_aupro_05"] = {}
+        for k, s in small.items():
+            valid = s[np.isfinite(s)]
+            lo, hi = (float(x) for x in np.percentile(valid, [2.5, 97.5]))
+            v["small_aupro_05"][k] = {
+                "delta_mean_pp": float(np.mean(valid)),
+                "ci95": [lo, hi],
+                "verdict": protocol_verdict(lo, hi),
+            }
         print(f"[BOOT] {cname}: EqMacro={verdicts[cname]['eq_macro_delta_mean_pp']:+.3f} pp {verdicts[cname]['eq_macro_ci95']}", flush=True)
     return verdicts
 
@@ -350,27 +378,33 @@ def run_bootstrap_v14(out_dir: Path, cats: list[tuple[str, str]]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--scope", choices=("pilot10", "dev27"), default="dev27")
+    parser.add_argument("--categories", default="", help="Optional comma-separated dataset/category subset (e.g. mvtec_ad/toothbrush,visa/pcb4)")
+    parser.add_argument("--out-dir", default="", help="Optional output directory override")
     parser.add_argument("--batch-size", type=int, default=4)
     args = parser.parse_args()
 
-    out_dir = ROOT / f"outputs_v14_final_{args.scope}"
+    out_dir = Path(args.out_dir) if args.out_dir else (ROOT / f"outputs_v14_final_{args.scope}")
     out_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     enc_v2 = load_offline_dinov2_b14(ENC_V2_PATH, device)
     enc_v3 = load_offline_dinov3_b16(ENC_V3_PATH, device)
     enc_cnn = load_offline_wrn50_l12(ENC_WRN50_PATH, device)
 
-    cats = PILOT10 if args.scope == "pilot10" else DEV27
+    if args.categories:
+        cats = [tuple(x.strip().split("/", 1)) for x in args.categories.split(",") if x.strip()]
+    else:
+        cats = PILOT10 if args.scope == "pilot10" else DEV27
     all_rows = []
     for ds, cat in cats:
         all_rows.extend(run_category_v14_final(ds, cat, enc_v2, enc_v3, enc_cnn, device, out_dir, batch_size=args.batch_size))
 
-    write_csv(out_dir / "per_category.csv", all_rows)
-    write_csv(out_dir / "macro_summary.csv", summarize(all_rows))
+    if not args.categories:
+        write_csv(out_dir / "per_category.csv", all_rows)
+        write_csv(out_dir / "macro_summary.csv", summarize(all_rows))
 
-    if args.scope == "dev27":
-        verdicts = run_bootstrap_v14(out_dir, cats)
-        (out_dir / "bootstrap_verdicts.json").write_text(json.dumps(verdicts, indent=2), encoding="utf-8")
+        if args.scope == "dev27":
+            verdicts = run_bootstrap_v14(out_dir, cats)
+            (out_dir / "bootstrap_verdicts.json").write_text(json.dumps(verdicts, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

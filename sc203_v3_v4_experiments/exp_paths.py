@@ -26,6 +26,9 @@ VISA_RAW = _path("SC203_VISA_ROOT", _BASE + r"\sota-competitors-benchmark\data\v
 ENC_V2_PATH = _path("SC203_DINOV2_PATH", _BASE + r"\patchcore-hybrid-agreement\models\encoders-subspace\dinov2-base-reg4-block10-fp16.safetensors")
 ENC_V3_PATH = _path("SC203_DINOV3_PATH", _BASE + r"\patchcore-hybrid-agreement\models\encoders-subspace\dinov3-base-block12-fp16.safetensors")
 ENC_WRN50_PATH = _path("SC203_WRN50_PATH", _BASE + r"\patchcore-hybrid-agreement\models\encoders\wide-resnet50-layer1-layer2-fp16.safetensors")
+REF_STAGE1_H12 = _path("SC203_REF_STAGE1_H12", str(REPO / "sc203_bplus" / "results" / "stage1_h1_h2.csv"))
+REF_STAGE1_H4 = _path("SC203_REF_STAGE1_H4", str(REPO / "sc203_bplus" / "results" / "stage1_h4_codecs.csv"))
+STAGE1_MAPS_CACHE = _path("SC203_STAGE1_MAPS_CACHE", _BASE + r"\newwest result\07_caches_and_checkpoints\maps_cache")
 
 
 def locked_manifest(dataset: str, category: str) -> Path:

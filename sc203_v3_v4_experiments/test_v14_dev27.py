@@ -21,19 +21,19 @@ gd, gdc = torch.randn(8, 1536), torch.randn(4, 1536)
 s0, s1, s2, sc = (fit_pca_spectrum(x, device=dev) for x in (b0, b1, b2, bc))
 
 configs = [
-    ("256k", 256, (0.28, 0.16, 0.16, 0.0), 32, 512, True, True, (12, 8, 12)),
-    ("128k", 128, (0.28, 0.16, 0.16, 0.0), 16, 256, True, True, (6, 4, 6)),
-    ("64k",   64, (0.0,  0.0,  0.16, 0.0), 16, 128, False, False, (6, 4, 6)),
+    ("256k", 256, (0.28, 0.16, 0.16, 0.0), (0.18, 0.30, 0.37, 0.15), 32, 512, True,  True,  (12, 8, 12)),
+    ("128k", 128, (0.24, 0.0,  0.0,  0.0), (0.18, 0.30, 0.38, 0.14), 16, 256, True,  True,  (4,  0,  4)),
+    ("64k",   64, (0.0,  0.0,  0.0,  0.0), (0.17, 0.32, 0.39, 0.12), 16, 128, False, False, (4,  0,  4)),
 ]
-for name, bk, cw, cdims, ncent, upos, ugh, ghks in configs:
+for name, bk, cw, aw, cdims, ncent, upos, ugh, ghks in configs:
     enc = encode_v14_bank(
         [s0, s1, s2, sc], [s0, s1, s2, None],
         [b0, b1, b2, bc], [b0, b1, b2, None],
         [c0, c1, c2, cc], [c0, c1, c2, None],
-        pos_sp_a=(s0 if upos else None), pos_build_a=(b0 if upos else None), pos_cal_a=(c0 if upos else None),
+        pos_sp_a=s0, pos_build_a=b0, pos_cal_a=c0,
         build_v2_d=(gd if ugh else None), build_v2_e=(gd if ugh else None), build_v3_d=(gd if ugh else None),
         cal_v2_d=(gdc if ugh else None), cal_v2_e=(gdc if ugh else None), cal_v3_d=(gdc if ugh else None),
-        scale_weights=(0.18, 0.30, 0.36, 0.48), alloc_weights=(0.18, 0.30, 0.37, 0.15), ctx_weights=cw,
+        scale_weights=(0.18, 0.30, 0.36, 0.48), alloc_weights=aw, ctx_weights=cw,
         tail_div_per_scale=(2.5, 2.5, 2.5, 2.5), ctx_dims=cdims, n_centers=ncent,
         use_pos_head=upos, use_ghead=ugh, gh_ks=ghks, cnn_gate_t=1.6, cnn_gate_s=0.40, budget_bytes=bk * 1024, device=dev,
     )

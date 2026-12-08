@@ -268,18 +268,18 @@ Nguồn kiểm chứng: `outputs_v14_final_dev27/macro_summary.csv`, `outputs_v1
 | `V4_b59_int8_256k` | 255.55 | 82.663% | 87.208% | 84.935% | 84.190% | 56.976% | 97.802% |
 | `V6_dual_l2_w25_256k` | 252.39 | 82.63% | 87.34% | 84.984% | — | 60.471% | 97.717% |
 | `V7_dual_v3b59_896_w45_256k` (vô địch cũ) | 255.41 | 84.199% | 88.168% | 86.183% | 84.923% | 61.108% | 97.926% |
-| `V14_final_singlepass_256k` (single-pass) | 254.71 | 86.128% | 88.403% | 87.265% | 85.728% | 64.084% | 98.718% |
-| `V14_final_autohflip_256k` (`w=0.48, t=1.6`) | 254.71 | 86.159% | 88.403% | 87.281% | 85.741% | **64.121%** | 98.728% |
-| **`V14_final_w55_autohflip_256k` (VÔ ĐỊCH CUỐI!)** | **254.71** | **86.209%** | **88.417%** | **87.313%** | **85.784%** | 64.082% | **98.733%** |
-| `V14_final_autohflip_128k` (2× nhỏ hơn) | 126.15 | 85.390% | 86.794% | 86.092% | 84.134% | 62.605% | 98.212% |
-| `V14_final_autohflip_64k` (4× nhỏ hơn) | 61.88 | 84.689% | 86.326% | 85.507% | 83.660% | 61.476% | 97.783% |
+| `V14_final_singlepass_256k` (single-pass) | 255.79 | 86.353% | 88.416% | 87.384% | 85.918% | 64.100% | 98.714% |
+| `V14_final_autohflip_256k` (`w=0.48, t=1.6`) | 255.79 | 86.389% | 88.416% | 87.403% | 85.937% | **64.139%** | 98.719% |
+| **`V14_final_w55_autohflip_256k` (VÔ ĐỊCH CUỐI!)** | **255.79** | **86.428%** | **88.431%** | **87.430%** | **85.969%** | 64.098% | **98.722%** |
+| `V14_final_autohflip_128k` (2× nhỏ hơn) | 127.97 | 85.826% | 87.569% | 86.697% | 85.308% | 62.973% | 98.308% |
+| `V14_final_autohflip_64k` (4× nhỏ hơn) | 63.77 | 84.936% | 86.738% | 85.837% | 84.151% | 61.689% | 97.960% |
 
-- **10.000 Paired Image-Cluster Bootstrap (Dev-27 Equal-Dataset Macro AUPRO@5):**
-  - `V14_w55_autohflip_256k` vs `V7_w45_256k`: **`+1.135 pp`** `95% CI [+0.911, +1.365]` (MVTec **`+2.005 pp`** `[+1.662, +2.360]`, VisA `+0.264 pp`)
-  - `V14_autohflip_256k` vs `V6_w25_256k`: **`+2.277 pp`** `95% CI [+1.935, +2.621]`
-  - `V14_autohflip_256k` vs `V4_b59_256k`: **`+2.346 pp`** `95% CI [+2.077, +2.619]`
-  - `V14_autohflip_256k` vs `top_fp16_full`: **`+3.204 pp`** `95% CI [+2.867, +3.547]`
-  - `V14_autohflip_256k` vs `B0_int8_256k`: **`+3.336 pp`** `95% CI [+2.989, +3.686]`
-  - `V14_autohflip_256k` vs `V14_singlepass_256k`: **`+0.015 pp`** `95% CI [+0.0005, +0.0307]` (CI > 0 nhưng EQUIV theo biên ±0.5 pp)
-  - `V14_w55_256k` vs `V14_autohflip_256k`: **`+0.032 pp`** `95% CI [+0.023, +0.040]` (CI > 0 nhưng EQUIV theo biên ±0.5 pp)
+- **10.000 Paired Image-Cluster Bootstrap (Dev-27 Equal-Dataset Macro AUPRO@5, hậu bản vá kiểm toán PR #1):**
+  - `V14_w55_autohflip_256k` vs `V7_w45_256k`: **`+1.232 pp`** `95% CI [+1.019, +1.451]` (**WIN**; MVTec **`+2.217 pp`** `[+1.906, +2.544]`, VisA `+0.246 pp` INCONCLUSIVE; `SmallPRO@5` **`+1.007 pp`** `[+0.545, +1.482]` **WIN**)
+  - `V14_autohflip_256k` vs `top_fp16_full`: **`+3.324 pp`** `95% CI [+2.989, +3.666]` (**WIN**)
+  - `V14_autohflip_256k` vs `B0_int8_256k`: **`+3.460 pp`** `95% CI [+3.110, +3.814]` (**WIN**)
+  - `V14_128k` vs `V7_128k`: **`+0.697 pp`** `95% CI [+0.520, +0.877]` (**WIN**; MVTec `+1.664 pp` **WIN**, VisA `−0.270 pp` **EQUIV**, thoát `LOSS`)
+  - `V14_64k` vs `V7_64k`: **`+0.101 pp`** `95% CI [-0.077, +0.274]` (**EQUIV**; MVTec `+0.859 pp` **WIN**, VisA `−0.658 pp` INCONCLUSIVE, thoát `LOSS`)
+  - `V14_autohflip_256k` vs `V14_singlepass_256k`: **`+0.018 pp`** `95% CI [+0.003, +0.034]` (CI > 0 nhưng EQUIV theo biên ±0.5 pp)
+  - `V14_w55_256k` vs `V14_autohflip_256k`: **`+0.026 pp`** `95% CI [+0.018, +0.035]` (CI > 0 nhưng EQUIV theo biên ±0.5 pp)
 - **Báo cáo tổng kết đầy đủ:** `RESULTS_FINAL_OPTIMIZED.md`.

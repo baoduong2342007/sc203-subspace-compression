@@ -40,11 +40,16 @@ from exp_codecs_and_v4 import (
     score_v4_raw_maps,
 )
 
-from exp_paths import ENC_V2_PATH as ENCODER_PATH, MVTEC_RAW, VISA_RAW, locked_manifest
+from exp_paths import (
+    ENC_V2_PATH as ENCODER_PATH,
+    MVTEC_RAW,
+    REF_STAGE1_H12,
+    REF_STAGE1_H4,
+    VISA_RAW,
+    locked_manifest,
+)
 
 ROOT = Path(__file__).resolve().parent
-REF_STAGE1_H12 = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\newwest result\03_results\stage1_dev_h1_h2_h4\stage1_h1_h2.csv")
-REF_STAGE1_H4 = Path(r"D:\APCS\year 2\sc203 Scientific Method\test\newwest result\03_results\stage1_dev_h1_h2_h4\stage1_h4_codecs.csv")
 
 PILOT6 = [
     ("mvtec_ad", "bottle"),

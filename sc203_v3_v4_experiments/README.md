@@ -8,14 +8,14 @@ Complete iterative optimization series (V4 → V14) with training-free banks fit
 - **Full 7-Iteration Lab Log (V8 → V14 + all bugs/fixes):** [`ITERATION_LOG.md`](ITERATION_LOG.md)
 - **Prior Milestones:** [`RESULTS_V7_FINAL.md`](RESULTS_V7_FINAL.md), [`RESULTS_V6_FINAL.md`](RESULTS_V6_FINAL.md), [`RESULTS_DIR1_DIR2.md`](RESULTS_DIR1_DIR2.md)
 
-## Final Dev-27 Headline (`V14_final_w55_autohflip_256k`, `254.71 KiB` max raw SC3B, `27/27` feasible, `0` rank_def)
-- **Dev-27 Equal-Dataset Macro AUPRO@5:** **`87.313%`** (`MVTec 86.209%`, `VisA 88.417%`)
-  - **`+1.135 pp`** `95% CI [+0.911, +1.365]` vs `V7_dual_v3b59_896_w45_256k` (`86.183%`)
-  - **`+2.346 pp`** `95% CI [+2.077, +2.619]` vs `V4_b59_int8_256k` (`84.935%`, for `autohflip_256k` `87.281%`)
-  - **`+3.204 pp`** `95% CI [+2.867, +3.547]` vs `top_fp16_full` (`84.069%`, ~1–2 MiB uncompressed; for `autohflip_256k`)
-- **Dev-27 SmallPRO@5:** **`85.784%`** (`+0.86 pp` vs V7: MVTec `+2.45`, VisA `−0.73`; at 64 KiB V14 is below V7 by `0.45 pp`)
-- **Dev-27 Pixel AP:** **`64.121%`** (`V14_final_autohflip_256k`, `+3.01 pp` vs V7, `+7.15 pp` vs V4)
-- **Dev-27 Image AUROC:** **`98.733%`** (`+0.81 pp` vs V7; 7/15 MVTec classes at `100.0%`)
+## Final Dev-27 Headline (`V14_final_w55_autohflip_256k`, `255.79 KiB` max raw SC3B, `27/27` feasible, `0` rank_def)
+- **Dev-27 Equal-Dataset Macro AUPRO@5:** **`87.430%`** (`MVTec 86.428%`, `VisA 88.431%`)
+  - **`+1.232 pp`** `95% CI [+1.019, +1.451]` (**WIN**) vs `V7_dual_v3b59_896_w45_256k` (`86.183%`)
+  - **`+3.324 pp`** `95% CI [+2.989, +3.666]` (**WIN**) vs `top_fp16_full` (`84.069%`, ~1–2 MiB uncompressed; for `autohflip_256k`)
+  - **`@128 KiB`:** **`86.697%`** (`+0.697 pp [+0.520, +0.877]` **WIN** vs `V7_128k`; VisA **EQUIV** `−0.270 pp`) · **`@64 KiB`:** **`85.837%`** (`+0.101 pp [-0.077, +0.274]` **EQUIV** vs `V7_64k`, MVTec **WIN**)
+- **Dev-27 SmallPRO@5:** **`85.969%`** (`+1.007 pp [+0.545, +1.482]` **WIN** vs V7: MVTec `+2.75`, VisA `−0.73` INCONCLUSIVE; at 64 KiB `EQUIV` `+0.013 pp`)
+- **Dev-27 Pixel AP:** **`64.139%`** (`V14_final_autohflip_256k`, `+3.03 pp` vs V7, `+7.16 pp` vs V4)
+- **Dev-27 Image AUROC:** **`98.722%`** (`+0.80 pp` vs V7; 6/15 MVTec classes at `100.0%`)
 
 ## Reproducing Locally
 Run from the repository root (`sc203-subspace-compression/`) so `sc203_bplus` is imported directly from the official root package:

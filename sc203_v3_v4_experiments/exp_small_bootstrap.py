@@ -35,7 +35,14 @@ def _curves(masks: np.ndarray, maps: np.ndarray, fpr_cap: float, n_bins: int):
     """Per-image background counts and region overlaps for [all, small] regions on one threshold grid."""
     maps = np.asarray(maps, dtype=np.float64)
     bg = maps[~masks]
-    q = np.unique(np.r_[np.linspace(1 - 3 * fpr_cap, 1, n_bins), np.linspace(1 - 8 * fpr_cap, 1 - 3 * fpr_cap, 128), np.linspace(0, 1 - 8 * fpr_cap, 64)])
+    q1 = max(0.0, 1.0 - 3.0 * fpr_cap)
+    q2 = max(0.0, 1.0 - 8.0 * fpr_cap)
+    q_parts = [np.linspace(q1, 1.0, n_bins)]
+    if q1 > q2:
+        q_parts.append(np.linspace(q2, q1, 128))
+    if q2 > 0.0:
+        q_parts.append(np.linspace(0.0, q2, 64))
+    q = np.unique(np.concatenate(q_parts))
     thr = np.unique(np.r_[np.quantile(bg, q), maps.max(), maps.min()])[::-1]
     labelled = [ndimage.label(m, structure=np.ones((3, 3), dtype=bool)) for m in masks]
     areas = [np.bincount(lab.ravel(), minlength=n + 1)[1:] for lab, n in labelled]
@@ -83,6 +90,8 @@ def compare(tag_a: str, dir_a: Path, tag_b: str, dir_b: Path, *, n_resamples: in
             if not np.array_equal(a["masks"], b["masks"]):
                 raise ValueError(f"{f.name}: masks differ between the two runs")
             ok = a["valid_loc"].astype(bool)
+            if not np.array_equal(ok, b["valid_loc"].astype(bool)):
+                raise ValueError(f"{f.name}: valid_loc differs between the two runs")
             p, s = category_deltas(a["masks"][ok], a[f"map__{tag_a}"][ok], b[f"map__{tag_b}"][ok], rng, n_resamples=n_resamples)
         ds = f.stem.split("__")[0]
         points[ds].append(p)
@@ -94,7 +103,10 @@ def compare(tag_a: str, dir_a: Path, tag_b: str, dir_b: Path, *, n_resamples: in
         pt["eq_macro"], bs["eq_macro"] = 0.5 * (pt["mvtec_ad"] + pt["visa"]), 0.5 * (bs["mvtec_ad"] + bs["visa"])
         out[metric] = {}
         for d in pt:
-            lo, hi = np.percentile(bs[d], [2.5, 97.5])
+            valid = bs[d][np.isfinite(bs[d])]
+            if valid.size == 0:
+                raise ValueError(f"No finite bootstrap resamples for {metric}/{d}")
+            lo, hi = np.percentile(valid, [2.5, 97.5])
             out[metric][d] = {"delta_pp": pt[d], "ci95": [float(lo), float(hi)], "verdict": protocol_verdict(lo, hi)}
     return out
 
@@ -106,5 +118,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     result = compare(args.tag_a, Path(args.dir_a), args.tag_b, Path(args.dir_b))
-    Path(args.out).write_text(json.dumps(result, indent=2), encoding="utf-8")
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))

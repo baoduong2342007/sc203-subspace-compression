@@ -161,8 +161,15 @@ def score_v14_bank(
     cnn_gate_alpha, cnn_gate_t, cnn_gate_s = cfg["cnn_gate_alpha"], cfg["cnn_gate_t"], cfg["cnn_gate_s"]
     cnn_softcap, pos_weight, pos_max_mult = cfg["cnn_softcap"], cfg["pos_weight"], cfg["pos_max_mult"]
     use_hf = bool(loaded["header"].get("use_hflip_tta", False))
-    if use_hf and test_raw_hf is None:
-        raise ValueError("Bank was calibrated with H-flip averaging: flipped test features are required")
+    if use_hf:
+        if test_raw_hf is None or len(test_raw_hf) != len(heads) or any(x is None for x in test_raw_hf):
+            raise ValueError("Bank was calibrated with H-flip averaging: flipped test features are required")
+        for idx, (cw, head) in enumerate(zip(ctx_weights, heads, strict=True)):
+            if cw > 0.0 and head["ctx_proj"] is not None:
+                if test_ctx_hf is None or len(test_ctx_hf) != len(heads) or test_ctx_hf[idx] is None:
+                    raise ValueError(
+                        f"Bank was calibrated with H-flip averaging: flipped context features are required for scale {idx}"
+                    )
 
     vit_maps: list[tuple[float, torch.Tensor]] = []
     cnn_map: torch.Tensor | None = None
@@ -208,10 +215,14 @@ def score_v14_bank(
         heatmap = z_vit
 
     ph = loaded["pos_head"]
-    if ph is not None and pos_weight > 0.0 and pos_tok_a is not None:
+    if ph is not None and pos_weight > 0.0:
         _, gate_pos, rad_f, is_dual_f = (float(v) for v in ph["stats"])
         is_dual = is_dual_f > 0.5
         if gate_pos > 1e-4:
+            if pos_tok_a is None:
+                raise ValueError("Bank has an active positional head: pos_tok_a is required")
+            if is_dual and "proj_b" in ph and pos_tok_b is None:
+                raise ValueError("Bank has an active dual positional head: pos_tok_b is required")
             n_imgs, n_p, _ = pos_tok_a.shape
             s_p = int(round(math.sqrt(n_p)))
             g = ph["proto"].shape[-1]
@@ -237,7 +248,7 @@ def score_v14_bank(
             heatmap = heatmap + (pos_weight * gate_pos) * up_pos
 
     gh = loaded["global_head"]
-    if gh is not None and v2_deep is not None and v2_early is not None:
+    if gh is not None and v2_deep is not None:
         m50, miqr, d2_50, d2_iqr, e2_50, e2_iqr, d3_50, d3_iqr, wd2, we2, wd3, hinge = (float(v) for v in gh["stats"])
 
         def _res(x, mu_g, proj_g):
@@ -247,8 +258,10 @@ def score_v14_bank(
 
         zm = (multi_quantile_map_score(heatmap) - m50) / miqr
         zd2 = (_res(v2_deep, gh["mu_d2"], gh["proj_d2"]) - d2_50) / d2_iqr
-        ze2 = (_res(v2_early, gh["mu_e2"], gh["proj_e2"]) - e2_50) / e2_iqr
-        score = zm + wd2 * F.softplus(zd2 - hinge) + we2 * F.softplus(ze2 - hinge)
+        score = zm + wd2 * F.softplus(zd2 - hinge)
+        if "mu_e2" in gh and v2_early is not None and we2 > 0.0:
+            ze2 = (_res(v2_early, gh["mu_e2"], gh["proj_e2"]) - e2_50) / e2_iqr
+            score = score + we2 * F.softplus(ze2 - hinge)
         if "mu_d3" in gh and v3_deep is not None and wd3 > 0.0:
             zd3 = (_res(v3_deep, gh["mu_d3"], gh["proj_d3"]) - d3_50) / d3_iqr
             score = score + wd3 * F.softplus(zd3 - hinge)
@@ -313,38 +326,50 @@ def encode_v14_bank(
             cc = fit_radnorm_coreset_context(
                 spc, btok, ctx_dims=ctx_dims, n_centers=n_centers, use_radnorm=True, device=device
             )
+            if spc is raw_spectra[idx]:
+                cc.pop("ctx_mu", None)
             for k, v in cc.items():
                 fixed_extras[f"{k}_{idx}"] = v
             has_ctx_flags.append(True)
         else:
             has_ctx_flags.append(False)
 
-    if use_pos_head and pos_sp_a is not None and pos_build_a is not None and pos_cal_a is not None:
+    # Always compute geometric pos_gate when pos inputs are given (0 bytes in bank if pos_head is disabled/inactive),
+    # so Auto-HFlip never falsely activates on aligned classes at low budgets (e.g. 64 KiB) when pos_head is omitted.
+    pos_gate_hflip = 0.0
+    if pos_sp_a is not None and pos_build_a is not None and pos_cal_a is not None:
         ph = fit_maxcal_pos_head(
             pos_sp_a, pos_build_a, pos_cal_a,
             sp_b=pos_sp_b, build_b=pos_build_b, cal_b=pos_cal_b,
             device=device,
         )
-        fixed_extras.update(ph)
+        r2_shift = float(ph["pos_stats"][0])
+        pos_gate_hflip = max(0.0, min(1.0, (r2_shift - 0.50) / 0.30))
+        if use_pos_head and float(ph["pos_stats"][1]) > 1e-4:
+            if pos_sp_a is raw_spectra[0]:
+                ph.pop("pos_mu_a", None)
+            fixed_extras.update(ph)
 
     template_extras: dict[str, np.ndarray] = dict(fixed_extras)
     if whiten_beta > 0.0:
+        # Reserve compact placeholder; exact budget shrink/top-up below utilizes actual packed col_w size.
         for idx, sp in enumerate(raw_spectra):
-            template_extras[f"col_w_{idx}"] = np.ones((sp.k_minor,), dtype=np.float16)
+            template_extras[f"col_w_{idx}"] = np.ones((min(sp.k_minor, 32),), dtype=np.float16)
     for idx, hc in enumerate(has_ctx_flags):
         template_extras[f"qcal_{idx}"] = np.ones((2, 2 if hc else 1), dtype=np.float16)
 
-    if use_ghead and build_v2_d is not None and build_v2_e is not None:
+    if use_ghead and build_v2_d is not None:
         dim_g = int(build_v2_d.shape[1])
         kd2 = min(gh_ks[0], max(1, len(build_v2_d) - 1), dim_g - 1)
-        ke2 = min(gh_ks[1], max(1, len(build_v2_e) - 1), dim_g - 1)
         template_extras["gh_mu_d2"] = np.zeros((dim_g,), dtype=np.float16)
         template_extras["gh_pk_d2"] = np.zeros((dim_g // 2, kd2), dtype=np.uint8)
         template_extras["gh_sc_d2"] = np.ones((kd2,), dtype=np.float16)
-        template_extras["gh_mu_e2"] = np.zeros((dim_g,), dtype=np.float16)
-        template_extras["gh_pk_e2"] = np.zeros((dim_g // 2, ke2), dtype=np.uint8)
-        template_extras["gh_sc_e2"] = np.ones((ke2,), dtype=np.float16)
-        if build_v3_d is not None:
+        if gh_ks[1] > 0 and build_v2_e is not None:
+            ke2 = min(gh_ks[1], max(1, len(build_v2_e) - 1), dim_g - 1)
+            template_extras["gh_mu_e2"] = np.zeros((dim_g,), dtype=np.float16)
+            template_extras["gh_pk_e2"] = np.zeros((dim_g // 2, ke2), dtype=np.uint8)
+            template_extras["gh_sc_e2"] = np.ones((ke2,), dtype=np.float16)
+        if gh_ks[2] > 0 and build_v3_d is not None:
             kd3 = min(gh_ks[2], max(1, len(build_v3_d) - 1), dim_g - 1)
             template_extras["gh_mu_d3"] = np.zeros((dim_g,), dtype=np.float16)
             template_extras["gh_pk_d3"] = np.zeros((dim_g // 2, kd3), dtype=np.uint8)
@@ -432,6 +457,32 @@ def encode_v14_bank(
             cur_caps[idx_max] -= 1
             raw_bytes, header, true_bases = _pack(cur_caps, use_hflip_flag=False)
         feasible = len(raw_bytes) <= budget_bytes
+    else:
+        # Greedily reclaim unused slack (from conservative overhead estimates) in proportion to alloc_weights.
+        full_ranks_m = [sp.k_minor for sp in raw_spectra]
+        w_sum_a = max(sum(alloc_weights), 1e-9)
+        w_norm_a = [w / w_sum_a for w in alloc_weights]
+        min_bpc = min((sp.dim // 2 + 2 + (2 if whiten_beta > 0.0 else 0)) for sp in raw_spectra)
+        while budget_bytes - len(raw_bytes) >= min_bpc:
+            cands = [
+                (w_norm_a[i] / max(cur_caps[i], 1e-6), i)
+                for i in range(len(cur_caps))
+                if w_norm_a[i] > 0.0 and cur_caps[i] < full_ranks_m[i]
+            ]
+            if not cands:
+                break
+            cands.sort(reverse=True)
+            added = False
+            for _, i_add in cands:
+                trial = list(cur_caps)
+                trial[i_add] += 1
+                tb, th, t_bases = _pack(trial, use_hflip_flag=False)
+                if len(tb) <= budget_bytes:
+                    cur_caps, raw_bytes, header, true_bases = trial, tb, th, t_bases
+                    added = True
+                    break
+            if not added:
+                break
 
     ld0 = load_v11_bank(raw_bytes, device, compute_diagnostics=False)
 
@@ -456,8 +507,7 @@ def encode_v14_bank(
                     cq90_f = float(torch.quantile(c_f.reshape(-1), 0.90).item())
                     cspr = max(cq90_o - cq50_o, 1e-6)
                     diffs.append(max(abs(cq50_f - cq50_o) / cspr, abs(cq90_f - cq90_o) / cspr))
-        pos_gate = float(ld0["pos_head"]["stats"][1]) if ld0["pos_head"] is not None else 0.0
-        enable_hflip = bool(diffs and max(diffs) <= auto_hflip_thresh and pos_gate < 0.25)
+        enable_hflip = bool(diffs and max(diffs) <= auto_hflip_thresh and pos_gate_hflip < 0.25)
 
     eff_cal_hf = cal_raw_hf if enable_hflip else None
     eff_ctx_hf = cal_ctx_hf if enable_hflip else None
@@ -472,7 +522,7 @@ def encode_v14_bank(
     del ld0
     raw_bytes, header, true_bases = _pack(cur_caps, qcal_overrides=qcal_list, use_hflip_flag=enable_hflip)
 
-    if use_ghead and build_v2_d is not None and build_v2_e is not None and cal_v2_d is not None and cal_v2_e is not None:
+    if use_ghead and build_v2_d is not None and cal_v2_d is not None:
         ld1 = load_v11_bank(raw_bytes, device, compute_diagnostics=False)
         _, cal_hm = score_v14_bank(
             cal_raw, cal_ctx, ld1, device,

@@ -375,19 +375,24 @@ def fit_global_head_v3_int4(
         return (d.square().sum(dim=1) - p.square().sum(dim=1)).clamp_min(0.0).sqrt()
 
     mu_d2, pk_d2, sc_d2, mu_d2_g, proj_d2_g = _fit_one(build_v2_d, k_d2)
-    mu_e2, pk_e2, sc_e2, mu_e2_g, proj_e2_g = _fit_one(build_v2_e, k_e2)
     cd2 = _res(cal_v2_d, mu_d2_g, proj_d2_g)
-    ce2 = _res(cal_v2_e, mu_e2_g, proj_e2_g)
     cm = multi_quantile_map_score(cal_hm)
     m50, m90 = torch.quantile(cm, cm.new_tensor([0.50, 0.90]))
     d2_50, d2_90 = torch.quantile(cd2, cd2.new_tensor([0.50, 0.90]))
-    e2_50, e2_90 = torch.quantile(ce2, ce2.new_tensor([0.50, 0.90]))
 
     out = {
         "gh_mu_d2": mu_d2, "gh_pk_d2": pk_d2, "gh_sc_d2": sc_d2,
-        "gh_mu_e2": mu_e2, "gh_pk_e2": pk_e2, "gh_sc_e2": sc_e2,
     }
-    if build_v3_d is not None and cal_v3_d is not None:
+    if k_e2 > 0 and build_v2_e is not None and cal_v2_e is not None:
+        mu_e2, pk_e2, sc_e2, mu_e2_g, proj_e2_g = _fit_one(build_v2_e, k_e2)
+        ce2 = _res(cal_v2_e, mu_e2_g, proj_e2_g)
+        e2_50, e2_90 = torch.quantile(ce2, ce2.new_tensor([0.50, 0.90]))
+        out.update({"gh_mu_e2": mu_e2, "gh_pk_e2": pk_e2, "gh_sc_e2": sc_e2})
+        e2_50_f, e2_iqr_f, we2_f = float(e2_50), float((e2_90 - e2_50).clamp_min(1e-4)), float(w_e2)
+    else:
+        e2_50_f, e2_iqr_f, we2_f = 0.0, 1.0, 0.0
+
+    if k_d3 > 0 and build_v3_d is not None and cal_v3_d is not None:
         mu_d3, pk_d3, sc_d3, mu_d3_g, proj_d3_g = _fit_one(build_v3_d, k_d3)
         cd3 = _res(cal_v3_d, mu_d3_g, proj_d3_g)
         d3_50, d3_90 = torch.quantile(cd3, cd3.new_tensor([0.50, 0.90]))
@@ -395,17 +400,17 @@ def fit_global_head_v3_int4(
         stats = np.array([
             float(m50), float((m90 - m50).clamp_min(1e-3)),
             float(d2_50), float((d2_90 - d2_50).clamp_min(1e-4)),
-            float(e2_50), float((e2_90 - e2_50).clamp_min(1e-4)),
+            e2_50_f, e2_iqr_f,
             float(d3_50), float((d3_90 - d3_50).clamp_min(1e-4)),
-            float(w_d2), float(w_e2), float(w_d3), float(hinge),
+            float(w_d2), we2_f, float(w_d3), float(hinge),
         ], dtype=np.float32)
     else:
         stats = np.array([
             float(m50), float((m90 - m50).clamp_min(1e-3)),
             float(d2_50), float((d2_90 - d2_50).clamp_min(1e-4)),
-            float(e2_50), float((e2_90 - e2_50).clamp_min(1e-4)),
+            e2_50_f, e2_iqr_f,
             0.0, 1.0,
-            float(0.20), float(0.16), 0.0, float(hinge),
+            float(0.20), (float(0.16) if we2_f > 0.0 else 0.0), 0.0, float(hinge),
         ], dtype=np.float32)
     out["gh_stats"] = stats
     return out

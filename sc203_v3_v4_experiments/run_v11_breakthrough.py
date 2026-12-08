@@ -219,6 +219,7 @@ def fit_maxcal_pos_head(
     pos_dims: int = 16,
     grid_size: int = 14,
     window_radius: int = 1,
+    min_cal_samples: int = 24,
     device: torch.device,
 ) -> dict[str, np.ndarray]:
     """Fit 14x14 shift-tolerant Positional Head with per-cell MAX-CAL (max_cal(y,x)) hinge baseline.
@@ -280,7 +281,9 @@ def fit_maxcal_pos_head(
     glob_var = (c_grid - c_grid.mean(dim=(0, 2, 3), keepdim=True)).square().sum(dim=1).mean().clamp_min(1e-6)
     pos_mse = d_cal.square().mean()
     r2_shift = float((1.0 - pos_mse / glob_var).clamp(0.0, 1.0).item())
-    gate = max(0.0, min(1.0, (r2_shift - 0.50) / 0.30))
+    raw_gate = max(0.0, min(1.0, (r2_shift - 0.50) / 0.30))
+    # Finite-sample guard: per-cell max_c over 196 cells under-estimates normal ceiling when N_cal is small.
+    gate = raw_gate if len(cal_a) >= min_cal_samples else 0.0
 
     cell_cal = torch.stack([max_c, spread_eff], dim=0)  # (2, G, G)
     stats = np.array([float(r2_shift), float(gate), float(window_radius), float(1 if is_dual else 0)], dtype=np.float32)
@@ -323,7 +326,11 @@ def load_v11_bank(
             if dim not in c_d_cache:
                 c_d_cache[dim] = dct2_matrix(dim, device=device, dtype=torch.float32)
             v_hat = unpack_dequant_int4_columns(extra[f"ctx_basis_{idx}"], extra[f"ctx_scales_{idx}"], dim, device)
-            head["ctx_mu"] = torch.as_tensor(extra[f"ctx_mu_{idx}"], device=device, dtype=torch.float32)
+            head["ctx_mu"] = (
+                torch.as_tensor(extra[f"ctx_mu_{idx}"], device=device, dtype=torch.float32)
+                if f"ctx_mu_{idx}" in extra
+                else head["mu"]
+            )
             head["ctx_proj"] = c_d_cache[dim].T @ v_hat
             centers = unpack_dequant_int4_rows(extra[f"ctx_centers_{idx}"], extra[f"ctx_cscales_{idx}"], device)
             head["ctx_centers"] = centers
@@ -343,14 +350,19 @@ def load_v11_bank(
         )
 
     if "pos_stats" in extra:
-        dim0 = int(extra["pos_mu_a"].shape[0])
+        mu_a = (
+            torch.as_tensor(extra["pos_mu_a"], device=device, dtype=torch.float32)
+            if "pos_mu_a" in extra
+            else ld["heads"][0]["mu"]
+        )
+        dim0 = int(mu_a.shape[0])
         if dim0 not in c_d_cache:
             c_d_cache[dim0] = dct2_matrix(dim0, device=device, dtype=torch.float32)
         p_a = c_d_cache[dim0].T @ unpack_dequant_int4_columns(extra["pos_pk_a"], extra["pos_sc_a"], dim0, device)
         pq = torch.as_tensor(extra["pos_proto"], device=device, dtype=torch.float32)
         psc = torch.as_tensor(extra["pos_psc"], device=device, dtype=torch.float32)
         ph = {
-            "mu_a": torch.as_tensor(extra["pos_mu_a"], device=device, dtype=torch.float32),
+            "mu_a": mu_a,
             "proj_a": p_a,
             "proto": pq * psc[:, None, None],
             "ccal": torch.as_tensor(extra["pos_ccal"], device=device, dtype=torch.float32),
@@ -368,10 +380,11 @@ def load_v11_bank(
         gh = {
             "mu_d2": torch.as_tensor(extra["gh_mu_d2"], device=device, dtype=torch.float32),
             "proj_d2": unpack_dequant_int4_columns(extra["gh_pk_d2"], extra["gh_sc_d2"], dim_g, device),
-            "mu_e2": torch.as_tensor(extra["gh_mu_e2"], device=device, dtype=torch.float32),
-            "proj_e2": unpack_dequant_int4_columns(extra["gh_pk_e2"], extra["gh_sc_e2"], dim_g, device),
             "stats": extra["gh_stats"].astype(np.float32),
         }
+        if "gh_mu_e2" in extra:
+            gh["mu_e2"] = torch.as_tensor(extra["gh_mu_e2"], device=device, dtype=torch.float32)
+            gh["proj_e2"] = unpack_dequant_int4_columns(extra["gh_pk_e2"], extra["gh_sc_e2"], dim_g, device)
         if "gh_mu_d3" in extra:
             gh["mu_d3"] = torch.as_tensor(extra["gh_mu_d3"], device=device, dtype=torch.float32)
             gh["proj_d3"] = unpack_dequant_int4_columns(extra["gh_pk_d3"], extra["gh_sc_d3"], dim_g, device)
