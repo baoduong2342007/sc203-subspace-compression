@@ -1,0 +1,90 @@
+{
+  "archive_bytes": 15611293400,
+  "archive_file": "mvtec_ad2_submission_S2_64k.tar.gz",
+  "archive_sha256": "e1e8b6c89c658c91f668172ee5671454ad591749dc4b66742dff8b90eeb9e5f4",
+  "arm": "S2_64k",
+  "categories": [
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "5ad1726a3d7c470b0d74920b2dfb805aee1367d66af47a056cf947aeee49daac",
+      "category": "can",
+      "exported_counts": {
+        "test_private": 321,
+        "test_private_mixed": 321
+      },
+      "val_thr_995": 0.6705427765846252
+    },
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "93241fef66befab3680a5f497052e342f0350691128556a7b68f44a11e9046dc",
+      "category": "fabric",
+      "exported_counts": {
+        "test_private": 314,
+        "test_private_mixed": 314
+      },
+      "val_thr_995": 0.4333980679512024
+    },
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "5d692fd0d366eef7f757c04ebeeaa6defb567323d8d71ee3586566faa9a0b67f",
+      "category": "fruit_jelly",
+      "exported_counts": {
+        "test_private": 255,
+        "test_private_mixed": 255
+      },
+      "val_thr_995": 0.7548076510429382
+    },
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "ac61fc4e9da7d5a7537da0fb496bbd31e450a233e8b927d22e3031d7dd0301e1",
+      "category": "rice",
+      "exported_counts": {
+        "test_private": 277,
+        "test_private_mixed": 277
+      },
+      "val_thr_995": 0.3026987612247467
+    },
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "b1837719eec9f5645e9bf527e930d3863ee88f420ca5f2fab2d75dfc4ecba6c5",
+      "category": "sheet_metal",
+      "exported_counts": {
+        "test_private": 142,
+        "test_private_mixed": 142
+      },
+      "val_thr_995": 0.3241983950138092
+    },
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "e19c70e6e0fa919f1797f53b641e9887540409aa76e8452d1d777a41622756d6",
+      "category": "vial",
+      "exported_counts": {
+        "test_private": 276,
+        "test_private_mixed": 276
+      },
+      "val_thr_995": 0.6216537356376648
+    },
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "3a345cf01e9ea5016730c734bebea529bb515ce6557d3cd3207914a993444775",
+      "category": "wallplugs",
+      "exported_counts": {
+        "test_private": 232,
+        "test_private_mixed": 232
+      },
+      "val_thr_995": 0.44840729236602783
+    },
+    {
+      "bank_raw_bytes": 65503,
+      "bank_sha256": "8c8ba583841ee8690e0b615e981c170cc461077aa81e8bdc3ba365fceba7074d",
+      "category": "walnuts",
+      "exported_counts": {
+        "test_private": 228,
+        "test_private_mixed": 228
+      },
+      "val_thr_995": 0.5748003125190735
+    }
+  ],
+  "pre_lock_manifest_sha256": "d8ed16f3e0282eba9dbba7332f5d22d38b2d333f2bdfb632beac06b20c961852",
+  "protocol_version": "sc203-stage8-paper-closure-2026-12"
+}

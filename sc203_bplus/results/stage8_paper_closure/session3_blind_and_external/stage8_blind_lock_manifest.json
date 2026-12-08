@@ -1,0 +1,32 @@
+{
+  "confirmatory_family_kolektor": [
+    "S2_64k_vs_C1_64k",
+    "S2_64k_vs_CoresetINT8_64k",
+    "S2_64k_vs_CoresetPQ_64k"
+  ],
+  "equivalence_margin_pp": 0.5,
+  "locked_from": "Dev-27 equal-dataset macro ONLY (zero external/blind peeking)",
+  "locked_pq_k_by_budget": {
+    "128k": 32,
+    "256k": 64,
+    "64k": 16
+  },
+  "locked_single_scale": "784",
+  "primary_blind_arm_ad2_private": "S2_gptq_int4",
+  "primary_blind_budget_ad2_private": "64k",
+  "primary_metric": "aupro_05_all_regions",
+  "protocol_version": "sc203-stage8-paper-closure-2026-12",
+  "runtime": {
+    "compute_capability": "sm_89",
+    "cuda_version": "13.0",
+    "fingerprint_sha256": "a7cf9430c0a48ffdd29d89662af1600bbb2af158bcd999fdf75bfec2ca8bf0a4",
+    "gpu_name": "NVIDIA L4",
+    "gpu_tier": "L4",
+    "sdp_backends": {
+      "flash_sdp_enabled": true,
+      "math_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true
+    },
+    "torch_version": "2.14.1+cu130"
+  }
+}

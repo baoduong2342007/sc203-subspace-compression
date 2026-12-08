@@ -1,0 +1,72 @@
+[
+  {
+    "ci95_high_pp": 16.32783923712274,
+    "ci95_low_pp": 14.264773964172369,
+    "contrast": "BLK_mid_vs_early_S2_64k",
+    "dev_equal_macro_mean_pp": 15.300536050714305,
+    "mvtec_mean_pp": 13.722378506268765,
+    "n_resamples": 10000,
+    "verdict_050": "WIN",
+    "visa_mean_pp": 16.878693595159845
+  },
+  {
+    "ci95_high_pp": 1.1827677577150433,
+    "ci95_low_pp": 0.10448502856302781,
+    "contrast": "BLK_mid_vs_late_S2_64k",
+    "dev_equal_macro_mean_pp": 0.6405731985198523,
+    "mvtec_mean_pp": 1.6925511320457132,
+    "n_resamples": 10000,
+    "verdict_050": "INCONCLUSIVE",
+    "visa_mean_pp": -0.4114047350060087
+  },
+  {
+    "ci95_high_pp": 16.92723542270536,
+    "ci95_low_pp": 14.856381388985286,
+    "contrast": "BLK_mid_vs_early_FP16",
+    "dev_equal_macro_mean_pp": 15.861616170120508,
+    "mvtec_mean_pp": 13.611415530526253,
+    "n_resamples": 10000,
+    "verdict_050": "WIN",
+    "visa_mean_pp": 18.111816809714767
+  },
+  {
+    "ci95_high_pp": 2.057360241892336,
+    "ci95_low_pp": 1.0973101723495449,
+    "contrast": "BLK_mid_vs_late_FP16",
+    "dev_equal_macro_mean_pp": 1.5703277042704478,
+    "mvtec_mean_pp": 2.6811890477174014,
+    "n_resamples": 10000,
+    "verdict_050": "WIN",
+    "visa_mean_pp": 0.4594663608234944
+  },
+  {
+    "ci95_high_pp": 8.481742302479043,
+    "ci95_low_pp": 7.539796226712042,
+    "contrast": "BLK_early_S2_vs_C1_64k",
+    "dev_equal_macro_mean_pp": 8.005767284018507,
+    "mvtec_mean_pp": 6.760140649692205,
+    "n_resamples": 10000,
+    "verdict_050": "WIN",
+    "visa_mean_pp": 9.251393918344808
+  },
+  {
+    "ci95_high_pp": 0.864803373037786,
+    "ci95_low_pp": 0.5177245999482171,
+    "contrast": "BLK_mid_S2_vs_C1_64k",
+    "dev_equal_macro_mean_pp": 0.6918369267116765,
+    "mvtec_mean_pp": 0.4746271364307756,
+    "n_resamples": 10000,
+    "verdict_050": "WIN",
+    "visa_mean_pp": 0.9090467169925774
+  },
+  {
+    "ci95_high_pp": 0.971700710575914,
+    "ci95_low_pp": 0.5613885771453766,
+    "contrast": "BLK_late_S2_vs_C1_64k",
+    "dev_equal_macro_mean_pp": 0.7651362904035967,
+    "mvtec_mean_pp": 0.2539337544627594,
+    "n_resamples": 10000,
+    "verdict_050": "WIN",
+    "visa_mean_pp": 1.276338826344434
+  }
+]

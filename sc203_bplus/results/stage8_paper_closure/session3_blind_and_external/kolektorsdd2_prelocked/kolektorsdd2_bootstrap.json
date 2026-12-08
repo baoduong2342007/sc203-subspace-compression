@@ -1,0 +1,132 @@
+[
+  {
+    "bonf_k3_high_pp": 0.9288555404260177,
+    "bonf_k3_low_pp": 0.1434552153144511,
+    "boot_mean_pp": 0.49152005487710565,
+    "ci95_high_pp": 0.8360774228982145,
+    "ci95_low_pp": 0.1990668690367875,
+    "contrast": "S2_64k_vs_C1_64k",
+    "key_a": "S2_64k",
+    "key_b": "C1_64k"
+  },
+  {
+    "bonf_k3_high_pp": 0.7263058082480705,
+    "bonf_k3_low_pp": -0.24766926450523807,
+    "boot_mean_pp": 0.24656153868654274,
+    "ci95_high_pp": 0.6313162801597236,
+    "ci95_low_pp": -0.156043779801876,
+    "contrast": "S2_64k_vs_Bplus_64k",
+    "key_a": "S2_64k",
+    "key_b": "Bplus_64k"
+  },
+  {
+    "bonf_k3_high_pp": 1.6549211843873552,
+    "bonf_k3_low_pp": 0.3601209161002908,
+    "boot_mean_pp": 0.9483161180538409,
+    "ci95_high_pp": 1.5124859474606418,
+    "ci95_low_pp": 0.45856586514449793,
+    "contrast": "S2_64k_vs_TopS1_64k",
+    "key_a": "S2_64k",
+    "key_b": "top_s1_64k"
+  },
+  {
+    "bonf_k3_high_pp": 1.7687300709424874,
+    "bonf_k3_low_pp": 0.4009754423654935,
+    "boot_mean_pp": 1.020474603760588,
+    "ci95_high_pp": 1.6259634366375446,
+    "ci95_low_pp": 0.4950076271240744,
+    "contrast": "S2_64k_vs_TopS2_64k",
+    "key_a": "S2_64k",
+    "key_b": "top_s2_64k"
+  },
+  {
+    "bonf_k3_high_pp": 36.6222326242003,
+    "bonf_k3_low_pp": 26.83783452725292,
+    "boot_mean_pp": 31.664265337382343,
+    "ci95_high_pp": 35.6374953230685,
+    "ci95_low_pp": 27.708799577977974,
+    "contrast": "S2_64k_vs_DiagLW",
+    "key_a": "S2_64k",
+    "key_b": "diag_lw"
+  },
+  {
+    "bonf_k3_high_pp": 0.9006071479034997,
+    "bonf_k3_low_pp": -0.13535523070607847,
+    "boot_mean_pp": 0.33679759739586623,
+    "ci95_high_pp": 0.7858667810205372,
+    "ci95_low_pp": -0.0572826383683142,
+    "contrast": "S2_64k_vs_FullMahalLW",
+    "key_a": "S2_64k",
+    "key_b": "full_mahal_lw"
+  },
+  {
+    "bonf_k3_high_pp": 13.891212862255472,
+    "bonf_k3_low_pp": 6.042104462916633,
+    "boot_mean_pp": 9.546594335823205,
+    "ci95_high_pp": 12.919185692549139,
+    "ci95_low_pp": 6.556639395459485,
+    "contrast": "S2_64k_vs_CoresetINT8_64k",
+    "key_a": "S2_64k",
+    "key_b": "coreset_int8_64k"
+  },
+  {
+    "bonf_k3_high_pp": 7.397638796844318,
+    "bonf_k3_low_pp": 2.805963807156082,
+    "boot_mean_pp": 4.839055436587239,
+    "ci95_high_pp": 6.859520188161416,
+    "ci95_low_pp": 3.1198111032928972,
+    "contrast": "S2_64k_vs_CoresetPQ_64k",
+    "key_a": "S2_64k",
+    "key_b": "coreset_pq_64k"
+  },
+  {
+    "bonf_k3_high_pp": 5.188570083332331,
+    "bonf_k3_low_pp": 1.4484055131969071,
+    "boot_mean_pp": 3.1027623122620094,
+    "ci95_high_pp": 4.783080348813124,
+    "ci95_low_pp": 1.728929329645913,
+    "contrast": "S2_64k_vs_RPPCA_64k",
+    "key_a": "S2_64k",
+    "key_b": "rp_pca_64k"
+  },
+  {
+    "bonf_k3_high_pp": 3.0245784801522104,
+    "bonf_k3_low_pp": 0.4389742012223394,
+    "boot_mean_pp": 1.4733360275776661,
+    "ci95_high_pp": 2.6869165897793725,
+    "ci95_low_pp": 0.5698243150607063,
+    "contrast": "S2_64k_vs_Single_64k",
+    "key_a": "S2_64k",
+    "key_b": "single_64k"
+  },
+  {
+    "bonf_k3_high_pp": 0.14572654641908797,
+    "bonf_k3_low_pp": -0.030671965778830412,
+    "boot_mean_pp": 0.05424412197981569,
+    "ci95_high_pp": 0.12813011017415027,
+    "ci95_low_pp": -0.014642134725725842,
+    "contrast": "S2_full_vs_top_fp16_full",
+    "key_a": "S2_full",
+    "key_b": "top_fp16_full"
+  },
+  {
+    "bonf_k3_high_pp": 0.0019908975056341103,
+    "bonf_k3_low_pp": -0.029501389477817053,
+    "boot_mean_pp": -0.011738403292161298,
+    "ci95_high_pp": -0.00012082500821742022,
+    "ci95_low_pp": -0.026028498987837323,
+    "contrast": "Bplus_full_vs_top_fp16_full",
+    "key_a": "Bplus_full",
+    "key_b": "top_fp16_full"
+  },
+  {
+    "bonf_k3_high_pp": 2.4522655351867826,
+    "bonf_k3_low_pp": -0.13676040758724306,
+    "boot_mean_pp": 0.8964213470333485,
+    "ci95_high_pp": 2.073097919462376,
+    "ci95_low_pp": 0.012742432619011207,
+    "contrast": "Bplus_256k_vs_CoresetPQ_256k",
+    "key_a": "Bplus_256k",
+    "key_b": "coreset_pq_256k"
+  }
+]

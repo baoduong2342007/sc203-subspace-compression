@@ -1,0 +1,272 @@
+{
+  "Bplus_128k": {
+    "arm": "Bplus_int8",
+    "bank_sha256": "327f5f511b4032890a9b8f2636995cf655cf957902e1696f9ed54cd78fe1953b",
+    "budget": "128k",
+    "feasible": true,
+    "pred_map_sha256": "e4d4e93f54c6c59d795cd7706f055ad489c3c6f51ed271a7727e324e52bd6537",
+    "raw_bytes": 130009,
+    "slack_bytes": 1063
+  },
+  "Bplus_256k": {
+    "arm": "Bplus_int8",
+    "bank_sha256": "d8ca4c5717f95e7a24149eb0318b3d0becab1ebe0f5e9fda3fe186e040baa14f",
+    "budget": "256k",
+    "feasible": true,
+    "pred_map_sha256": "46f9153ae074595fb843fd92aae1c95f5cb2c1dd0295820e789d701ef8a267ac",
+    "raw_bytes": 239357,
+    "slack_bytes": 22787
+  },
+  "Bplus_64k": {
+    "arm": "Bplus_int8",
+    "bank_sha256": "b8d6b5861de6fb1e9d88ce1587f1f5815ea99150339f0a5966b09e86d7fff082",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "c65d26af24f9b64bfbb9f7fb77ab61450febae88ccf5a71152a2f5c6453ec23d",
+    "raw_bytes": 65327,
+    "slack_bytes": 209
+  },
+  "Bplus_full": {
+    "arm": "Bplus_int8",
+    "bank_sha256": "243383c92b03bcb53f41971e15dfaa8b26d1ba3774662b1211f54ebd5ae8d0cb",
+    "budget": "full",
+    "feasible": true,
+    "pred_map_sha256": "167703e2fb5e5e4625b1f29dd1f2aa567ab21e42284f26d520efbeaa3ba35039",
+    "raw_bytes": 244747,
+    "slack_bytes": 0
+  },
+  "C1_128k": {
+    "arm": "C1_left_dct_rtn",
+    "bank_sha256": "15d1c93bf1e294e5e328def7bf05aea582772560cd5f540136c9d0df33fbcc54",
+    "budget": "128k",
+    "feasible": true,
+    "pred_map_sha256": "b13f30a242fdbf44ac1b8c3d891aac4283dbbe46ac89e44b15afbf7835844af3",
+    "raw_bytes": 120707,
+    "slack_bytes": 10365
+  },
+  "C1_256k": {
+    "arm": "C1_left_dct_rtn",
+    "bank_sha256": "81ae862b689e0b402fbe48476fc291d1aedb70fb61e0052daf2d11c1776f2d25",
+    "budget": "256k",
+    "feasible": true,
+    "pred_map_sha256": "923edb7500183d3fbd5e2a5669814bcb1611a0b49a15214d67e9f5cff1cc20dc",
+    "raw_bytes": 124567,
+    "slack_bytes": 137577
+  },
+  "C1_64k": {
+    "arm": "C1_left_dct_rtn",
+    "bank_sha256": "c27a5c3926fc4bc66fa8001552951eda8930855d0a9293ebac24104b6ef5084e",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "6a0d3cfab28554ea6d6882e23edb2d1e603ab2ec6688ea5c9342b2f6f9eee033",
+    "raw_bytes": 65503,
+    "slack_bytes": 33
+  },
+  "C1_full": {
+    "arm": "C1_left_dct_rtn",
+    "bank_sha256": "81ae862b689e0b402fbe48476fc291d1aedb70fb61e0052daf2d11c1776f2d25",
+    "budget": "full",
+    "feasible": true,
+    "pred_map_sha256": "923edb7500183d3fbd5e2a5669814bcb1611a0b49a15214d67e9f5cff1cc20dc",
+    "raw_bytes": 124567,
+    "slack_bytes": 0
+  },
+  "S2_128k": {
+    "arm": "S2_gptq_int4",
+    "bank_sha256": "9c5d2cea3b66d4fecce5a64e2fb8269dc4f48d530e9807f16595fae320ac2f59",
+    "budget": "128k",
+    "feasible": true,
+    "pred_map_sha256": "044c80a5dcea0950661cdc9bab7c346ff371fd632e7f4b497bff3b2c54a2a402",
+    "raw_bytes": 120707,
+    "slack_bytes": 10365
+  },
+  "S2_256k": {
+    "arm": "S2_gptq_int4",
+    "bank_sha256": "badd98758801c2bed6b81baf009e64897357404977a346e21ee1270a67bf05f4",
+    "budget": "256k",
+    "feasible": true,
+    "pred_map_sha256": "c96b8e2b1a7409eb12cd8f0f413392b30329a52512190f62ab827f7fe13d18e8",
+    "raw_bytes": 124567,
+    "slack_bytes": 137577
+  },
+  "S2_64k": {
+    "arm": "S2_gptq_int4",
+    "bank_sha256": "1260ab0435f6eefa5b327a04b6ea9d87de7e54d01afc2d2dea4fab70fb05f138",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "a1b8a2f50725c8564d21655de3993b6f06153c7a4290168567c424862d4ff5d1",
+    "raw_bytes": 65503,
+    "slack_bytes": 33
+  },
+  "S2_full": {
+    "arm": "S2_gptq_int4",
+    "bank_sha256": "badd98758801c2bed6b81baf009e64897357404977a346e21ee1270a67bf05f4",
+    "budget": "full",
+    "feasible": true,
+    "pred_map_sha256": "c96b8e2b1a7409eb12cd8f0f413392b30329a52512190f62ab827f7fe13d18e8",
+    "raw_bytes": 124567,
+    "slack_bytes": 0
+  },
+  "coreset_int8_128k": {
+    "arm": "coreset_int8",
+    "bank_sha256": "0b976da69a12b606e4bf3dbcd9aff61652d1a447ea016a43703f6ee317c29764",
+    "budget": "128k",
+    "feasible": true,
+    "pred_map_sha256": "e5064cea5739b22b84fbfc33f57c06c43a6584b0a31d33aa51e2d7671ebe411e",
+    "raw_bytes": 130637,
+    "slack_bytes": 435
+  },
+  "coreset_int8_256k": {
+    "arm": "coreset_int8",
+    "bank_sha256": "f30f11f5be85c902aba7fe56c016a36a290b771a2e41a99d651cdb6c09c614cd",
+    "budget": "256k",
+    "feasible": true,
+    "pred_map_sha256": "cfe7e32f7a848a6fe27c0667c5a427f27c12601ac163afd28a9af470fa1d3ecd",
+    "raw_bytes": 261545,
+    "slack_bytes": 599
+  },
+  "coreset_int8_64k": {
+    "arm": "coreset_int8",
+    "bank_sha256": "85b7606ad4b2c3d6ca764de30f0f0a039dff73fec59ced8f64a406297d742316",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "6872e37dcadb4a880833ecceb70788ebc2e9797cb010094a57536a16d4885652",
+    "raw_bytes": 65185,
+    "slack_bytes": 351
+  },
+  "coreset_pq_128k": {
+    "arm": "coreset_pq_K32",
+    "bank_sha256": "2087b24d57e967aaddadfd67b6db2fedc05d2aad50d78bf09d118253477f1b6e",
+    "budget": "128k",
+    "feasible": true,
+    "pred_map_sha256": "f124ab43b5285897493b9c7fd6e5877b423418a14f3c5eb239cdafbefc4636d4",
+    "raw_bytes": 131041,
+    "slack_bytes": 31
+  },
+  "coreset_pq_256k": {
+    "arm": "coreset_pq_K64",
+    "bank_sha256": "5f525ab12e63f7717a5fd5d1edc5d3776910cc6640d1d678baa0359a162d9a9a",
+    "budget": "256k",
+    "feasible": true,
+    "pred_map_sha256": "6535ae71e399d2fdb007ebcc1b3657dbf5edbca8c921e11c52e657b7572e969a",
+    "raw_bytes": 262093,
+    "slack_bytes": 51
+  },
+  "coreset_pq_64k": {
+    "arm": "coreset_pq_K16",
+    "bank_sha256": "c08410a3e88f4af38a6fc365e11038165282d6c6aa18ea2376d97e4a6a6ae835",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "01476f4164748aaeef560df2df67b16747806e757c714195e722ee9d4dffa18e",
+    "raw_bytes": 65495,
+    "slack_bytes": 41
+  },
+  "diag_lw": {
+    "arm": "diag_lw",
+    "bank_sha256": "b2732b108280a227c7ab6a6d30453e6929ff093ba2b7347632b8cc8ea39f6c11",
+    "budget": "floor_6k",
+    "feasible": true,
+    "pred_map_sha256": "c0d268de1b7fdfd4bdc7972d279d9fd9698b9e9c8064d96987d22fcb73fe565e",
+    "raw_bytes": 6517,
+    "slack_bytes": 0
+  },
+  "full_mahal_lw": {
+    "arm": "full_mahalanobis_lw",
+    "bank_sha256": "3caa837b71c849f9defafeaf3590de07327e0eb5ecd59dbf2b7254b74e5ef9a5",
+    "budget": "full_1156k",
+    "feasible": true,
+    "pred_map_sha256": "08abe0f7d5131c665ee411c43669a54df26211dc5459879bebc2a99f08067130",
+    "raw_bytes": 1184618,
+    "slack_bytes": 0
+  },
+  "mean_only": {
+    "arm": "mean_only",
+    "bank_sha256": "8f187dce3842cdcc91ca9f9aa2a2974b1c1a9e25e1d8438dcf9c58758841af40",
+    "budget": "floor_3k",
+    "feasible": true,
+    "pred_map_sha256": "d3ffd7a2cc353dfedc0e1a7019621ea5f761291fcac0f0d51ada10eb9c6d6152",
+    "raw_bytes": 3284,
+    "slack_bytes": 0
+  },
+  "rp_pca_128k": {
+    "arm": "rp_pca_fp16",
+    "bank_sha256": "3e012d815d6c7d1e124fcd14a1797539671b887c85b131abcaa5565f73f52431",
+    "budget": "128k",
+    "feasible": true,
+    "pred_map_sha256": "ec313efae97136476454f8a20ab8c477b488d86037ca07a9fb1b9ac860b4ba52",
+    "raw_bytes": 44616,
+    "slack_bytes": 86456
+  },
+  "rp_pca_256k": {
+    "arm": "rp_pca_fp16",
+    "bank_sha256": "e53452b3ad9f482faaf6d546f2818613bb6ebfc00a36f85650a9dda713d81c8b",
+    "budget": "256k",
+    "feasible": true,
+    "pred_map_sha256": "394a6875469b327cb8597abe16a9f82d28ac0c5bb85f0edc9bb7fed1971f1907",
+    "raw_bytes": 95530,
+    "slack_bytes": 166614
+  },
+  "rp_pca_64k": {
+    "arm": "rp_pca_fp16",
+    "bank_sha256": "d2f56aa633ff78b0839f9756980f49e724824e19c735b413ad41faa5afc51c2c",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "41d228f9b201c6f6bc67d88f6a13ecccf13d81ac8442444ba0955c36cea9b384",
+    "raw_bytes": 21693,
+    "slack_bytes": 43843
+  },
+  "single_128k": {
+    "arm": "single_784_S2",
+    "bank_sha256": "4aef7ea01b4234e99142b32ec7c4614c9bafb27b649761e91a755f34d8a4df9e",
+    "budget": "128k",
+    "feasible": true,
+    "pred_map_sha256": "d4c5c93fb2f1cd63a52ad4aa141bd1e4e017625f1665c549661fc862279e2cad",
+    "raw_bytes": 69115,
+    "slack_bytes": 61957
+  },
+  "single_256k": {
+    "arm": "single_784_S2",
+    "bank_sha256": "4aef7ea01b4234e99142b32ec7c4614c9bafb27b649761e91a755f34d8a4df9e",
+    "budget": "256k",
+    "feasible": true,
+    "pred_map_sha256": "d4c5c93fb2f1cd63a52ad4aa141bd1e4e017625f1665c549661fc862279e2cad",
+    "raw_bytes": 69115,
+    "slack_bytes": 193029
+  },
+  "single_64k": {
+    "arm": "single_784_S2",
+    "bank_sha256": "825db532a806ec40b84fd63ec7793dde25b7e7ea5f8afae2a5f84cddde7523c1",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "af1b951620a2b249ef90531e4b33622e50679b72fa5db28d3ba210d994b67b25",
+    "raw_bytes": 65255,
+    "slack_bytes": 281
+  },
+  "top_fp16_full": {
+    "arm": "top_fp16",
+    "bank_sha256": "d80da97dcbbf9f6064f53feb212ae6fe1fb70d1159ff16820853423306ecc9ee",
+    "budget": "full",
+    "feasible": true,
+    "pred_map_sha256": "b0d43669d301669ff2f854806b2c5e289627f84c521a32a83f29e7eb2dca6523",
+    "raw_bytes": 1882150,
+    "slack_bytes": 0
+  },
+  "top_s1_64k": {
+    "arm": "top_left_dct_s1",
+    "bank_sha256": "958a41ca121abea363d5eca6c4a512f402644dac297c7b8a404f85f9df22ce9e",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "614f62451219a9cf5ea742bdc17dacece9c2608f82a94f48a10b4bc8e82be8b4",
+    "raw_bytes": 65494,
+    "slack_bytes": 42
+  },
+  "top_s2_64k": {
+    "arm": "top_left_dct_s2",
+    "bank_sha256": "1df284ec1dd1dfea3d495406c626041de7d9fd06c3874b489defcbd8fa8958ac",
+    "budget": "64k",
+    "feasible": true,
+    "pred_map_sha256": "32c4a2bd1009da149029110a73924e19d24f567181b9f6612854f5660c060bee",
+    "raw_bytes": 65494,
+    "slack_bytes": 42
+  }
+}

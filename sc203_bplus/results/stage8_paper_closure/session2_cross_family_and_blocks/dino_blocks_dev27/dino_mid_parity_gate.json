@@ -1,0 +1,18 @@
+{
+  "exact_fp16_392": true,
+  "exact_fp16_784": true,
+  "max_abs_diff_392": 0.0,
+  "max_abs_diff_784": 0.0,
+  "passed": true,
+  "shape_392": [
+    4,
+    784,
+    768
+  ],
+  "shape_784": [
+    4,
+    3136,
+    768
+  ],
+  "shape_ok": true
+}

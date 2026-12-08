@@ -1,0 +1,10 @@
+{
+  "dataset": "kolektorsdd2",
+  "label_type": "PRE_LOCKED_EXTERNAL_HOLDOUT_UNSEEN_BY_S2",
+  "n_build": 128,
+  "n_test": 1004,
+  "protocol_version": "sc203-stage8-paper-closure-2026-12",
+  "provenance_note": "Legacy SC203 v2 was previously evaluated on KolektorSDD2; Stage 7 S2 and Stage 8 Table 8 baselines were never evaluated or tuned on KolektorSDD2.",
+  "split_digest": "8f9f2f304d7a4c92dcf738036338a0485060ee795fedce427ed8a02d114c4940",
+  "stage8_blind_lock_sha256": "d8ed16f3e0282eba9dbba7332f5d22d38b2d333f2bdfb632beac06b20c961852"
+}

@@ -1,0 +1,127 @@
+{
+  "block_groups": {
+    "early_1_4": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "late_8_11": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "mid_5_8": [
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "bootstrap": [
+    {
+      "ci95_high_pp": 16.32783923712274,
+      "ci95_low_pp": 14.264773964172369,
+      "contrast": "BLK_mid_vs_early_S2_64k",
+      "dev_equal_macro_mean_pp": 15.300536050714305,
+      "mvtec_mean_pp": 13.722378506268765,
+      "n_resamples": 10000,
+      "verdict_050": "WIN",
+      "visa_mean_pp": 16.878693595159845
+    },
+    {
+      "ci95_high_pp": 1.1827677577150433,
+      "ci95_low_pp": 0.10448502856302781,
+      "contrast": "BLK_mid_vs_late_S2_64k",
+      "dev_equal_macro_mean_pp": 0.6405731985198523,
+      "mvtec_mean_pp": 1.6925511320457132,
+      "n_resamples": 10000,
+      "verdict_050": "INCONCLUSIVE",
+      "visa_mean_pp": -0.4114047350060087
+    },
+    {
+      "ci95_high_pp": 16.92723542270536,
+      "ci95_low_pp": 14.856381388985286,
+      "contrast": "BLK_mid_vs_early_FP16",
+      "dev_equal_macro_mean_pp": 15.861616170120508,
+      "mvtec_mean_pp": 13.611415530526253,
+      "n_resamples": 10000,
+      "verdict_050": "WIN",
+      "visa_mean_pp": 18.111816809714767
+    },
+    {
+      "ci95_high_pp": 2.057360241892336,
+      "ci95_low_pp": 1.0973101723495449,
+      "contrast": "BLK_mid_vs_late_FP16",
+      "dev_equal_macro_mean_pp": 1.5703277042704478,
+      "mvtec_mean_pp": 2.6811890477174014,
+      "n_resamples": 10000,
+      "verdict_050": "WIN",
+      "visa_mean_pp": 0.4594663608234944
+    },
+    {
+      "ci95_high_pp": 8.481742302479043,
+      "ci95_low_pp": 7.539796226712042,
+      "contrast": "BLK_early_S2_vs_C1_64k",
+      "dev_equal_macro_mean_pp": 8.005767284018507,
+      "mvtec_mean_pp": 6.760140649692205,
+      "n_resamples": 10000,
+      "verdict_050": "WIN",
+      "visa_mean_pp": 9.251393918344808
+    },
+    {
+      "ci95_high_pp": 0.864803373037786,
+      "ci95_low_pp": 0.5177245999482171,
+      "contrast": "BLK_mid_S2_vs_C1_64k",
+      "dev_equal_macro_mean_pp": 0.6918369267116765,
+      "mvtec_mean_pp": 0.4746271364307756,
+      "n_resamples": 10000,
+      "verdict_050": "WIN",
+      "visa_mean_pp": 0.9090467169925774
+    },
+    {
+      "ci95_high_pp": 0.971700710575914,
+      "ci95_low_pp": 0.5613885771453766,
+      "contrast": "BLK_late_S2_vs_C1_64k",
+      "dev_equal_macro_mean_pp": 0.7651362904035967,
+      "mvtec_mean_pp": 0.2539337544627594,
+      "n_resamples": 10000,
+      "verdict_050": "WIN",
+      "visa_mean_pp": 1.276338826344434
+    }
+  ],
+  "parity_gate": {
+    "exact_fp16_392": true,
+    "exact_fp16_784": true,
+    "max_abs_diff_392": 0.0,
+    "max_abs_diff_784": 0.0,
+    "passed": true,
+    "shape_392": [
+      4,
+      784,
+      768
+    ],
+    "shape_784": [
+      4,
+      3136,
+      768
+    ],
+    "shape_ok": true
+  },
+  "protocol_version": "sc203-stage8b-cross-family-blocks-2026-12",
+  "runtime": {
+    "compute_capability": "sm_89",
+    "cuda_version": "13.0",
+    "fingerprint_sha256": "a7cf9430c0a48ffdd29d89662af1600bbb2af158bcd999fdf75bfec2ca8bf0a4",
+    "gpu_name": "NVIDIA L4",
+    "gpu_tier": "L4",
+    "sdp_backends": {
+      "flash_sdp_enabled": true,
+      "math_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true
+    },
+    "torch_version": "2.14.1+cu130"
+  },
+  "shared_block_note": "mid_5_8 and late_8_11 share block 8 to hold aggregation size fixed at 4 blocks."
+}
