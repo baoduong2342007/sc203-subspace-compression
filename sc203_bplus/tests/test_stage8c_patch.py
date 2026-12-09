@@ -109,6 +109,22 @@ def test_small_q25_aupro_bootstrap_matches_extended_localization() -> None:
     assert abs(float(np.mean(fin)) - (exact_a - exact_b)) < 5.0
 
 
+def test_stage8c_stratified_class_stats_call_signature() -> None:
+    """Verify exact Stage 8C call signature for stratified_class_level_inference."""
+    from sc203_bplus.stage8_mechanisms import stratified_class_level_inference
+
+    mv = {f"mvtec_ad/c{i}": 0.8 + 0.05 * i for i in range(15)}
+    vi = {f"visa/v{i}": 0.6 + 0.04 * i for i in range(12)}
+    res = stratified_class_level_inference(
+        {"mvtec_ad": mv, "visa": vi},
+        stratum_weights={"mvtec_ad": 0.5, "visa": 0.5},
+        n_resamples=200,
+        seed=20308,
+    )
+    assert "obs_weighted_mean_pp" in res
+    assert res["obs_weighted_mean_pp"] > 0.5
+
+
 def test_stage8_runners_untouched_by_stage8c() -> None:
     """Ensure Stage 8 & 8B runners remain bit-for-bit identical to their locked Colab hashes."""
     pkg = Path(__file__).resolve().parents[1]

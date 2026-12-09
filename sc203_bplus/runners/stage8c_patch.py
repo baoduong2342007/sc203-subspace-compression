@@ -700,7 +700,8 @@ def run_dev27_rp_pca(
     class_stats: list[dict[str, Any]] = []
     for cname, (aa, ba), (ab, bb) in cls_specs:
         for metric_col in ("aupro_05_pct", "small_aupro_05_pct", "pixel_ap_pct"):
-            mv_d, mv_n, vi_d, vi_n = [], [], [], []
+            mv_d: dict[str, float] = {}
+            vi_d: dict[str, float] = {}
             for ds, cat in DEV_PAIRS:
                 ra = lookup.get((ds, cat, aa, ba))
                 rb = lookup.get((ds, cat, ab, bb))
@@ -708,17 +709,15 @@ def run_dev27_rp_pca(
                     continue
                 d_val = float(ra[metric_col]) - float(rb[metric_col])
                 if ds == "mvtec_ad":
-                    mv_d.append(d_val)
-                    mv_n.append(f"{ds}/{cat}")
+                    mv_d[f"{ds}/{cat}"] = d_val
                 else:
-                    vi_d.append(d_val)
-                    vi_n.append(f"{ds}/{cat}")
+                    vi_d[f"{ds}/{cat}"] = d_val
+            det_off = int(sha256(f"{cname}:{metric_col}".encode("utf-8")).hexdigest()[:8], 16) % 100000
             res = stratified_class_level_inference(
                 {"mvtec_ad": mv_d, "visa": vi_d},
-                {"mvtec_ad": 0.5, "visa": 0.5},
-                class_names_by_stratum={"mvtec_ad": mv_n, "visa": vi_n},
+                stratum_weights={"mvtec_ad": 0.5, "visa": 0.5},
                 n_resamples=n_bootstrap,
-                seed=STAGE8_ROOT_SEED + abs(hash((cname, metric_col))) % 100000,
+                seed=STAGE8_ROOT_SEED + det_off,
             )
             res.update({"contrast": cname, "metric": metric_col, "arm_a": aa, "budget_a": ba, "arm_b": ab, "budget_b": bb})
             class_stats.append(res)
@@ -1053,8 +1052,10 @@ def run_external_patch(
                 maps_sub: dict[str, np.ndarray] = {}
 
                 for group, arm_n, b_lbl, rb, sb, feas, sc, mp, tag, extra in bank_outputs:
-                    sc_s = sc[km]
-                    mp_s = mp[km]
+                    idx_sc = torch.as_tensor(km, device=sc.device)
+                    idx_mp = torch.as_tensor(km, device=mp.device)
+                    sc_s = sc[idx_sc]
+                    mp_s = mp[idx_mp]
                     met = evaluate_predictions(sub_labels, sub_masks, sc_s, mp_s, device, evaluator=ev)
                     row_extra = dict(extra)
                     row_extra.update({

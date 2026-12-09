@@ -10,18 +10,18 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
-EXPECTED_BUNDLE_SHA256 = "ffbf0195436b0963894e55265c92d3e17aa412fb4fc873da292f65728d8402cd"
-EXPECTED_RUNNER_SHA256 = "cfc26fbf032f15c26a9057a7f9d491d51e5d13e4664435f8e2b8b666ee0669f7"
+EXPECTED_BUNDLE_SHA256 = "fa7781843de2150d179cbebf63d39c21d63c32e0db28359ffcab9a70966c34a9"
+EXPECTED_RUNNER_SHA256 = "a1ff9d47990c7de80ab06579c98cb4c7efaf5327dc52b7918dc28df953142131"
 
 DRIVE_OUT = Path("/content/drive/MyDrive/SC203_FINAL_MODEL")
 WORK_DIR = Path(f"/content/work_s8c_{EXPECTED_BUNDLE_SHA256[:12]}")
 DATASETS_DIR = Path("/content/datasets")
 BUNDLE_DIR = DRIVE_OUT / "06_code_bundles"
-BUNDLE_NAME = "sc203_colab_bundle_stage8c_v5.zip"
+BUNDLE_NAME = "sc203_colab_bundle_stage8c_v6.zip"
 
-# === TOGGLES (Tổng thời gian ~30–40 phút trên NVIDIA L4; hỗ trợ atomic resume theo từng lớp!) ===
-RUN_STAGE8C_TESTS_FIRST = True   # 51 unit tests (Stage 6/7/8/8B/8C) trên CPU (~6s)
-RUN_DEV27_RP_PCA = True          # Dev-27 Tight RP-PCA (64k/128k/256k) + 10k paired bootstrap & BCa (~15p)
+# === TOGGLES (27/27 lớp Dev-27 đã lưu checkpoint trên Drive -> tự động RESUME không cần tải lại MVTec/VisA!) ===
+RUN_STAGE8C_TESTS_FIRST = True   # 52 unit tests (Stage 6/7/8/8B/8C) trên CPU (~6s)
+RUN_DEV27_RP_PCA = True          # RESUME 27/27 Dev-27 từ Drive (~90s cho 10k bootstrap + BCa!)
 RUN_KOLEKTOR_RP_PCA = True       # KolektorSDD2 Tight RP-PCA + S2_64k vs top_fp16 Small-AUPRO (~3p)
 RUN_EXTERNAL_PATCH = True        # MPDD + LOCO + AD2 public single-pass: top_fp16 Small-AUPRO + Tight RP-PCA (~15-20p)
 
@@ -191,12 +191,17 @@ if RUN_STAGE8C_TESTS_FIRST:
         env=env,
     )
 
-# 5) Tái sử dụng hoặc tải Dev-27 datasets trên /content/datasets
+# 5) Chỉ tải MVTec AD / VisA nếu chưa đủ 27/27 checkpoint Dev-27 trên Drive (tránh tải thừa!)
 DATASETS_DIR.mkdir(parents=True, exist_ok=True)
 if RUN_DEV27_RP_PCA:
-    for ds_dev in ("mvtec_ad", "visa"):
-        if not (DATASETS_DIR / ds_dev / ".EXTRACTED_OK").is_file():
-            ensure_dataset(ds_dev, DATASETS_DIR, delete_archive=True)
+    dev27_ckpt_dir = DRIVE_OUT / "10_stage8_paper_closure" / "checkpoints" / "session5_stage8c_dev27"
+    n_done = len(list(dev27_ckpt_dir.glob("s8c_dev27__*.DONE"))) if dev27_ckpt_dir.is_dir() else 0
+    if n_done >= 27:
+        print(f"[SKIP DEV-27 DOWNLOAD] Đã có đủ {n_done}/27 checkpoint trên Drive — RESUME thẳng vào bootstrap + BCa!", flush=True)
+    else:
+        for ds_dev in ("mvtec_ad", "visa"):
+            if not (DATASETS_DIR / ds_dev / ".EXTRACTED_OK").is_file():
+                ensure_dataset(ds_dev, DATASETS_DIR, delete_archive=True)
 
 
 def _run_stage8c(mode: str) -> None:
