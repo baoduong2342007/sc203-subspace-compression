@@ -29,14 +29,14 @@ Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố đ�
 | ├── [`results/MANIFEST.csv`](results/MANIFEST.csv) | Bảng danh mục SHA-256, dung lượng, trạng thái & đường dẫn Drive của 42 artifact. |
 | ├── `results/stage6_v3_geometry/` | 9 file CSV/JSON của Stage 6 (`stage6_main_table_rotation.csv`, `stage6_bootstrap_verdicts.json`, ...). |
 | ├── `results/stage7_v3_optim/` | 15 file CSV/JSON/MD của **Stage 7** (`preflight.json`, `pilot/`, `dev27/`, `stage7_lock_v2_manifest.json` + `.sha256`, `postlock/`). |
-| ├── `results/stage8_paper_closure/` | **50 file CSV/JSON** của **Stage 8, Stage 8B & Stage 8C Patch** (`session0`–`session5_stage8c_patch/`, `session2_cross_family_and_blocks/`) + [`MANIFEST.csv`](results/stage8_paper_closure/MANIFEST.csv) ghi SHA-256 đầy đủ. |
+| ├── `results/stage8_paper_closure/` | **52 file CSV/JSON** của **Stage 8, Stage 8B, Stage 8C Patch & MVTec AD 2 Private Leaderboard** (`session0`–`session5_stage8c_patch/`, `session2_cross_family_and_blocks/`, `mvtec_ad2_private_s2/`) + [`MANIFEST.csv`](results/stage8_paper_closure/MANIFEST.csv) ghi SHA-256 đầy đủ (kèm [`results/stage4_ad2_private_leaderboard_bplus_256k.json`](results/stage4_ad2_private_leaderboard_bplus_256k.json)). |
 | ├── `results/legacy_snapshots/` | 2 bản lưu lịch sử đã thay thế / bằng chứng khóa (`v1_old`, `v1_pre_blind`). |
 | └── `results/figures/` | 6 file hình `.png`/`.pdf` tải từ Drive (gitignored để giữ repo gọn nhẹ). |
 
 ## Kiểm chứng SHA-256, Unit Test & Đóng gói Bundle
 
 ```powershell
-# 1) Kiểm khớp SHA-256 toàn bộ artifact Stage 0–6 (42 file) và Stage 8+8B+8C (50 file) đã đồng bộ từ Drive
+# 1) Kiểm khớp SHA-256 toàn bộ artifact Stage 0–6 (42 file) và Stage 8+8B+8C+AD2 Private (52 file)
 py -c "import csv,hashlib,pathlib; R=pathlib.Path('sc203_bplus/results'); rows=list(csv.DictReader((R/'MANIFEST.csv').open())); bad=[r['local_path'] for r in rows if hashlib.sha256((R/r['local_path']).read_bytes()).hexdigest()!=r['sha256']]; assert not bad, bad; print(f'OK Stage 0-6: {len(rows)}/{len(rows)} files verified')"
 py -c "import csv,hashlib,pathlib; R=pathlib.Path('sc203_bplus/results/stage8_paper_closure'); rows=list(csv.DictReader((R/'MANIFEST.csv').open())); bad=[r['rel_path'] for r in rows if hashlib.sha256((R/r['rel_path']).read_bytes()).hexdigest()!=r['sha256']]; assert not bad, bad; print(f'OK Stage 8: {len(rows)}/{len(rows)} files verified')"
 

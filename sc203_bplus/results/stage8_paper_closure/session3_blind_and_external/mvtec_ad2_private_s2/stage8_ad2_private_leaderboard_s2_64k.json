@@ -1,0 +1,113 @@
+{
+  "source": "https://www.benchmark.mvtec.com/",
+  "api_endpoint": "https://www.benchmark.mvtec.com/v1/leaderboard",
+  "verified_at_utc": "2026-12-09T08:45:06Z",
+  "submission_date": "2026-12-09",
+  "leaderboard_date_unix": 1796803675,
+  "method_name": "SC203_S2_64",
+  "arm": "S2_gptq_int4_64k",
+  "bank_raw_bytes_per_category": 65503,
+  "bank_kib_mean_ad2": 63.97,
+  "archive_file": "mvtec_ad2_submission_S2_64k.tar.gz",
+  "archive_bytes": 15611293400,
+  "archive_sha256": "e1e8b6c89c658c91f668172ee5671454ad591749dc4b66742dff8b90eeb9e5f4",
+  "submission_manifest_rel": "ad2_private_s2_submission_manifest.json",
+  "code_url": "https://github.com/baoduong2342007/sc203-subspace-compression",
+  "publication_authors": "",
+  "publication_title": "",
+  "publication_url": "",
+  "reported_runtime_ms": null,
+  "reported_memory_mb": null,
+  "metadata_note": "Runtime [ms] and Memory [MB] display as 'n/a' (0 in API JSON) on the leaderboard.",
+  "leaderboard_snapshot": {
+    "total_entries": 1138,
+    "rank_by_aucpro_005_private": 542,
+    "ranks": {
+      "test_private": {
+        "aupro_05": 542,
+        "class_f1": 280,
+        "seg_f1": 733
+      },
+      "test_private_mixed": {
+        "aupro_05": 583,
+        "class_f1": 407,
+        "seg_f1": 875
+      }
+    },
+    "tie_notes": {
+      "test_private_class_f1": "2-way tie at 78.02 (#280 in stable UI sort order)",
+      "test_private_mixed_class_f1": "6-way tie at 77.92 (#407 in stable UI sort order)"
+    }
+  },
+  "overall_macro": {
+    "test_private": {
+      "aupro_05_pct": 54.55,
+      "class_f1_pct": 78.02,
+      "seg_f1_pct": 25.07
+    },
+    "test_private_mixed": {
+      "aupro_05_pct": 45.83,
+      "class_f1_pct": 77.92,
+      "seg_f1_pct": 15.22
+    }
+  },
+  "per_category": {
+    "test_private": {
+      "can":         {"aupro_05_pct": 23.55, "class_f1_pct": 69.70, "seg_f1_pct": 1.02},
+      "fabric":      {"aupro_05_pct": 63.68, "class_f1_pct": 72.76, "seg_f1_pct": 23.98},
+      "fruit_jelly": {"aupro_05_pct": 72.70, "class_f1_pct": 84.79, "seg_f1_pct": 41.05},
+      "rice":        {"aupro_05_pct": 57.47, "class_f1_pct": 79.03, "seg_f1_pct": 25.92},
+      "sheet_metal": {"aupro_05_pct": 44.51, "class_f1_pct": 85.48, "seg_f1_pct": 20.09},
+      "vial":        {"aupro_05_pct": 74.50, "class_f1_pct": 83.72, "seg_f1_pct": 40.77},
+      "wallplugs":   {"aupro_05_pct": 21.90, "class_f1_pct": 74.11, "seg_f1_pct": 1.51},
+      "walnuts":     {"aupro_05_pct": 78.09, "class_f1_pct": 74.58, "seg_f1_pct": 46.24}
+    },
+    "test_private_mixed": {
+      "can":         {"aupro_05_pct": 17.38, "class_f1_pct": 69.67, "seg_f1_pct": 0.30},
+      "fabric":      {"aupro_05_pct": 60.07, "class_f1_pct": 73.13, "seg_f1_pct": 7.80},
+      "fruit_jelly": {"aupro_05_pct": 72.95, "class_f1_pct": 84.21, "seg_f1_pct": 40.83},
+      "rice":        {"aupro_05_pct": 52.16, "class_f1_pct": 79.03, "seg_f1_pct": 7.32},
+      "sheet_metal": {"aupro_05_pct": 35.48, "class_f1_pct": 85.48, "seg_f1_pct": 4.30},
+      "vial":        {"aupro_05_pct": 67.15, "class_f1_pct": 83.54, "seg_f1_pct": 36.81},
+      "wallplugs":   {"aupro_05_pct": 2.10,  "class_f1_pct": 73.91, "seg_f1_pct": 0.25},
+      "walnuts":     {"aupro_05_pct": 59.36, "class_f1_pct": 74.38, "seg_f1_pct": 24.19}
+    }
+  },
+  "delta_vs_bplus_256k": {
+    "memory_ratio_bplus_over_s2": 3.89,
+    "overall_macro": {
+      "test_private": {
+        "aupro_05_pp": -1.53,
+        "class_f1_pp": 0.11,
+        "seg_f1_pp": -0.10
+      },
+      "test_private_mixed": {
+        "aupro_05_pp": -1.52,
+        "class_f1_pp": -0.10,
+        "seg_f1_pp": -0.29
+      }
+    },
+    "per_category": {
+      "test_private": {
+        "can":         {"aupro_05_pp": -1.93, "class_f1_pp": -0.17, "seg_f1_pp": 0.02},
+        "fabric":      {"aupro_05_pp": -1.84, "class_f1_pp": 0.26,  "seg_f1_pp": -1.34},
+        "fruit_jelly": {"aupro_05_pp": -2.43, "class_f1_pp": 0.39,  "seg_f1_pp": 1.99},
+        "rice":        {"aupro_05_pp": -0.56, "class_f1_pp": 0.00,  "seg_f1_pp": -0.34},
+        "sheet_metal": {"aupro_05_pp": -1.44, "class_f1_pp": 0.00,  "seg_f1_pp": -0.45},
+        "vial":        {"aupro_05_pp": -0.87, "class_f1_pp": 0.18,  "seg_f1_pp": -0.40},
+        "wallplugs":   {"aupro_05_pp": -1.86, "class_f1_pp": 0.00,  "seg_f1_pp": -0.08},
+        "walnuts":     {"aupro_05_pp": -1.27, "class_f1_pp": 0.20,  "seg_f1_pp": -0.20}
+      },
+      "test_private_mixed": {
+        "can":         {"aupro_05_pp": -0.37, "class_f1_pp": -0.79, "seg_f1_pp": -0.03},
+        "fabric":      {"aupro_05_pp": -1.34, "class_f1_pp": 0.00,  "seg_f1_pp": -0.95},
+        "fruit_jelly": {"aupro_05_pp": -2.00, "class_f1_pp": 0.00,  "seg_f1_pp": 2.09},
+        "rice":        {"aupro_05_pp": -3.04, "class_f1_pp": 0.00,  "seg_f1_pp": -1.93},
+        "sheet_metal": {"aupro_05_pp": -2.55, "class_f1_pp": 0.00,  "seg_f1_pp": -0.37},
+        "vial":        {"aupro_05_pp": -1.00, "class_f1_pp": 0.00,  "seg_f1_pp": -0.28},
+        "wallplugs":   {"aupro_05_pp": -0.10, "class_f1_pp": 0.00,  "seg_f1_pp": -0.01},
+        "walnuts":     {"aupro_05_pp": -1.72, "class_f1_pp": 0.00,  "seg_f1_pp": -0.82}
+      }
+    }
+  }
+}
