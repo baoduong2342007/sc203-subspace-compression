@@ -3,6 +3,11 @@
 Kho mã nguồn và kết quả thực nghiệm chính thức của dự án **SC203**: nén bộ nhớ tham chiếu cho bộ dò bất thường công nghiệp *training-free* trên backbone **DINOv2** đóng băng bằng **Adaptive Complement Duality** (`SC203 B+`, INT8) và **Xoay trực giao 2D-DCT + Packed INT4** (`SC203 v3`).
 
 > **Trạng thái repo:** Tập trung hoàn toàn vào mô hình chính `sc203_bplus/` (Stage 0 $\rightarrow$ **Stage 7 `lock_v2: S2`** $\rightarrow$ **Stage 8 Paper Closure, 8B Cross-Family & 8C Patch** hoàn chỉnh, hậu bản vá căn chỉnh mask MVTec AD `5e811ba`), nhánh đột phá `sc203_v3_v4_experiments/`, bộ đối chứng `patchcore_control/` và kho lưu trữ tiền nhiệm `legacy_handoff/`. *(Các nhánh thí nghiệm phụ giảm False Positive trên VisA đã dừng sau kết quả âm ở Pilot-4 / Canary-4 và được tách khỏi working tree; vẫn lưu nguyên vẹn trong lịch sử Git `5e811ba` và trên Google Drive.)*
+>
+> **Gói baseline (Stage 8, đã hoàn thành 27/27 lớp trên RTX 5050):** [`sc203_bplus/results/baseline_package_v1/`](sc203_bplus/results/baseline_package_v1/README.md). Gói gồm:
+> - các mức sàn, Mahalanobis, kNN / coreset dùng cùng đặc trưng, top + S2 công bằng, nén lossless và CI theo lớp;
+> - phần CPU và phần GPU (`B/14` + `S/14` trên RTX 5050, `raw_csv/stage8_baselines_rtx5050/`) đều đã hoàn tất (`0` arm `pending`), runner tại `runners/stage8_baselines.py` / `notebooks/run_stage8_local.py` / `notebooks/cell9_stage8_baselines.py`;
+> - kết quả kiểm toán 2 vòng bằng Gemini ([`AUDIT_GEMINI.md`](sc203_bplus/results/baseline_package_v1/AUDIT_GEMINI.md)).
 
 ---
 
@@ -34,7 +39,7 @@ Toàn bộ kết quả trên Google Drive đã được sắp xếp gọn theo 1
 | `08_backups_and_legacy/` | https://drive.google.com/drive/folders/1cJexz5StoH0kfalocMWWadbORWt8Go6r | `sc203_bplus/results/legacy_snapshots/` (`v1_old`, `v1_pre_blind`) |
 | `09_stage7_v3_optim/` | https://drive.google.com/drive/folders/1ZN5wOb3lYy7mtD0DUaKN7eGNoiQ2BhDN | `sc203_bplus/results/stage7_v3_optim/` (`preflight`, `pilot`, `dev27`, `stage7_lock_v2_manifest.json`, `postlock`) + [`STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md`](sc203_bplus/docs/STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md) |
 | **`10_stage8_paper_closure/`** | https://drive.google.com/drive/folders/1ACW8Q-m8XIxMzNTN0rf5i4bOUZstTguW | `sc203_bplus/results/stage8_paper_closure/` (**52 CSV/JSON** Session 0–5 gồm Stage 8B, 8C Patch & snapshot server MVTec AD 2 Private `SC203_S2_64`, [`MANIFEST.csv`](sc203_bplus/results/stage8_paper_closure/MANIFEST.csv)) + **[`STAGE8_PAPER_CLOSURE_REPORT.md`](sc203_bplus/docs/STAGE8_PAPER_CLOSURE_REPORT.md)** *(gói `mvtec_ad2_submission_S2_64k.tar.gz` 15.61 GB, cache `.npz` & 6 heatmap giữ trên Drive)* |
-| `11_baseline_package_v1/` | https://drive.google.com/drive/folders/1SxDKgMfynoSplDHVAI9yiY1AFdFvvLaB | Gói baseline đồng hành chạy trên RTX 5050 (`README.md`, `AUDIT_GEMINI.md`, `checks.json`, diff provenance Stage 7) — giữ trên Drive & dẫn chiếu trong [`STAGE8_PAPER_CLOSURE_REPORT.md`](sc203_bplus/docs/STAGE8_PAPER_CLOSURE_REPORT.md) |
+| `11_baseline_package_v1/` | https://drive.google.com/drive/folders/1SxDKgMfynoSplDHVAI9yiY1AFdFvvLaB | Đồng bộ tại [`sc203_bplus/results/baseline_package_v1/`](sc203_bplus/results/baseline_package_v1/README.md) (`README.md`, `AUDIT_GEMINI.md`, `checks.json`, bảng/raw CSV RTX 5050 & diff provenance Stage 7) và dẫn chiếu trong [`STAGE8_PAPER_CLOSURE_REPORT.md`](sc203_bplus/docs/STAGE8_PAPER_CLOSURE_REPORT.md) *(checkpoints resume & PDF hình vẽ giữ ngoài Git)* |
 
 ---
 
