@@ -1,0 +1,72 @@
+{
+  "contrasts": [
+    {
+      "boot_mean_pp": 0.6912896935719677,
+      "boot_shift_pp": -0.0029638526853186242,
+      "ci95_high_pp": 1.2761225206829578,
+      "ci95_low_pp": 0.14518567171185465,
+      "contrast": "KOL_64k_S2_vs_RPPCA_Tight",
+      "dataset": "kolektorsdd2",
+      "metric": "aupro_05_pct",
+      "n_classes": 1,
+      "n_resamples": 10000,
+      "obs_delta_pp": 0.6942535462572863,
+      "role": "exploratory_patch",
+      "tag_a": "S2_64k",
+      "tag_b": "rp_pca_tight_64k",
+      "verdict_050": "INCONCLUSIVE"
+    },
+    {
+      "boot_mean_pp": 0.43544642710796405,
+      "boot_shift_pp": -0.004477241529398601,
+      "ci95_high_pp": 0.8829719831068324,
+      "ci95_low_pp": 0.02582111874089993,
+      "contrast": "KOL_128k_S2_vs_RPPCA_Tight",
+      "dataset": "kolektorsdd2",
+      "metric": "aupro_05_pct",
+      "n_classes": 1,
+      "n_resamples": 10000,
+      "obs_delta_pp": 0.43992366863736265,
+      "role": "exploratory_patch",
+      "tag_a": "S2_128k",
+      "tag_b": "rp_pca_tight_128k",
+      "verdict_050": "INCONCLUSIVE"
+    },
+    {
+      "boot_mean_pp": 0.026746929158453964,
+      "boot_shift_pp": 0.003121149438290855,
+      "ci95_high_pp": 0.26254277529805,
+      "ci95_low_pp": -0.22104712452623965,
+      "contrast": "KOL_256k_Bplus_vs_RPPCA_Tight",
+      "dataset": "kolektorsdd2",
+      "metric": "aupro_05_pct",
+      "n_classes": 1,
+      "n_resamples": 10000,
+      "obs_delta_pp": 0.02362577972016311,
+      "role": "exploratory_patch",
+      "tag_a": "Bplus_256k",
+      "tag_b": "rp_pca_tight_256k",
+      "verdict_050": "EQUIVALENT"
+    },
+    {
+      "boot_mean_pp": 0.5763182686792725,
+      "boot_shift_pp": -0.01778064391464862,
+      "ci95_high_pp": 1.4365098059836832,
+      "ci95_low_pp": -0.24271475612291343,
+      "contrast": "KOL_64k_S2_vs_topFP16_small",
+      "dataset": "kolektorsdd2",
+      "eligible_small_q25_regions_total": 30,
+      "metric": "small_aupro_05_pct",
+      "n_classes": 1,
+      "n_resamples": 10000,
+      "obs_delta_pp": 0.5940989125939211,
+      "role": "prespecified_small_ref",
+      "tag_a": "S2_64k",
+      "tag_b": "top_fp16_full",
+      "verdict_050": "INCONCLUSIVE"
+    }
+  ],
+  "note": "Exploratory post-patch evaluation outside the original K=3 Kolektor confirmatory family.",
+  "protocol_version": "sc203-stage8c-rppca-tight-ext-fp16-2026-12",
+  "split_digest": "8f9f2f304d7a4c92dcf738036338a0485060ee795fedce427ed8a02d114c4940"
+}
