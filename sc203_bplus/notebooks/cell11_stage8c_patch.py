@@ -10,18 +10,18 @@ import subprocess
 import sys
 from zipfile import ZipFile
 
-EXPECTED_BUNDLE_SHA256 = "fa7781843de2150d179cbebf63d39c21d63c32e0db28359ffcab9a70966c34a9"
-EXPECTED_RUNNER_SHA256 = "a1ff9d47990c7de80ab06579c98cb4c7efaf5327dc52b7918dc28df953142131"
+EXPECTED_BUNDLE_SHA256 = "a580bdef9a72bf55b2c1f510ec1f97b762737ca5e1672d9705ff08590d74191a"
+EXPECTED_RUNNER_SHA256 = "6b9c9f3fca43e602b3913d4ddfd4f40409d5156133f1df0928816dec96c6a6dc"
 
 DRIVE_OUT = Path("/content/drive/MyDrive/SC203_FINAL_MODEL")
 WORK_DIR = Path(f"/content/work_s8c_{EXPECTED_BUNDLE_SHA256[:12]}")
 DATASETS_DIR = Path("/content/datasets")
 BUNDLE_DIR = DRIVE_OUT / "06_code_bundles"
-BUNDLE_NAME = "sc203_colab_bundle_stage8c_v6.zip"
+BUNDLE_NAME = "sc203_colab_bundle_stage8c_v7.zip"
 
-# === TOGGLES (27/27 lớp Dev-27 đã lưu checkpoint trên Drive -> tự động RESUME không cần tải lại MVTec/VisA!) ===
+# === TOGGLES (Dev-27 đã XONG 100% trên Drive -> tự động skip, chạy thẳng Kolektor ~3p + External ~15-20p!) ===
 RUN_STAGE8C_TESTS_FIRST = True   # 52 unit tests (Stage 6/7/8/8B/8C) trên CPU (~6s)
-RUN_DEV27_RP_PCA = True          # RESUME 27/27 Dev-27 từ Drive (~90s cho 10k bootstrap + BCa!)
+RUN_DEV27_RP_PCA = True          # Tự skip nếu đã có stage8c_dev27_summary.json trên Drive
 RUN_KOLEKTOR_RP_PCA = True       # KolektorSDD2 Tight RP-PCA + S2_64k vs top_fp16 Small-AUPRO (~3p)
 RUN_EXTERNAL_PATCH = True        # MPDD + LOCO + AD2 public single-pass: top_fp16 Small-AUPRO + Tight RP-PCA (~15-20p)
 
@@ -228,7 +228,11 @@ def _run_stage8c(mode: str) -> None:
 
 
 if RUN_DEV27_RP_PCA:
-    _run_stage8c("dev27_rp_pca")
+    dev27_done_file = DRIVE_OUT / "10_stage8_paper_closure" / "session5_stage8c_patch" / "stage8c_dev27_summary.json"
+    if dev27_done_file.is_file():
+        print(f"[DEV-27 ALREADY COMPLETE] Đã có {dev27_done_file.name} trên Drive — bỏ qua Dev-27, chạy thẳng Kolektor & External!", flush=True)
+    else:
+        _run_stage8c("dev27_rp_pca")
 
 if RUN_KOLEKTOR_RP_PCA:
     _run_stage8c("kolektor_rp_pca")

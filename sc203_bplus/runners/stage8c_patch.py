@@ -818,8 +818,8 @@ def run_kolektor_rp_pca(
     cov_pairs = [compute_build_cov_f64(t, device=device) for t in b_t]
     covs = [p[1] for p in cov_pairs]
 
-    labels = sp["labels"]
-    masks = sp["masks"]
+    labels = sp["test_labels"]
+    masks = sp["test_masks"]
     ev = ExtendedLocalization(masks).on_device(device)
 
     rows: list[dict[str, Any]] = []
