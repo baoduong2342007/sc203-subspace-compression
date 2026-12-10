@@ -34,6 +34,11 @@ STAGE8_BASELINES_ONLY_RELPATHS = {
     "runners/stage8_baselines.py",
     "tests/test_stage8_baselines.py",
 }
+STAGE9_ONLY_RELPATHS = {
+    "stage9_dplo.py",
+    "runners/stage9_dplo_suite.py",
+    "tests/test_stage9_dplo.py",
+}
 
 
 def _locked_core_hashes(lock_manifest: Path = LOCK_MANIFEST) -> dict[str, str]:
@@ -62,13 +67,13 @@ def _member_bytes(src: Path, arc: str, locked: dict[str, str]) -> bytes:
 
 
 def collect_bundle_files(profile: str = "stage8c") -> list[tuple[Path, str]]:
-    if profile not in ("stage8c", "stage8-baselines"):
+    if profile not in ("stage8c", "stage8-baselines", "stage9"):
         raise ValueError(f"Unsupported bundle profile: {profile}")
 
     files: list[tuple[Path, str]] = []
     # Default profile ("stage8c") preserves the exact 57-file Stage 8C v7 Colab bundle file set.
-    # Profile "stage8-baselines" additionally includes the Stage 8 companion baseline package
-    # (baselines/, runners/stage8_baselines.py, tests/test_stage8_baselines.py).
+    # Profile "stage8-baselines" additionally includes the Stage 8 companion baseline package.
+    # Profile "stage9" includes Stage 8C + baselines + Stage 9 S3/DPLO files.
     for p in sorted(PKG_DIR.rglob("*.py")):
         rel = p.relative_to(PKG_DIR)
         rel_parts = rel.parts
@@ -80,7 +85,11 @@ def collect_bundle_files(profile: str = "stage8c") -> list[tuple[Path, str]]:
             or p.name in COMMON_EXCLUDED_NAMES
         ):
             continue
-        if profile == "stage8c" and rel_posix in STAGE8_BASELINES_ONLY_RELPATHS:
+        if profile == "stage8c" and (
+            rel_posix in STAGE8_BASELINES_ONLY_RELPATHS or rel_posix in STAGE9_ONLY_RELPATHS
+        ):
+            continue
+        if profile == "stage8-baselines" and rel_posix in STAGE9_ONLY_RELPATHS:
             continue
         files.append((p, p.relative_to(ROOT).as_posix()))
 
@@ -123,9 +132,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Build sc203_colab_bundle.zip with checkout-independent core hashes.")
     ap.add_argument(
         "--profile",
-        choices=("stage8c", "stage8-baselines"),
+        choices=("stage8c", "stage8-baselines", "stage9"),
         default="stage8c",
-        help="Bundle profile: 'stage8c' (default, exact 57-file Stage 8C v7 set) or 'stage8-baselines' (+5 baseline files).",
+        help="Bundle profile: 'stage8c' (default, exact 57-file Stage 8C v7 set), 'stage8-baselines', or 'stage9' (+Stage 9 DPLO).",
     )
     ap.add_argument("--out", type=Path, default=OUT_ZIP, help="Output zip path")
     args = ap.parse_args(argv)
