@@ -1,0 +1,26 @@
+{
+  "protocol": "sc203-stage8-baselines-v1-2026-12",
+  "runtime": {
+    "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "gpu_tier": "OTHER",
+    "compute_capability": "sm_120",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "sdp_backends": {
+      "flash_sdp_enabled": true,
+      "mem_efficient_sdp_enabled": true,
+      "math_sdp_enabled": true
+    },
+    "fingerprint_sha256": "0a2e058e0cf1b1f5ccf9c4345f4a7a877c08e9b24e9dedb1a1431d838b9e1b82"
+  },
+  "gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "gpu_tier": "OTHER",
+  "gpu_label": "rtx5050",
+  "low_vram": true,
+  "extract_batch": 2,
+  "arms": "all",
+  "runner_sha256": "d611ce4379f41ce37a54f24b1a90a4a126105ec9ee0dc735a19044a111b3a07f",
+  "arch": "s14",
+  "n_categories": 27,
+  "total_sec": 1171.3758804999925
+}

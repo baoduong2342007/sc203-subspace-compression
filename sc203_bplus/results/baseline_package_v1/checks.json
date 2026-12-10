@@ -1,0 +1,109 @@
+{
+  "stage7_vs_stage1_max_abs_aupro_diff_pp": 0.0,
+  "stage8_vs_published_duplicate_rows": 81,
+  "stage8_vs_published_max_abs_aupro_diff_pp": 1.3567990258054152,
+  "stage8_rows": 1107,
+  "lossless_raw_kib_max_abs_diff": 0.0,
+  "lossless_rows_merged": 270,
+  "cross_gpu_reference_drift": {
+    "S2_gptq4@64k": {
+      "n_classes": 27,
+      "max_abs_pp": 1.0497892168058485,
+      "mean_abs_pp": 0.20805021563563347,
+      "macro_delta_pp": 0.1036712961781743
+    },
+    "S2_gptq4@full": {
+      "n_classes": 27,
+      "max_abs_pp": 0.3722551449389897,
+      "mean_abs_pp": 0.12721601695280335,
+      "macro_delta_pp": 0.040021267112367906
+    },
+    "top_fp16@full": {
+      "n_classes": 27,
+      "max_abs_pp": 0.0060159579320924195,
+      "mean_abs_pp": 0.0013424435019391853,
+      "macro_delta_pp": 0.0006943953293709152
+    }
+  },
+  "stage8_dir": "stage8_baselines_rtx5050",
+  "stage8_gpu_tier": "OTHER",
+  "stage8_gpu_name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "published_parity": {
+    "top_fp16@full": {
+      "published": 84.07,
+      "recomputed": 84.0683,
+      "abs_diff": 0.0017
+    },
+    "Bplus_int8@full": {
+      "published": 84.06,
+      "recomputed": 84.0641,
+      "abs_diff": 0.0041
+    },
+    "Bplus_int8@256k": {
+      "published": 83.93,
+      "recomputed": 83.9327,
+      "abs_diff": 0.0027
+    },
+    "Bplus_int8@64k": {
+      "published": 81.59,
+      "recomputed": 81.5856,
+      "abs_diff": 0.0044
+    },
+    "C0_dct4@full": {
+      "published": 83.66,
+      "recomputed": 83.659,
+      "abs_diff": 0.001
+    },
+    "C0_dct4@64k": {
+      "published": 82.69,
+      "recomputed": 82.6895,
+      "abs_diff": 0.0005
+    },
+    "S2_gptq4@full": {
+      "published": 83.98,
+      "recomputed": 83.9809,
+      "abs_diff": 0.0009
+    },
+    "S2_gptq4@128k": {
+      "published": 83.84,
+      "recomputed": 83.8413,
+      "abs_diff": 0.0013
+    },
+    "S2_gptq4@64k": {
+      "published": 83.17,
+      "recomputed": 83.1714,
+      "abs_diff": 0.0014
+    },
+    "fp32_matched@64k": {
+      "published": 83.35,
+      "recomputed": 83.3517,
+      "abs_diff": 0.0017
+    },
+    "top_int8@64k": {
+      "published": 77.75,
+      "recomputed": 77.7485,
+      "abs_diff": 0.0015
+    },
+    "int4_raw@64k": {
+      "published": 77.25,
+      "recomputed": 77.2478,
+      "abs_diff": 0.0022
+    }
+  },
+  "published_parity_max_abs_diff": 0.0044,
+  "pending_gpu_arms": [],
+  "n_dev_rows": 3402,
+  "n_holdout_rows": 599,
+  "figures": [
+    "fig1_pareto_hero.png",
+    "fig1_pareto_hero.pdf",
+    "fig2_multimetric_2x2.png",
+    "fig2_multimetric_2x2.pdf",
+    "fig3_perclass_delta_64k.png",
+    "fig3_perclass_delta_64k.pdf",
+    "fig4_forest_cis.png",
+    "fig4_forest_cis.pdf",
+    "fig5_ladder_64k.png",
+    "fig5_ladder_64k.pdf"
+  ]
+}

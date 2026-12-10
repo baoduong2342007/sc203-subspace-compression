@@ -1,0 +1,134 @@
+﻿diff --git "C:\\Users\\Windows\\AppData\\Local\\Temp\\claude\\s\\007655000484\\scratchpad\\bundle_v8\\sc203_bplus\\runners\\stage7_v3_optim.py" sc203_bplus/runners/stage7_v3_optim.py
+index b8d99ed..dff43cd 100644
+--- "C:\\Users\\Windows\\AppData\\Local\\Temp\\claude\\s\\007655000484\\scratchpad\\bundle_v8\\sc203_bplus\\runners\\stage7_v3_optim.py"
++++ sc203_bplus/runners/stage7_v3_optim.py
+@@ -100,11 +100,6 @@ MAX_SECONDARY_DROP_PP = 0.30
+ SIGMA_MIN_GATE = 0.50
+ C1_ENCODE_SPEEDUP_MIN_PCT = 10.0
+ 
+-# Cross-GPU reference thresholds (strictly for verified Tesla T4 vs Stage-1 L4 CSVs)
+-T4_CROSS_GPU_MAX_AUPRO_DIFF_PP = 0.50
+-T4_CROSS_GPU_MAX_GROUP_MEAN_AUPRO_DIFF_PP = 0.10
+-T4_CROSS_GPU_MAX_FULL_DK_TOP = 1
+-
+ LATENCY_WARMUP = 5
+ LATENCY_REPEATS = 50
+ ENCODE_BENCH_WARMUP = 3
+@@ -171,7 +166,7 @@ def get_runtime_fingerprint(
+     gpu_name_override: str | None = None,
+     cc_override: str | None = None,
+ ) -> dict[str, Any]:
+-    """Build a deterministic hardware/software runtime fingerprint and classify L4 vs T4 vs OTHER."""
++    """Build a deterministic hardware/software runtime fingerprint and classify L4 vs OTHER."""
+     has_cuda = (device is not None and device.type == "cuda") or (device is None and torch.cuda.is_available())
+     if gpu_name_override is not None:
+         gpu_name = gpu_name_override
+@@ -193,8 +188,6 @@ def get_runtime_fingerprint(
+     upper_name = gpu_name.upper()
+     if "NVIDIA L4" in upper_name or (upper_name.endswith(" L4") or upper_name == "L4"):
+         gpu_tier = "L4"
+-    elif "TESLA T4" in upper_name or (upper_name.endswith(" T4") or upper_name == "T4"):
+-        gpu_tier = "T4"
+     else:
+         gpu_tier = "OTHER"
+ 
+@@ -231,11 +224,11 @@ def get_runtime_fingerprint(
+ 
+ 
+ def enforce_supported_runtime(runtime_fp: dict[str, Any], *, allow_unsupported_device: bool = False) -> None:
+-    """Only allow NVIDIA L4 or Tesla T4 in production runs unless explicitly overridden for tests."""
+-    if runtime_fp["gpu_tier"] not in ("L4", "T4") and not allow_unsupported_device:
++    """Only allow NVIDIA L4 in production runs unless explicitly overridden for tests."""
++    if runtime_fp["gpu_tier"] != "L4" and not allow_unsupported_device:
+         raise RuntimeError(
+             f"Unsupported execution device {runtime_fp['gpu_name']!r} ({runtime_fp['compute_capability']}). "
+-            "Stage 7 V3.1 requires NVIDIA L4 or Tesla T4 GPU on Colab "
++            "Stage 7 V3.1 requires NVIDIA L4 GPU on Colab "
+             "(pass --allow-unsupported-device only for non-official testing)."
+         )
+ 
+@@ -245,11 +238,10 @@ def resolve_stage7_out_dir(
+     runtime_fp: dict[str, Any],
+     out_subdir: str | None = None,
+ ) -> Path:
+-    """Keep T4 outputs isolated in `09_stage7_v3_optim_t4` and L4 outputs in `09_stage7_v3_optim`."""
++    """Resolve Stage 7 output directory (defaults to `09_stage7_v3_optim`)."""
++    del runtime_fp
+     if out_subdir:
+         return drive_out / out_subdir
+-    if runtime_fp["gpu_tier"] == "T4":
+-        return drive_out / "09_stage7_v3_optim_t4"
+     return drive_out / "09_stage7_v3_optim"
+ 
+ 
+@@ -1872,18 +1864,10 @@ def run_stage7_parity_check(
+     *,
+     runtime_fp: dict[str, Any] | None = None,
+ ) -> dict[str, Any]:
+-    """Compare Stage 7 C0, B0, and top_fp16_full against locked Stage 1 CSVs.
+-
+-    - On `NVIDIA L4` (`gpu_tier == "L4"`): `mode = "exact_same_gpu"` (`byte_mismatches == 0`, `max_aupro_diff_pp <= 0.05`).
+-    - On `Tesla T4` (`gpu_tier == "T4"`): `mode = "cross_gpu_reference"` against L4 CSVs:
+-      enforces exact SC3B byte-to-rank formula (`unexplained_byte_mismatches == 0`), exact `64k/128k`
+-      column counts (`fixed_budget_col_mismatches == 0`), `|Δk_top| <= 1` per scale at `full`,
+-      `max_aupro_diff_pp <= 0.50`, and `mean_abs <= 0.10 pp` separately for each `(arm, budget)` group.
+-    - Any other device (`gpu_tier == "OTHER"`) NEVER receives relaxed cross-GPU thresholds.
+-    """
++    """Compare Stage 7 C0, B0, and top_fp16_full against locked Stage 1 L4 CSVs (`exact_same_gpu`)."""
+     rt_fp = runtime_fp if runtime_fp is not None else get_runtime_fingerprint()
+     gpu_tier = str(rt_fp.get("gpu_tier", "OTHER"))
+-    parity_mode = "cross_gpu_reference" if gpu_tier == "T4" else "exact_same_gpu"
++    parity_mode = "exact_same_gpu"
+ 
+     h4_csv = resolve_unique_artifact(drive_out, "stage1_h4_codecs.csv", ("stage1_h4_codecs.csv", "03_results/stage1_dev_h1_h2_h4/stage1_h4_codecs.csv"))
+     h12_csv = resolve_unique_artifact(drive_out, "stage1_h1_h2.csv", ("stage1_h1_h2.csv", "03_results/stage1_dev_h1_h2_h4/stage1_h1_h2.csv"))
+@@ -2073,33 +2057,13 @@ def run_stage7_parity_check(
+         and non_finite_values == 0
+     )
+ 
+-    if parity_mode == "exact_same_gpu":
+-        passed = (
+-            complete_keys
+-            and byte_mismatches == 0
+-            and unexplained_byte_mismatches == 0
+-            and max_aupro_diff <= 0.05
+-        )
+-        status = "passed" if passed else "failed"
+-    else:
+-        # Strict verified Tesla T4 cross-GPU reference gate
+-        hard_ok = (
+-            complete_keys
+-            and unexplained_byte_mismatches == 0
+-            and fixed_budget_col_mismatches == 0
+-        )
+-        within_t4_tol = (
+-            full_rank_max_abs_dk_top <= T4_CROSS_GPU_MAX_FULL_DK_TOP
+-            and max_aupro_diff <= T4_CROSS_GPU_MAX_AUPRO_DIFF_PP
+-            and max_group_mean_abs <= T4_CROSS_GPU_MAX_GROUP_MEAN_AUPRO_DIFF_PP
+-        )
+-        passed = bool(hard_ok and within_t4_tol)
+-        if not hard_ok:
+-            status = "failed"
+-        elif not within_t4_tol:
+-            status = "failed"
+-        else:
+-            status = "passed"
++    passed = (
++        complete_keys
++        and byte_mismatches == 0
++        and unexplained_byte_mismatches == 0
++        and max_aupro_diff <= 0.05
++    )
++    status = "passed" if passed else "failed"
+ 
+     return {
+         "checked": True,
+@@ -2937,7 +2901,7 @@ def main() -> None:
+     ap.add_argument("--pilot-override-reason", type=str, default=None)
+     ap.add_argument("--expected-pilot-sha256", type=str, default=None)
+     ap.add_argument("--overwrite-existing-v2-lock", action="store_true")
+-    ap.add_argument("--out-subdir", type=str, default=None, help="Defaults to 09_stage7_v3_optim (L4) or 09_stage7_v3_optim_t4 (T4)")
++    ap.add_argument("--out-subdir", type=str, default=None, help="Defaults to 09_stage7_v3_optim")
+     ap.add_argument("--allow-unsupported-device", action="store_true")
+     args = ap.parse_args()
+ 

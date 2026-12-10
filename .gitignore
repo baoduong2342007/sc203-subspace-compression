@@ -47,3 +47,11 @@ desktop.ini
 
 # Local cleanup backup & patch scratch folder
 part1_v3_cleanup/
+
+# Baseline package: generated figures (PDF), script copies, resume checkpoints, and redundant per-arch/subset CSVs
+sc203_bplus/results/baseline_package_v1/figures/*.pdf
+sc203_bplus/results/baseline_package_v1/scripts/
+sc203_bplus/results/baseline_package_v1/**/checkpoints/
+sc203_bplus/results/baseline_package_v1/**/stage8_dev27_per_cat_b14.csv
+sc203_bplus/results/baseline_package_v1/**/stage8_dev27_per_cat_s14.csv
+sc203_bplus/results/baseline_package_v1/**/stage8_baselines*/subset/
