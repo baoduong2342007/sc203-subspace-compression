@@ -89,6 +89,7 @@ def check_manifests(require_figures: bool) -> Tuple[List[str], Dict[str, int]]:
 
     declared_resolved: Dict[pathlib.Path, str] = {}
     drive_paths: Dict[str, str] = {}
+    drive_ids: Dict[str, str] = {}
     counts: Dict[str, int] = {}
     verified_on_disk = 0
     skipped_gitignored_figures = 0
@@ -120,10 +121,20 @@ def check_manifests(require_figures: bool) -> Tuple[List[str], Dict[str, int]]:
             declared_resolved[full] = f"{label}:{rel}"
 
             dpath = row.get("drive_path", "").strip()
-            if dpath:
+            if not dpath:
+                errors.append(f"[{label}] Missing drive_path for {rel}")
+            else:
                 if dpath in drive_paths:
                     errors.append(f"[{label}] Duplicate drive_path {dpath} (also in {drive_paths[dpath]})")
                 drive_paths[dpath] = f"{label}:{rel}"
+
+            did = row.get("drive_id", "").strip()
+            if not did or did == "PENDING_DRIVE_SYNC":
+                errors.append(f"[{label}] Missing or pending drive_id for {rel}")
+            else:
+                if did in drive_ids:
+                    errors.append(f"[{label}] Duplicate drive_id {did} (also in {drive_ids[did]})")
+                drive_ids[did] = f"{label}:{rel}"
 
             is_gitignored_figure = rel.startswith("figures/")
             if not full.exists():
@@ -368,6 +379,20 @@ def check_numbers_in_docs() -> Tuple[List[str], int]:
     require_token("sc203_bplus/README.md", bplus_readme_txt, "111 artifact", "sc203_bplus 111 artifact count")
     require_token("sc203_bplus/README.md", bplus_readme_txt, "verify_repo_integrity.py", "Integrity script listed")
 
+    # 8b. Stage 8 mechanism, micro-controls, N_build & entropy precision checks from raw CSV
+    mech = load_csv(RESULTS_DIR / "stage8_paper_closure" / "session2_s2_mechanism_dev27" / "stage8_s2_mechanism_dev27.csv")
+    mech_au = eq_macro(mech, lambda r: (r["budget"], r["arm"]), "aupro_05_pct")
+    require_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, f"| `raw_gptq` (GPTQ không xoay) | {mech_au[('64k', 'raw_gptq')]:.2f} |", "Stage 8 Table 3.2 raw_gptq AUPRO")
+
+    mic = load_csv(RESULTS_DIR / "stage8_paper_closure" / "session2_s2_mechanism_dev27" / "stage8_micro_controls_dev27.csv")
+    mic_au = eq_macro(mic, lambda r: (r["budget"], r["arm"]), "aupro_05_pct")
+    require_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, f"0.5/0.5` (`{mic_au[('64k', 'S2_64k_gaussian_k3_s4_05_05')]:.2f}%`)", "Stage 8 micro-controls 0.5/0.5 AUPRO")
+
+    ent = load_csv(RESULTS_DIR / "stage8_paper_closure" / "session2_s2_mechanism_dev27" / "stage8_entropy_coding_dev27.csv")
+    ent_z = eq_macro(ent, lambda r: r["arm"], "zstd_bytes")
+    require_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, f"`{ent_z['S2_full'] / 1024.0:.2f} KiB`", "Stage 8 S2_full zstd eq-macro KiB")
+    require_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, f"`{ent_z['S2_64k'] / 1024.0:.2f} KiB`", "Stage 8 S2_64k zstd eq-macro KiB")
+
     # 9. Explicitly forbid known stale / erroneous strings in active top-level docs
     forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "1.16 MiB", "Decimal-divided MiB error for Full Mahal LW")
     forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "47.5 MiB", "Decimal-divided MiB error for Coreset FP16")
@@ -376,6 +401,9 @@ def check_numbers_in_docs() -> Tuple[List[str], int]:
     forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "1.157 KiB", "Ambiguous dot-thousands separator")
     forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "1.838 KiB", "Ambiguous dot-thousands separator")
     forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "1.763,8 KiB", "Mixed comma-decimal separator")
+    forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "10.000 lần", "Inconsistent dot-thousands separator")
+    forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "1.093 q25", "Inconsistent dot-thousands separator")
+    forbid_token("AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md", cf1_report_txt, "1.084", "Inconsistent dot-thousands separator")
     forbid_token("README.md", readme_txt, "sc203_colab_bundle_v6_stage6.zip", "Stale Stage 6 bundle claimed as current")
 
     return errors, checks_run
@@ -415,10 +443,11 @@ def extract_heading_slugs(md_path: pathlib.Path) -> Set[str]:
 
 def check_markdown_links() -> Tuple[List[str], int, int]:
     errors: List[str] = []
+    excluded_dirs = {".git", ".pytest_cache", ".venv", "venv", "build", "dist", "node_modules", "legacy_handoff", "part1_v3_cleanup"}
     md_files = sorted(
         p
         for p in REPO_ROOT.rglob("*.md")
-        if ".git" not in p.parts and "legacy_handoff" not in p.parts and "part1_v3_cleanup" not in p.parts
+        if not (excluded_dirs & set(p.parts))
     )
     link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
     slug_cache: Dict[pathlib.Path, Set[str]] = {}

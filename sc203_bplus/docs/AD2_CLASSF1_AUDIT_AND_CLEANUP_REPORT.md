@@ -10,7 +10,7 @@
 
 Trên bảng xếp hạng chính thức MVTec AD 2 (`www.benchmark.mvtec.com`), hai bài nộp của dự án (`SC203-BPlus-256KiB` và `SC203_S2_64`) đều ghi nhận `ClassF1 ≈ 77.9–78.0%`, trong đó `7/8` lớp trên `test_private_mixed` có `Δ ClassF1 = 0.00 pp` kể cả ở những lớp có `AU-PRO@0.05` và `SegF1` rất thấp (ví dụ `wallplugs`: `AU-PRO = 2.10%`, `SegF1 = 0.25%`, nhưng `ClassF1 = 73.91%`).
 
-Do cả hai bài nộp đều tạo mặt nạ nhị phân bằng ngưỡng phân vị **pixel** `99.5%` trên `validation/good` (`up >= val_thr_995` sau khi nội suy bilinear về kích thước gốc `(orig_h, orig_w)`), trong khi quy tắc đánh giá ảnh của MVTec AD 2 gắn nhãn bất thường nếu mặt nạ có ≥ 1 pixel dương, kiểm toán này chạy trực tiếp trên tập có nhãn **`MVTec AD 2 test_public`** (`8` lớp, `379` ảnh bình thường + `705` ảnh bất thường = `1.084` ảnh) để đo:
+Do cả hai bài nộp đều tạo mặt nạ nhị phân bằng ngưỡng phân vị **pixel** `99.5%` trên `validation/good` (`up >= val_thr_995` sau khi nội suy bilinear về kích thước gốc `(orig_h, orig_w)`), trong khi quy tắc đánh giá ảnh của MVTec AD 2 gắn nhãn bất thường nếu mặt nạ có ≥ 1 pixel dương, kiểm toán này chạy trực tiếp trên tập có nhãn **`MVTec AD 2 test_public`** (`8` lớp, `379` ảnh bình thường + `705` ảnh bất thường = `1,084` ảnh) để đo:
 1. Tỷ lệ ảnh bình thường bị gắn cờ nhầm (`good_flagged_rate`), `TP / FP / TN / FN`.
 2. So sánh `ClassF1` thực tế với bộ phân loại tầm thường gắn cờ toàn bộ ảnh (*flag-everything baseline*).
 3. `SegF1` thực tế ở độ phân giải gốc (`native`) và đối chiếu khớp ngưỡng `val_thr_995` với các artifact đã khóa.

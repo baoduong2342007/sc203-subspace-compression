@@ -233,7 +233,7 @@ Quét toàn bộ API chính thức `https://www.benchmark.mvtec.com/v1/leaderboa
   3. **Phân đoạn nhị phân (`SegF1`) và kết quả kiểm toán `ClassF1`:** `SC203_S2_64` giữ sát `SegF1` của `B+@256k` (`25.07%` vs `25.17%`, `−0.10 pp` trên `test_private`; `15.22%` vs `15.51%`, `−0.29 pp` trên `test_private_mixed`). Với `ClassF1`, kiểm toán trực tiếp trên tập có nhãn `test_public` bằng [`runners/audit_ad2_public_classf1.py`](../runners/audit_ad2_public_classf1.py) (kết quả tại [`ad2_public_classf1_audit.json`](../results/stage8_paper_closure/session3_blind_and_external/mvtec_ad2_private_s2/ad2_public_classf1_audit.json), chi tiết tại [`AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md`](AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md)) cho thấy quy tắc ngưỡng pixel `99.5%` gắn cờ **`379/379` (`100.0%`) ảnh bình thường ở `B+@256k` (`8/8` lớp, macro `ClassF1 = 79.42%` = đúng bằng `flag-all`)** và **`376/379` (`99.21%` gộp ảnh / `98.13%` macro 8 lớp) ở `S2@64k` (`7/8` lớp `100%`, `3/20` ảnh normal `fruit_jelly` không bị gắn cờ; macro `ClassF1 = 79.65%`, `Δ = +0.23 pp` vs `flag-all`)**, trong khi `SegF1` ở độ phân giải gốc vẫn thực sự phân biệt lỗi (`17.97%` / `18.11%`). Quan sát trên `test_public` này **nhất quán với** việc hai bài nộp private có `ClassF1` tương đồng (`77.9–78.0%`, 7/8 lớp trùng `0.00 pp` trên `test_private_mixed`), dù tỷ lệ FP thực trên `test_private` không quan sát trực tiếp được. Do đó bài báo **loại trừ `ClassF1` khỏi các kết luận hiệu năng** và chỉ đánh giá MVTec AD 2 bằng `AU-PRO@0.05` và `SegF1`.
   4. *Ghi chú minh bạch:* `S2_64k` nộp lên server là cấu hình **dual-scale khóa cố định từ Dev-27** (không chọn theo `test_public` dù `single_784_S2` cao hơn trên `test_public`: `43.62%` vs `40.13%`). Trên giao diện leaderboard, `SC203_S2_64` chưa khai báo `Runtime/Memory` (`n/a`), trong khi số đo thực tế trên L4/CPU đã được báo cáo ở Mục 3.4 (`2.58 ms` load / `4.81 ms` score trên L4; `5.73 ms` / `5.12 ms` trên CPU).
 
-#### D. Kiểm định Paired Bootstrap Stage 8C trên Các Tập Ngoài (`top_fp16` Small-AUPRO & `RP-PCA Tight`, 10.000 lần)
+#### D. Kiểm định Paired Bootstrap Stage 8C trên Các Tập Ngoài (`top_fp16` Small-AUPRO & `RP-PCA Tight`, 10,000 lần)
 
 *Nguồn:* `session5_stage8c_patch/stage8c_external_small_aupro_bootstrap.json` & `stage8c_external_patch.csv` (`batch_size=4`, 261 dòng, `0` vượt trần).
 
@@ -247,7 +247,7 @@ Quét toàn bộ API chính thức `https://www.benchmark.mvtec.com/v1/leaderboa
 | | Small-AUPRO@5% | `−0.437` (`[-0.734, -0.158]` INCONC) | `−0.541` (`[-1.616, +0.549]` INCONC) | **`+4.443` (`[+1.981, +7.621]` WIN)** | `+1.019` (`[-0.247, +2.490]` INCONC) |
 | **LOCO logical (5L, 352 q25)** | AUPRO@5% | `−0.099` (`[-0.202, -0.004]` **EQUIV**) | `+0.402` (`[-0.221, +1.034]` INCONC) | **`+2.945` (`[+1.649, +4.255]` WIN)** | **`+1.052` (`[+0.646, +1.476]` WIN)** |
 | | Small-AUPRO@5% | `+0.098` (`[-0.176, +0.382]` **EQUIV**) | `−1.191` (`[-2.446, +0.074]` INCONC) | `−0.106` (`[-2.401, +2.128]` INCONC) | `+0.312` (`[-0.617, +1.176]` INCONC) |
-| **AD2 public (8L, 1.093 q25)** | AUPRO@5% | `−0.040` (`[-0.131, +0.050]` **EQUIV**) | `−2.810` (`[-3.342, -2.267]` LOSS) | `−2.345` (`[-3.005, -1.685]` LOSS)* | `−0.417` (`[-0.738, -0.067]` INCONC) |
+| **AD2 public (8L, 1,093 q25)** | AUPRO@5% | `−0.040` (`[-0.131, +0.050]` **EQUIV**) | `−2.810` (`[-3.342, -2.267]` LOSS) | `−2.345` (`[-3.005, -1.685]` LOSS)* | `−0.417` (`[-0.738, -0.067]` INCONC) |
 | | Small-AUPRO@5% | `+0.053` (`[-0.176, +0.243]` **EQUIV**) | `−3.800` (`[-5.030, -2.645]` LOSS) | `−4.131` (`[-5.374, -2.935]` LOSS)* | `−0.469` (`[-0.945, +0.078]` INCONC) |
 
 > *Ghi chú AD2 public (`*`):* Dù `RP-PCA Tight 64k` cao hơn trên AUPRO@5% / Small-AUPRO@5% do hiện tượng detector-shift đã giải mã ở Stage 5, `S2_64k` vẫn thắng rõ rệt về **Pixel AP (`26.99%` vs `22.48%`, `+4.51 pp`)** và **I-AUROC (`70.54%` vs `69.02%`, `+1.52 pp`)**, còn `S2_full` tái tạo **`top_fp16` full** với nhãn **EQUIV** trên cả AUPRO@5% (`−0.040 pp`) lẫn Small-AUPRO@5% (`+0.053 pp`).
@@ -263,7 +263,7 @@ Quét toàn bộ API chính thức `https://www.benchmark.mvtec.com/v1/leaderboa
 | Arm (`@64 KiB`) | AUPRO@5% | Pixel AP | Build Energy Ratio (post-QR) | Test-Normal Energy Ratio (post-QR) | $\min \sigma_{\min}$ (pre-QR) | Ghi chú cơ chế |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | `raw_rtn` (không xoay) | 77.41 | 50.48 | 4.437 | 4.223 | 0.724 | Ngoại lai tạo dead-zone lớn (`ρ_dead max = 0.296`) |
-| `raw_gptq` (GPTQ không xoay) | 82.22 | 54.72 | — | — | — | GPTQ cứu được `+4.81 pp` nhưng vẫn kém `S2 −1.05 pp` |
+| `raw_gptq` (GPTQ không xoay) | 82.21 | 54.72 | — | — | — | GPTQ cứu được `+4.80 pp` nhưng vẫn kém `S2 −1.05 pp` |
 | `dct2d_rtn_C0` (Stage 1/6 v3) | 82.60 | 55.91 | 1.769 | 1.722 | 0.942 | DCT xóa dead-zone (`ρ_dead = 0.0035`) nhưng còn rò phổ |
 | `H_lambda_0.0_C1` (Left-DCT RTN) | 82.67 | 55.90 | 1.751 | 1.702 | 0.945 | Xác nhận cổng bitwise $H_0 \equiv I \equiv \text{RTN}$ |
 | `S1_mse_clip` (MSE clipping) | 82.97 | 56.21 | — | — | — | Giảm lỗi lượng tử đẳng hướng |
@@ -284,13 +284,13 @@ Quét toàn bộ API chính thức `https://www.benchmark.mvtec.com/v1/leaderboa
 ### 3.3. Độ bền Siêu tham số, Tiền xử lý, Backbone nhỏ & Nén Lossless
 
 - **Damping `gamma`** (`{0, 1e-4, 1e-3, 1e-2, 0.1, 1.0}`): `S2@64k` dao động cực phẳng **`83.18–83.34%`** (`full`: `83.92–84.04%`), `gamma = 0.01` khóa trước (`83.27% / 83.97%`) hoàn toàn không cần tinh chỉnh.
-- **Thứ tự `actorder`:** `asc = 83.30%`, `desc` (khóa) `= 83.27%`, `natural = 83.22%` (@64k) — sai khác `< 0.08 pp`.
+- **Thứ tự `actorder`:** `asc = 83.30%`, `desc` (khóa) `= 83.27%`, `natural = 83.22%` (@64k) — sai khác `0.08 pp` (`max 0.083 pp`).
 - **Ngưỡng phương sai `τ`** (`{0.90, 0.95, 0.98, 0.99, 0.995}`): Mốc `top_fp16` đạt đỉnh đúng tại **`τ = 0.99` (`84.07%`)** (`0.90: 82.96%`, `0.95: 83.78%`, `0.98: 84.03%`, `0.995: 83.87%`); `S2@64k` đạt đỉnh tại `0.99 / 0.995` (**`83.27%`**, vs `0.95: 80.74%`, `0.98: 83.12%`).
-- **Số ảnh build `N_build`** (`3` seed cho `16 / 64 / 128` + `all`): `S2@64k` thắng `C1@64k` ở mọi chế độ ít dữ liệu: `N=16`: `82.64 ± 0.37%` vs `82.10 ± 0.30%`; `N=64`: `83.20 ± 0.05%` vs `82.57 ± 0.11%`; `N=128`: `83.24 ± 0.07%` vs `82.70 ± 0.21%`; `N=all`: `83.42%` vs `82.90%`.
+- **Số ảnh build `N_build`** (`3` seed cho `16 / 64 / 128` + `all`): `S2@64k` thắng `C1@64k` ở mọi chế độ ít dữ liệu: `N=16`: `82.63 ± 0.37%` vs `82.10 ± 0.30%`; `N=64`: `83.20 ± 0.05%` vs `82.57 ± 0.11%`; `N=128`: `83.24 ± 0.07%` vs `82.70 ± 0.21%`; `N=all`: `83.42%` vs `82.90%`.
 - **Độ phân giải `392+518` (thay cho `392+784`):** `top_fp16 82.30%`, `S2_full 82.25%`, `S2_64k 81.58%` vs `C1_64k 80.90%` (**`+0.69 pp`**) — lợi thế `S2` chuyển giao trọn vẹn.
 - **Backbone nhỏ `DINOv2-S/14` (`D=384`):** `top_fp16` (`443 KiB`) `81.77%`, `B+_full` (`69.8 KiB`) `81.75%`, **`S2_full` (`36.1 KiB`) `81.68%`**, **`S2_32k` (`31.2 KiB`) `81.60%`** vs `C1_32k` `81.11%` (`+0.49 pp`).
-- **Micro-controls hậu xử lý (`S2@64k`):** Blur `k3_s4` (`83.27%`) ≈ `box3` (`83.27%`) ≈ `none` (`83.29%`), trong khi blur mạnh `k25_s4` làm tụt mạnh xuống `80.87%` (SP5 `77.01%`); trọng số `0.4/0.6` (`83.27%`) tốt hơn `0.5/0.5` (`82.89%`); `mtop` `0.5% / 1% / 2%` giữ nguyên AUPRO (`I-AUROC = 97.27 / 97.44 / 97.36%`).
-- **Nén không mất dữ liệu (`stage8_entropy_coding_dev27.csv`, 27 lớp):** `zstd` nén thêm `S2_64k` xuống **`52.7 KiB`** (`0.825×`, giải nén `0.073 ms`), `S2_full` xuống **`126.1 KiB`** (`0.810×`), `B+_64k` xuống **`47.1 KiB`** (`0.738×`), trong khi `Coreset-PQ` gần như không nén thêm được (`0.955×`).
+- **Micro-controls hậu xử lý (`S2@64k`):** Blur `k3_s4` (`83.27%`) ≈ `box3` (`83.27%`) ≈ `none` (`83.29%`), trong khi blur mạnh `k25_s4` làm tụt mạnh xuống `80.87%` (SP5 `77.01%`); trọng số `0.4/0.6` (`83.27%`) tốt hơn `0.5/0.5` (`82.88%`); `mtop` `0.5% / 1% / 2%` giữ nguyên AUPRO (`I-AUROC = 97.27 / 97.44 / 97.36%`).
+- **Nén không mất dữ liệu (`stage8_entropy_coding_dev27.csv`, 27 lớp):** `zstd` nén thêm `S2_64k` xuống **`52.74 KiB`** (`0.825×`, giải nén `0.073 ms`), `S2_full` xuống **`126.35 KiB`** eq-macro (`126.05 KiB` unw27, `0.810×`), `B+_64k` xuống **`47.06 KiB`** (`0.738×`), trong khi `Coreset-PQ` gần như không nén thêm được (`0.955×`).
 
 ---
 
