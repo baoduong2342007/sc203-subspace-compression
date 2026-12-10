@@ -358,3 +358,151 @@ def test_tier0_discovers_stage8_baselines_rtx5050_folder(tmp_path):
         assert checks["stage8_gpu_name"] == "NVIDIA GeForce RTX 5050 Laptop GPU"
         md = (out2 / "tables" / "table1_dev27_main.md").read_text(encoding="utf-8")
         assert "CROSS-GPU" in md and "NVIDIA GeForce RTX 5050 Laptop GPU" in md
+
+
+def test_stats_rejects_nan_inf_and_empty():
+    for fn in (bstats.stratified_sign_flip_p, bstats.stratified_bca_ci):
+        with pytest.raises(ValueError):
+            fn([])
+        with pytest.raises(ValueError):
+            fn([np.array([]), np.array([1.0])])
+        with pytest.raises(ValueError):
+            fn([np.array([1.0, float("nan")]), np.array([0.5, 0.5])])
+        with pytest.raises(ValueError):
+            fn([np.array([1.0, float("inf")]), np.array([0.5, 0.5])])
+
+
+def test_macro_table_rejects_incomplete_or_partial_nan_dev27():
+    from sc203_bplus.baselines import tier0_tables_figs as t0
+
+    rows = []
+    # Incomplete arm: only 14 MVTec + 12 VisA classes
+    for i in range(14):
+        rows.append({
+            "method": "incomplete_arm", "budget": "64k", "arch": "b14", "dataset": "mvtec_ad", "category": f"m{i}",
+            "raw_kib": 60.0, "zip_kib": 50.0, "zstd_kib": 49.0, "lzma_kib": 48.0, "score_ms_per_img": 2.0,
+            "aupro_05_pct": 80.0, "aupro_30_pct": 95.0, "small_aupro_05_pct": 79.0, "pixel_ap_pct": 55.0, "image_auroc_pct": 96.0,
+        })
+    for i in range(12):
+        rows.append({
+            "method": "incomplete_arm", "budget": "64k", "arch": "b14", "dataset": "visa", "category": f"v{i}",
+            "raw_kib": 60.0, "zip_kib": 50.0, "zstd_kib": 49.0, "lzma_kib": 48.0, "score_ms_per_img": 2.0,
+            "aupro_05_pct": 82.0, "aupro_30_pct": 95.0, "small_aupro_05_pct": 81.0, "pixel_ap_pct": 56.0, "image_auroc_pct": 97.0,
+        })
+    # Complete 15+12 arm, but with 1 NaN in aupro_05_pct
+    for i in range(15):
+        rows.append({
+            "method": "partial_nan_arm", "budget": "64k", "arch": "b14", "dataset": "mvtec_ad", "category": f"m{i}",
+            "raw_kib": 60.0, "zip_kib": 50.0, "zstd_kib": 49.0, "lzma_kib": 48.0, "score_ms_per_img": 2.0,
+            "aupro_05_pct": float("nan") if i == 0 else 80.0, "aupro_30_pct": 95.0,
+            "small_aupro_05_pct": 79.0, "pixel_ap_pct": 55.0, "image_auroc_pct": 96.0,
+        })
+    for i in range(12):
+        rows.append({
+            "method": "partial_nan_arm", "budget": "64k", "arch": "b14", "dataset": "visa", "category": f"v{i}",
+            "raw_kib": 60.0, "zip_kib": 50.0, "zstd_kib": 49.0, "lzma_kib": 48.0, "score_ms_per_img": 2.0,
+            "aupro_05_pct": 82.0, "aupro_30_pct": 95.0, "small_aupro_05_pct": 81.0, "pixel_ap_pct": 56.0, "image_auroc_pct": 97.0,
+        })
+    df = pd.DataFrame(rows)
+    mt = t0.macro_table(df)
+    assert set(mt["method"]) == {"partial_nan_arm"}
+    row = mt.iloc[0]
+    assert np.isnan(row["macro_aupro_05_pct"])
+    assert np.isclose(row["macro_pixel_ap_pct"], 55.5)
+
+
+def test_partial_arms_run_preserves_canonical_outputs(tmp_path, monkeypatch):
+    import sys
+    import types
+
+    fake_features = types.ModuleType("sc203_bplus.features")
+    fake_features.load_dinov2_encoder = lambda arch, device, max_block=8: object()
+    monkeypatch.setitem(sys.modules, "sc203_bplus.features", fake_features)
+
+    out_dir = tmp_path / "stage8_baselines_rtx5050"
+    out_dir.mkdir(parents=True)
+    canon_b14 = out_dir / "stage8_dev27_per_cat_b14.csv"
+    canon_merged = out_dir / "stage8_dev27_per_cat.csv"
+    canon_boot = out_dir / "stage8_dev27_bootstrap.json"
+    canon_b14.write_text("dataset,category,method,budget\nmvtec_ad,bottle,S2_gptq4,64k\n", encoding="utf-8")
+    canon_merged.write_text("dataset,category,method,budget\nmvtec_ad,bottle,S2_gptq4,64k\n", encoding="utf-8")
+    canon_boot.write_text('{"sentinel": true}\n', encoding="utf-8")
+
+    monkeypatch.setattr(
+        s8,
+        "process_category",
+        lambda ds, cat, args, encoder, device, ckpt, out_dir, contrasts: {
+            "dataset": ds,
+            "category": cat,
+            "rows": [{"dataset": ds, "category": cat, "method": "mean_only", "budget": "fixed"}],
+            "lossless_rows": [],
+            "reference_rows": [],
+            "extras": {},
+            "total_sec": 0.01,
+            "boot_sha256": None,
+            "boot_record": None,
+        },
+    )
+
+    args = types.SimpleNamespace(
+        arch="b14",
+        arms=["mean_only"],
+        only=None,
+        allow_unsupported_device=True,
+        out_dir=out_dir,
+        drive_out=tmp_path,
+        gpu_label="test",
+        low_vram=True,
+        extract_batch=2,
+        datasets_dir=tmp_path,
+        manifests_dir=tmp_path,
+        bootstrap=100,
+    )
+    s8.run(args)
+
+    # Canonical files must remain untouched; partial-arms output must live under subset/
+    assert canon_b14.read_text(encoding="utf-8") == "dataset,category,method,budget\nmvtec_ad,bottle,S2_gptq4,64k\n"
+    assert canon_merged.read_text(encoding="utf-8") == "dataset,category,method,budget\nmvtec_ad,bottle,S2_gptq4,64k\n"
+    assert canon_boot.read_text(encoding="utf-8") == '{"sentinel": true}\n'
+    subset_csv = out_dir / "subset" / "stage8_subset_per_cat_b14.csv"
+    assert subset_csv.is_file()
+    sub_df = pd.read_csv(subset_csv)
+    assert len(sub_df) == 27
+    assert set(sub_df["method"]) == {"mean_only"}
+
+
+def test_build_colab_bundle_profiles_and_locked_hashes(tmp_path):
+    from hashlib import sha256
+    from zipfile import ZipFile
+
+    script = Path(s8.__file__).resolve().parents[1] / "build_colab_bundle.py"
+    if not script.is_file():
+        pytest.skip("build_colab_bundle.py is not shipped inside the extracted Colab bundle")
+    bcb = importlib.import_module("sc203_bplus.build_colab_bundle")
+
+    # Missing lock manifest must raise hard instead of silently skipping hash checks
+    with pytest.raises(RuntimeError):
+        bcb._locked_core_hashes(tmp_path / "does_not_exist.json")
+
+    locked = bcb._locked_core_hashes()
+    assert len(locked) == 12
+
+    z_default = tmp_path / "default.zip"
+    bcb.build_bundle(profile="stage8c", out_zip=z_default)
+    with ZipFile(z_default) as zf:
+        names_default = set(zf.namelist())
+        assert len(names_default) == 57
+        assert "sc203_bplus/runners/stage8_baselines.py" not in names_default
+        for arc, expected_sha in locked.items():
+            assert sha256(zf.read(arc)).hexdigest() == expected_sha
+
+    z_base = tmp_path / "baselines.zip"
+    bcb.build_bundle(profile="stage8-baselines", out_zip=z_base)
+    with ZipFile(z_base) as zf:
+        names_base = set(zf.namelist())
+        assert len(names_base) == 62
+        assert "sc203_bplus/runners/stage8_baselines.py" in names_base
+        assert "sc203_bplus/baselines/stats.py" in names_base
+        assert "sc203_bplus/tests/test_stage8_baselines.py" in names_base
+        for arc, expected_sha in locked.items():
+            assert sha256(zf.read(arc)).hexdigest() == expected_sha

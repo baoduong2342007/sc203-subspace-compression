@@ -354,7 +354,7 @@ def main(argv: list[str] | None = None) -> int:
     from sc203_bplus.runners.stage8_baselines import stage8_out_dirname
 
     with timed_step("Đóng gói & giải nén bundle (byte-exact locked core)"):
-        bundle_zip = build_bundle()
+        bundle_zip = build_bundle(profile="stage8-baselines")
         bundle_sha = _file_sha256(bundle_zip)
         extracted_dir = args.work_dir / f"work_{bundle_sha[:12]}"
         safe_extract_zip(bundle_zip, extracted_dir)

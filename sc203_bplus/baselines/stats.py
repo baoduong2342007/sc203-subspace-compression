@@ -53,6 +53,17 @@ def stratified_acceleration(d_by_stratum: list[np.ndarray], weights: list[float]
     return num / (6.0 * den ** 1.5) if den > 0 else 0.0
 
 
+def _validate_strata(d_by_stratum: list[np.ndarray]) -> list[np.ndarray]:
+    if not d_by_stratum:
+        raise ValueError("At least one stratum is required")
+    cleaned = [np.asarray(d, dtype=np.float64).ravel() for d in d_by_stratum]
+    if any(d.size == 0 for d in cleaned):
+        raise ValueError("Every stratum needs at least one paired delta")
+    if any(not np.all(np.isfinite(d)) for d in cleaned):
+        raise ValueError("Paired deltas must all be finite (no NaN or Inf)")
+    return cleaned
+
+
 def stratified_bca_ci(
     d_by_stratum: list[np.ndarray],
     *,
@@ -62,9 +73,9 @@ def stratified_bca_ci(
     seed: int = 20308,
 ) -> dict[str, float | str]:
     """Stratified paired class bootstrap with BCa interval for the weighted macro of deltas."""
-    d_by_stratum = [np.asarray(d, dtype=np.float64).ravel() for d in d_by_stratum]
-    if any(d.size == 0 for d in d_by_stratum):
-        raise ValueError("Every stratum needs at least one paired delta")
+    if n_boot < 1:
+        raise ValueError("n_boot must be >= 1")
+    d_by_stratum = _validate_strata(d_by_stratum)
     if weights is None:
         weights = [1.0 / len(d_by_stratum)] * len(d_by_stratum)
     theta = strata_macro(d_by_stratum, weights)
@@ -113,8 +124,10 @@ def stratified_sign_flip_p(
     n_flip: int = 10_000,
     seed: int = 20309,
 ) -> float:
-    """Two-sided sign-flip permutation p-value for H0: deltas symmetric around 0 (per class)."""
-    d_by_stratum = [np.asarray(d, dtype=np.float64).ravel() for d in d_by_stratum]
+    """Two-sided Monte Carlo sign-flip permutation p-value for H0: deltas symmetric around 0 (per class)."""
+    if n_flip < 1:
+        raise ValueError("n_flip must be >= 1")
+    d_by_stratum = _validate_strata(d_by_stratum)
     if weights is None:
         weights = [1.0 / len(d_by_stratum)] * len(d_by_stratum)
     t_obs = abs(strata_macro(d_by_stratum, weights))

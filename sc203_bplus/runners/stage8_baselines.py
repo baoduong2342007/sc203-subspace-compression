@@ -835,10 +835,14 @@ def run(args) -> None:
         cats = [x for x in cats if f"{x[0]}/{x[1]}" in set(args.only)]
     results = [process_category(ds, c, args, encoder, device, ckpt, out_dir, contrasts) for ds, c in cats]
     rows = [r for res in results for r in res["rows"]]
-    if args.only:
-        # Debug subset: never clobber the canonical 27-class files on Drive
+    is_partial_arms = selected_arms is not None and selected_arms != set(VALID_ARMS[args.arch])
+    if args.only or is_partial_arms:
+        # Debug / partial-arm subset: never clobber the canonical 27-class files on Drive
         _write_csv(out_dir / "subset" / f"stage8_subset_per_cat_{args.arch}.csv", rows)
-        print(f"[STAGE 8 SUBSET DONE] {len(results)} classes -> {out_dir / 'subset'}", flush=True)
+        print(
+            f"[STAGE 8 SUBSET DONE] {len(results)} classes (only={bool(args.only)}, partial_arms={is_partial_arms}) -> {out_dir / 'subset'}",
+            flush=True,
+        )
         return
     _write_csv(out_dir / f"stage8_dev27_per_cat_{args.arch}.csv", rows)
     if args.arch == "b14":

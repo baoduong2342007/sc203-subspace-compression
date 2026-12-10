@@ -309,26 +309,30 @@ def per_class(dev: pd.DataFrame) -> pd.DataFrame:
     return dev.groupby(keys, as_index=False)[[*BYTES, "score_ms_per_img", *METRICS]].mean()
 
 
-def macro_table(pc: pd.DataFrame) -> pd.DataFrame:
+def macro_table(pc: pd.DataFrame, *, strict_dev27: bool = True) -> pd.DataFrame:
     rows = []
     for (m, b, a), g in pc.groupby(["method", "budget", "arch"]):
         mv, vi = g[g["dataset"] == "mvtec_ad"], g[g["dataset"] == "visa"]
         if mv.empty or vi.empty:
             continue
+        if strict_dev27 and (len(mv) != 15 or len(vi) != 12):
+            continue
         row = {"method": m, "budget": b, "arch": a, "n_mvtec": len(mv), "n_visa": len(vi),
                "label": LABEL.get(m.split("_N")[0], m) + (f" (N_build={m.split('_N')[1]})" if "_N" in m else "")}
         for c in BYTES:
-            row[c + "_mean"] = float(g[c].mean()) if g[c].notna().any() else np.nan
-        row["raw_kib_max"] = float(g["raw_kib"].max())
-        row["score_ms_per_img"] = float(g["score_ms_per_img"].mean()) if g["score_ms_per_img"].notna().any() else np.nan
+            row[c + "_mean"] = float(g[c].mean()) if g[c].notna().all() else np.nan
+        row["raw_kib_max"] = float(g["raw_kib"].max()) if g["raw_kib"].notna().all() else np.nan
+        row["score_ms_per_img"] = float(g["score_ms_per_img"].mean()) if g["score_ms_per_img"].notna().all() else np.nan
         for c in METRICS:
-            if mv[c].notna().any() and vi[c].notna().any():
+            if mv[c].notna().all() and vi[c].notna().all():
                 row[f"mvtec_{c}"] = float(mv[c].mean())
                 row[f"visa_{c}"] = float(vi[c].mean())
                 row[f"macro_{c}"] = 0.5 * row[f"mvtec_{c}"] + 0.5 * row[f"visa_{c}"]
             else:
                 row[f"mvtec_{c}"] = row[f"visa_{c}"] = row[f"macro_{c}"] = np.nan
         rows.append(row)
+    if not rows:
+        return pd.DataFrame(columns=["method", "budget", "arch", "n_mvtec", "n_visa", "label"])
     out = pd.DataFrame(rows)
     out["_b"] = out["budget"].map({b: i for i, b in enumerate(BUDGET_ORDER)})
     return out.sort_values(["arch", "method", "_b"]).drop(columns="_b").reset_index(drop=True)

@@ -2,7 +2,8 @@
 """Unified repository integrity verifier for SC203 (main branch).
 
 Verifies four acceptance gates and exits non-zero if any check fails:
-1. Three disjoint result MANIFESTs (Stage 0-6: 43, Stage 7: 15, Stage 8: 53 = 111 unique payloads):
+1. Three official disjoint result MANIFESTs (Stage 0-6: 43, Stage 7: 15, Stage 8: 53 = 111 unique official payloads)
+   plus the companion RTX 5050 replication MANIFEST (Baseline Package v1: 24 unique payloads):
    exact set equality against actual files on disk, byte sizes, SHA-256 digests, and unique drive_paths.
 2. Independent provenance locks: Stage 4 lock manifest + 12/12 core source hashes, and
    Stage 7 lock_v2 dual SHA-256 (sidecar file digest + canonical JSON content digest).
@@ -79,22 +80,26 @@ def check_manifests(require_figures: bool) -> Tuple[List[str], Dict[str, int]]:
     m06_path = RESULTS_DIR / "MANIFEST.csv"
     m07_path = RESULTS_DIR / "stage7_v3_optim" / "MANIFEST.csv"
     m08_path = RESULTS_DIR / "stage8_paper_closure" / "MANIFEST.csv"
-    manifest_files = {m06_path.resolve(), m07_path.resolve(), m08_path.resolve()}
+    mbp_path = RESULTS_DIR / "baseline_package_v1" / "MANIFEST.csv"
+    manifest_files = {m06_path.resolve(), m07_path.resolve(), m08_path.resolve(), mbp_path.resolve()}
 
     scopes = [
-        ("Stage 0-6", m06_path, RESULTS_DIR, "local_path", 43),
-        ("Stage 7", m07_path, RESULTS_DIR / "stage7_v3_optim", "rel_path", 15),
-        ("Stage 8", m08_path, RESULTS_DIR / "stage8_paper_closure", "rel_path", 53),
+        ("Stage 0-6", m06_path, RESULTS_DIR, "local_path", 43, True, True),
+        ("Stage 7", m07_path, RESULTS_DIR / "stage7_v3_optim", "rel_path", 15, True, True),
+        ("Stage 8", m08_path, RESULTS_DIR / "stage8_paper_closure", "rel_path", 53, True, True),
+        ("Baseline Pkg v1", mbp_path, RESULTS_DIR / "baseline_package_v1", "rel_path", 24, False, False),
     ]
 
     declared_resolved: Dict[pathlib.Path, str] = {}
     drive_paths: Dict[str, str] = {}
     drive_ids: Dict[str, str] = {}
     counts: Dict[str, int] = {}
+    official_declared = 0
+    companion_declared = 0
     verified_on_disk = 0
     skipped_gitignored_figures = 0
 
-    for label, mpath, base_dir, col_name, expected_n in scopes:
+    for label, mpath, base_dir, col_name, expected_n, is_official, require_drive_id in scopes:
         if not mpath.exists():
             errors.append(f"[{label}] Missing MANIFEST file: {mpath.relative_to(REPO_ROOT)}")
             continue
@@ -119,6 +124,10 @@ def check_manifests(require_figures: bool) -> Tuple[List[str], Dict[str, int]]:
                     f"[{label}] Payload {rel} overlaps with another manifest ({declared_resolved[full]})"
                 )
             declared_resolved[full] = f"{label}:{rel}"
+            if is_official:
+                official_declared += 1
+            else:
+                companion_declared += 1
 
             dpath = row.get("drive_path", "").strip()
             if not dpath:
@@ -129,14 +138,19 @@ def check_manifests(require_figures: bool) -> Tuple[List[str], Dict[str, int]]:
                 drive_paths[dpath] = f"{label}:{rel}"
 
             did = row.get("drive_id", "").strip()
-            if not did or did == "PENDING_DRIVE_SYNC":
-                errors.append(f"[{label}] Missing or pending drive_id for {rel}")
-            else:
+            if require_drive_id:
+                if not did or did == "PENDING_DRIVE_SYNC":
+                    errors.append(f"[{label}] Missing or pending drive_id for {rel}")
+                else:
+                    if did in drive_ids:
+                        errors.append(f"[{label}] Duplicate drive_id {did} (also in {drive_ids[did]})")
+                    drive_ids[did] = f"{label}:{rel}"
+            elif did and did != "PENDING_DRIVE_SYNC":
                 if did in drive_ids:
                     errors.append(f"[{label}] Duplicate drive_id {did} (also in {drive_ids[did]})")
                 drive_ids[did] = f"{label}:{rel}"
 
-            is_gitignored_figure = rel.startswith("figures/")
+            is_gitignored_figure = is_official and rel.startswith("figures/")
             if not full.exists():
                 if is_gitignored_figure and not require_figures:
                     skipped_gitignored_figures += 1
@@ -155,13 +169,16 @@ def check_manifests(require_figures: bool) -> Tuple[List[str], Dict[str, int]]:
             else:
                 verified_on_disk += 1
 
-    # Check actual files on disk under sc203_bplus/results (excluding gitignored qualitative_maps & MANIFEST.csv)
+    # Check actual files on disk under sc203_bplus/results
+    # (excluding gitignored qualitative_maps, regenerable baseline_package_v1 figures, & MANIFEST.csv)
     actual_payloads: Set[pathlib.Path] = set()
     for p in RESULTS_DIR.rglob("*"):
         if not p.is_file():
             continue
         rel_res = p.relative_to(RESULTS_DIR).as_posix()
         if rel_res.startswith("qualitative_maps/"):
+            continue
+        if rel_res.startswith("baseline_package_v1/figures/") and p.suffix.lower() in {".png", ".pdf"}:
             continue
         if p.resolve() in manifest_files:
             continue
@@ -171,6 +188,8 @@ def check_manifests(require_figures: bool) -> Tuple[List[str], Dict[str, int]]:
     if undeclared:
         errors.append(f"[MANIFEST] Undeclared payload files in sc203_bplus/results/: {undeclared}")
 
+    counts["official_declared"] = official_declared
+    counts["companion_declared"] = companion_declared
     counts["total_declared"] = len(declared_resolved)
     counts["verified_on_disk"] = verified_on_disk
     counts["skipped_gitignored_figures"] = skipped_gitignored_figures
@@ -514,8 +533,9 @@ def main() -> int:
     m_errs, m_counts = check_manifests(require_figures=args.require_figures)
     all_errors.extend(m_errs)
     print(
-        f"[1/4] MANIFESTs: Stage 0-6={m_counts.get('Stage 0-6', 0)}, "
-        f"Stage 7={m_counts.get('Stage 7', 0)}, Stage 8={m_counts.get('Stage 8', 0)} "
+        f"[1/4] MANIFESTs: Official (Stage 0-6={m_counts.get('Stage 0-6', 0)}, "
+        f"Stage 7={m_counts.get('Stage 7', 0)}, Stage 8={m_counts.get('Stage 8', 0)} -> {m_counts.get('official_declared', 0)}) + "
+        f"Companion (Baseline Pkg v1={m_counts.get('Baseline Pkg v1', 0)}) "
         f"(total unique={m_counts.get('total_declared', 0)}, verified on disk={m_counts.get('verified_on_disk', 0)}, "
         f"skipped gitignored figures={m_counts.get('skipped_gitignored_figures', 0)}) -> "
         f"{'PASS' if not m_errs else f'FAIL ({len(m_errs)})'}"
