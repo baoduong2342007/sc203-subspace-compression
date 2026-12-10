@@ -1,25 +1,27 @@
-# SC203 Final Optimization Report (V8 → V14, Dev-27 Verified)
+# Internal Lab Log: Exploratory Multi-Backbone Track (V8 → V14, Dev-27 Development Only)
 
-> **Protocol Compliance:** 100% training-free, strictly normal-only (`build` for PCA/GPTQ/Coreset/Prototypes, held-out `calibration` for quantiles & gates; zero test-image or test-mask leakage), raw uncompressed `SC3B <= budget_kib`, `mvtec_ad = center-crop`, `visa = full-frame`, Equal-Dataset Macro (`0.5 * MVTec + 0.5 * VisA`), **27/27 classes feasible**, **0 rank-deficient heads**, verified with **10,000-resample paired image-cluster bootstrap**.
+> **Scope & Validity Notice (Separate from Main Paper):** This directory documents an exploratory **multi-backbone** (`DINOv2 + DINOv3 + WideResNet50`, ~309 MiB encoders) development track and is **not part of the single-backbone `SC203 B+ / v3 (S2)` paper**. Hyperparameters and architectural choices were iterated on `pilot10 ⊂ Dev-27` and `w=0.55` was selected directly on Dev-27; **no external/blind dataset has been evaluated for V14**.
+>
+> **Protocol Compliance:** 100% training-free, strictly normal-only (`build` for PCA/GPTQ/Coreset/Prototypes, held-out `calibration` for quantiles & gates), raw uncompressed `SC3B <= budget_kib`, `mvtec_ad = center-crop`, `visa = full-frame`, Equal-Dataset Macro (`0.5 * MVTec + 0.5 * VisA`), **27/27 classes feasible**, **0 rank-deficient heads**, evaluated with **10,000-resample paired image-cluster bootstrap**.
 
 ---
 
-## 1. Final Dev-27 Benchmark Summary (`27/27` Classes: 15 MVTec AD + 12 VisA)
+## 1. Dev-27 Development Summary (`27/27` Classes: 15 MVTec AD + 12 VisA)
 
-Verified from [`outputs_v14_final_dev27/macro_summary.csv`](outputs_v14_final_dev27/macro_summary.csv), [`outputs_v7_dev27/macro_summary.csv`](outputs_v7_dev27/macro_summary.csv), and SOTA reference benchmarks.
+Verified from [`outputs_v14_final_dev27/macro_summary.csv`](outputs_v14_final_dev27/macro_summary.csv) and [`outputs_v7_dev27/macro_summary.csv`](outputs_v7_dev27/macro_summary.csv). *(Note: local reruns of `INP-Former-B14` and `Dinomaly-B14` used shortened training budgets and are internal reference numbers only, not full-budget paper SOTA.)*
 
-| Method / Model | Bank Size | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev-27 AUPRO@5** | **SmallPRO@5** | **Pixel AP** | **I-AUROC** |
+| Method / Model | Bank Size (encoders excluded) | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev-27 AUPRO@5** | **SmallPRO@5** | **Pixel AP** | **I-AUROC** |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| *INP-Former-B14* (prior SOTA ref) | trained | — | — | 79.47% | — | 56.70% | 98.20% |
-| *Dinomaly-B14* (prior SOTA ref) | trained | — | — | 80.46% | — | 56.35% | 98.41% |
-| *RAD-DINOv3-B16* (prior SOTA ref) | 891–2658 MiB | — | — | 81.32% | — | 60.52% | 97.82% |
+| *INP-Former-B14* (under-trained local ref) | trained | — | — | 79.47% | — | 56.70% | 98.20% |
+| *Dinomaly-B14* (under-trained local ref) | trained | — | — | 80.46% | — | 56.35% | 98.41% |
+| *RAD-DINOv3-B16* (local ref) | 891–2658 MiB | — | — | 81.32% | — | 60.52% | 97.82% |
 | *multiscale-subspace-v2-dual* (ref) | 560–580 KiB | — | — | 84.29% | — | 64.60% | 98.34% |
 | `V4_b59_int8_256k` | 255.55 KiB | 82.663% | 87.208% | 84.935% | 84.190% | 56.976% | 97.802% |
 | `V6_dual_l2_w25_256k` | 255.70 KiB | 82.670% | 87.298% | 84.984% | — | 60.471% | 97.717% |
 | `V7_dual_v3b59_896_w45_256k` | 255.41 KiB | 84.199% | 88.168% | 86.183% | 84.923% | 61.108% | 97.926% |
 | `V14_final_singlepass_256k` *(0 TTA)* | 254.71 KiB | 86.128% | 88.403% | 87.265% | 85.728% | 64.084% | 98.718% |
 | `V14_final_autohflip_256k` (`w=0.48`) | 254.71 KiB | 86.159% | 88.403% | 87.281% | 85.741% | **64.121%** | 98.728% |
-| **`V14_final_w55_autohflip_256k` (CHAMPION)** | **254.71 KiB** | **86.209%** | **88.417%** | **87.313%** | **85.784%** | 64.082% | **98.733%** |
+| `V14_final_w55_autohflip_256k` *(Dev-27 tuned `w=0.55`)* | 254.71 KiB | 86.209% | 88.417% | 87.313% | 85.784% | 64.082% | 98.733% |
 | `V14_final_autohflip_128k` *(2× smaller)* | 126.15 KiB | 85.390% | 86.794% | 86.092% | 84.134% | 62.605% | 98.212% |
 | `V7_dual_v3b59_896_w35_64k` *(Pareto 64 KiB)* | 63.53 KiB | 84.034% | 87.430% | 85.732% | 84.112% | 61.156% | 97.929% |
 | `V14_final_autohflip_64k` *(4× smaller)* | 61.88 KiB | 84.689% | 86.326% | 85.507% | 83.660% | 61.476% | 97.783% |
@@ -39,14 +41,14 @@ Verified from [`outputs_v14_final_dev27/bootstrap_verdicts.json`](outputs_v14_fi
 | `V14_autohflip_256k` vs `V4_b59_256k` | `+3.489 pp [+3.113, +3.877]` | `+1.204 pp [+0.824, +1.596]` | **`+2.346 pp [+2.077, +2.619]`** | Significant WIN |
 | `V14_autohflip_256k` vs `top_fp16_full` | `+4.316 pp [+3.914, +4.730]` | `+2.092 pp [+1.572, +2.630]` | **`+3.204 pp [+2.867, +3.547]`** | Significant WIN |
 | `V14_autohflip_256k` vs `B0_int8_256k` | `+4.356 pp [+3.954, +4.778]` | `+2.316 pp [+1.772, +2.879]` | **`+3.336 pp [+2.989, +3.686]`** | Significant WIN |
-| `V14_autohflip_256k` vs `V14_singlepass_256k` | `+0.031 pp [+0.001, +0.061]` | `0.000 pp` | **`+0.015 pp [+0.001, +0.031]`** | Significant WIN |
-| `V14_w55_256k` vs `V14_autohflip_256k` | `+0.049 pp [+0.034, +0.064]` | `+0.015 pp [+0.006, +0.023]` | **`+0.032 pp [+0.023, +0.040]`** | Significant WIN |
-| `V14_128k` vs `V7_128k` | `+1.246 pp [+0.857, +1.627]` | `-0.995 pp [-1.330, -0.676]` | `+0.125 pp [-0.128, +0.372]` | Higher Macro + AP + I-AUC |
-| `V14_64k` vs `V4_b59_256k` | `+2.014 pp [+1.597, +2.418]` | `-0.865 pp [-1.316, -0.403]` | **`+0.575 pp [+0.267, +0.883]`** | Significant WIN at 4× smaller |
+| `V14_autohflip_256k` vs `V14_singlepass_256k` | `+0.031 pp [+0.001, +0.061]` | `0.000 pp` | `+0.015 pp [+0.001, +0.031]` | EQUIV (±0.50 pp margin) |
+| `V14_w55_256k` vs `V14_autohflip_256k` | `+0.049 pp [+0.034, +0.064]` | `+0.015 pp [+0.006, +0.023]` | `+0.032 pp [+0.023, +0.040]` | EQUIV (±0.50 pp margin) |
+| `V14_128k` vs `V7_128k` | `+1.246 pp [+0.857, +1.627]` | `-0.995 pp [-1.330, -0.676]` | `+0.125 pp [-0.128, +0.372]` | EQUIV (±0.50 pp margin; MVTec WIN, VisA LOSS) |
+| `V14_64k` vs `V4_b59_256k` | `+2.014 pp [+1.597, +2.418]` | `-0.865 pp [-1.316, -0.403]` | `+0.575 pp [+0.267, +0.883]` | INCONCLUSIVE (±0.50 pp margin; MVTec WIN, VisA INCONC) |
 
 ---
 
-## 3. Winning Architecture (`V14_final_w55_autohflip_256k` — `254.71 KiB` max raw `SC3B`)
+## 3. Architecture Details (`V14_final_w55_autohflip_256k` — `254.71 KiB` max raw `SC3B`)
 
 1. **Tri-Hybrid ViT + CNN Feature Representation:**
    - `DINOv2-B/14 reg4` mid-layers `b[5..9]` at `392 px` (`28×28`, coarse-only `3×3` smoothed `0.6*self + 0.4*nb` for context) and `784 px` (`56×56`, razor-sharp).
@@ -64,7 +66,7 @@ Verified from [`outputs_v14_final_dev27/bootstrap_verdicts.json`](outputs_v14_fi
 6. **Dual-Backbone `GlobalHeadV3(12, 8, 12)` (`v2_deep + v2_early + v3_deep` INT4 PCA residuals):**
    - Drives **Dev-27 Image AUROC to `98.733%`** (7/15 MVTec classes at exact **100.0% I-AUROC**).
 7. **0-Byte Calibration-Gated Auto-Symmetry H-Flip TTA (`thresh=0.14`):**
-   - Strictly normal-only symmetry test on held-out `calibration` (plus `pos_gate < 0.25`); activates cleanly on `tile`, `screw`, `wood` with zero false activations and statistically significant `+0.015 pp` `[+0.0005, +0.0307]` Dev-27 gain.
+   - Strictly normal-only symmetry test on held-out `calibration` (plus `pos_gate < 0.25`); activates on `tile`, `screw`, `wood` at 256 KiB (`+0.015 pp` `[+0.001, +0.031]`, **EQUIV** under the `±0.50 pp` margin while adding a second encoder pass on triggered classes).
 
 ---
 

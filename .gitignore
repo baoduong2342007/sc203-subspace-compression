@@ -44,3 +44,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Local cleanup backup & patch scratch folder
+part1_v3_cleanup/

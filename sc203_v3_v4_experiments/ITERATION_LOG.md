@@ -4,13 +4,13 @@ Mục tiêu: Phân tích tận gốc vì sao điểm benchmark còn chưa cao, l
 
 ---
 
-## Kiểm toán Gốc (Baseline V7 `outputs_v7_dev27` vs SOTA References)
+## Kiểm toán Gốc (Baseline V7 `outputs_v7_dev27` vs Local Reference Runs)
 
-### Bảng so sánh bối cảnh hiện tại (Dev-27 Equal-Dataset Macro `0.5*MVTec + 0.5*VisA`)
-- **Trainable SOTA (`234–261 MiB`):**
+### Bảng so sánh bối cảnh nội bộ (Dev-27 Equal-Dataset Macro `0.5*MVTec + 0.5*VisA`)
+- **Trainable Local Reference Runs (`234–261 MiB`, rút ngắn bước train — không phải SOTA full-budget):**
   - `Dinomaly-B14-reg4`: `MVTec AUPRO@5 = 78.92%`, `VisA = 82.00%` -> **Dev AUPRO@5 = `80.46%`**, `Pixel AP = 56.35%`, `I-AUROC = 98.41%`.
   - `INP-Former-B14-reg4`: `MVTec = 79.51%`, `VisA = 79.43%` -> **Dev AUPRO@5 = `79.47%`**, `Pixel AP = 56.70%`, `I-AUROC = 98.20%`.
-- **Training-Free Memory-Bank SOTA (`891–2,658 MiB`):**
+- **Training-Free Memory-Bank Local Reference (`891–2,658 MiB`):**
   - `RAD-DINOv3-B16`: `MVTec = 83.39%` (`AP 73.36%`, `I-AUC 99.45%`), `VisA = 79.25%` (`AP 47.68%`, `I-AUC 96.19%`) -> **Dev AUPRO@5 = `81.32%`**, `Pixel AP = 60.52%`, `I-AUROC = 97.82%`.
 - **Prior Compact Subspace (`560–580 KiB`):**
   - `multiscale-subspace-v2-dual`: `MVTec = 82.10%` (`AP 72.71%`, `I-AUC 99.34%`), `VisA = 86.47%` (`AP 56.50%`, `I-AUC 97.33%`) -> **Dev AUPRO@5 = `84.29%`**, **`Pixel AP = 64.60%`**, **`I-AUROC = 98.34%`**.
