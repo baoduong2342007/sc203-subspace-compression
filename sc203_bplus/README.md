@@ -13,6 +13,7 @@ Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố đ�
 | `tests/` | `test_sc203_bplus.py`, `test_stage6_v3_geometry.py`, `test_stage7_v3_optim.py`, `test_stage8_paper_closure.py`, `test_stage8_cross_family.py` & `test_stage8c_patch.py` — **65 unit test** toán học, căn chỉnh mask, lock guard, Stage 6–8C baselines, định lý M1/M3, cross-family & Tight RP-PCA. |
 | `notebooks/` | `SC203_Colab_Setup.ipynb`, `MVTec_AD_Fix_Rerun_Colab.ipynb`, `SC203_Stage7_V3_1_Colab.ipynb`, `SC203_Stage8_Paper_Closure_Colab.ipynb`, `cell7_stage6_v3_geometry.py`, `cell8_stage7_v3_optim.py`, `cell9_stage8_paper_closure.py`, `cell10_stage8_cross_family.py`, `cell11_stage8c_patch.py` (không đóng gói vào bundle code). |
 | `build_colab_bundle.py` | Script đóng gói `sc203_colab_bundle.zip` (gồm code lõi, runners, tests và 30 locked manifests từ `../legacy_handoff/test/`). |
+| `verify_repo_integrity.py` | Script kiểm toán toàn vẹn 1 lệnh: xác minh 111/111 SHA-256 (3 MANIFEST: 43 + 15 + 53), 12/12 khóa Stage 4, khóa kép Stage 7 `lock_v2`, đối chiếu tự động các số headline từ CSV/JSON gốc và 0 link Markdown nội bộ hỏng. |
 | `docs/` | Toàn bộ báo cáo kỹ thuật hậu bản vá `5e811ba`, Stage 6, **Stage 7 (`lock_v2: S2`)** & **Stage 8 Paper Closure**: |
 | ├── **[`docs/STAGE8_PAPER_CLOSURE_REPORT.md`](docs/STAGE8_PAPER_CLOSURE_REPORT.md)** | **Báo cáo tổng hợp & khép kín bài báo Stage 8 + 8B + 8C Patch (Antigravity × Codex): Bảng đóng `[PENDING]`, Bảng 8 Dev-27 + External + KolektorSDD2 (gồm Tight RP-PCA & mốc `top_fp16` Small-AUPRO), cơ chế M1/M3, WRN50 & CLIP, MVTec-FF & profiling L4/CPU.** |
 | ├── **[`docs/AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md`](docs/AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md)** | **Báo cáo kiểm toán `ClassF1` trên MVTec AD 2 `test_public` (`B+@256k` & `S2@64k`) & nhật ký đồng bộ tài liệu công khai (Antigravity × Codex).** |
@@ -26,20 +27,19 @@ Mô hình chính của dự án SC203: nén bộ nhớ tham chiếu PCA cố đ�
 | ├── [`docs/STAGE3_STAGE4_FINAL_REPORT.md`](docs/STAGE3_STAGE4_FINAL_REPORT.md) | Báo cáo Stage 3C (`S/14`) & Stage 4 (Blind Holdouts + BTAD). |
 | ├── [`docs/POSTHOC_MECHANISM_AND_QR_REPORT.md`](docs/POSTHOC_MECHANISM_AND_QR_REPORT.md) | Giải mã cơ chế đảo chiều MVTec AD 2, fidelity CIs & QR ablation (Stage 5). |
 | └── [`docs/STAGE6_V3_GEOMETRY_REPORT.md`](docs/STAGE6_V3_GEOMETRY_REPORT.md) | Phân tích hình học xoay `v3`, rò rỉ phổ có dấu & phân bổ ngân sách (Stage 6). |
-| `results/` | Toàn bộ kết quả CSV/JSON chính thức đồng bộ từ Google Drive: |
-| ├── [`results/MANIFEST.csv`](results/MANIFEST.csv) | Bảng danh mục SHA-256, dung lượng, trạng thái & đường dẫn Drive của 42 artifact. |
+| `results/` | Toàn bộ kết quả CSV/JSON chính thức đồng bộ từ Google Drive (**111 artifact duy nhất** trong 3 MANIFEST): |
+| ├── [`results/MANIFEST.csv`](results/MANIFEST.csv) | Bảng danh mục SHA-256, dung lượng, trạng thái & đường dẫn Drive của **43 artifact** Stage 0–6 (37 CSV/JSON tracked gồm `stage4_ad2_private_leaderboard_bplus_256k.json` + 6 hình gitignored). |
 | ├── `results/stage6_v3_geometry/` | 9 file CSV/JSON của Stage 6 (`stage6_main_table_rotation.csv`, `stage6_bootstrap_verdicts.json`, ...). |
-| ├── `results/stage7_v3_optim/` | 15 file CSV/JSON/MD của **Stage 7** (`preflight.json`, `pilot/`, `dev27/`, `stage7_lock_v2_manifest.json` + `.sha256`, `postlock/`). |
-| ├── `results/stage8_paper_closure/` | **53 file CSV/JSON** của **Stage 8, Stage 8B, Stage 8C Patch, MVTec AD 2 Private Leaderboard & ClassF1 Audit** (`session0`–`session5_stage8c_patch/`, `session2_cross_family_and_blocks/`, `mvtec_ad2_private_s2/`) + [`MANIFEST.csv`](results/stage8_paper_closure/MANIFEST.csv) ghi SHA-256 đầy đủ (kèm [`results/stage4_ad2_private_leaderboard_bplus_256k.json`](results/stage4_ad2_private_leaderboard_bplus_256k.json)). |
+| ├── `results/stage7_v3_optim/` | **15 file** CSV/JSON/MD của **Stage 7** (`preflight.json`, `pilot/`, `dev27/`, `stage7_lock_v2_manifest.json` + `.sha256`, `postlock/`) + [`MANIFEST.csv`](results/stage7_v3_optim/MANIFEST.csv). |
+| ├── `results/stage8_paper_closure/` | **53 file CSV/JSON** của **Stage 8, Stage 8B, Stage 8C Patch, MVTec AD 2 Private Leaderboard & ClassF1 Audit** (`session0`–`session5_stage8c_patch/`, `session2_cross_family_and_blocks/`, `mvtec_ad2_private_s2/`) + [`MANIFEST.csv`](results/stage8_paper_closure/MANIFEST.csv) ghi SHA-256 đầy đủ. |
 | ├── `results/legacy_snapshots/` | 2 bản lưu lịch sử đã thay thế / bằng chứng khóa (`v1_old`, `v1_pre_blind`). |
 | └── `results/figures/` | 6 file hình `.png`/`.pdf` tải từ Drive (gitignored để giữ repo gọn nhẹ). |
 
 ## Kiểm chứng SHA-256, Unit Test & Đóng gói Bundle
 
 ```powershell
-# 1) Kiểm khớp SHA-256 toàn bộ artifact Stage 0–6 (42 file) và Stage 8+8B+8C+AD2 (53 file)
-py -c "import csv,hashlib,pathlib; R=pathlib.Path('sc203_bplus/results'); rows=list(csv.DictReader((R/'MANIFEST.csv').open())); bad=[r['local_path'] for r in rows if hashlib.sha256((R/r['local_path']).read_bytes()).hexdigest()!=r['sha256']]; assert not bad, bad; print(f'OK Stage 0-6: {len(rows)}/{len(rows)} files verified')"
-py -c "import csv,hashlib,pathlib; R=pathlib.Path('sc203_bplus/results/stage8_paper_closure'); rows=list(csv.DictReader((R/'MANIFEST.csv').open())); bad=[r['rel_path'] for r in rows if hashlib.sha256((R/r['rel_path']).read_bytes()).hexdigest()!=r['sha256']]; assert not bad, bad; print(f'OK Stage 8: {len(rows)}/{len(rows)} files verified')"
+# 1) Kiểm toàn vẹn toàn bộ 111/111 artifact (43 + 15 + 53), khóa Stage 4/7, số liệu headline & link nội bộ
+py sc203_bplus/verify_repo_integrity.py
 
 # 2) Chạy Unit Test & đóng gói Colab bundle
 py -m pytest -v sc203_bplus/tests/test_stage8c_patch.py sc203_bplus/tests/test_stage8_paper_closure.py sc203_bplus/tests/test_stage8_cross_family.py sc203_bplus/tests/test_stage7_v3_optim.py sc203_bplus/tests/test_stage6_v3_geometry.py

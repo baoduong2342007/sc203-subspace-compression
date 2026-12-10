@@ -1,5 +1,8 @@
 # STAGE 7 — NHẬN XÉT KHOA HỌC & BÁO CÁO KIỂM TOÁN ĐỘC LẬP `SC203 v3` (`lock_v2: S2`)
 
+> [!NOTE]
+> **Cập nhật hậu Stage 7:** Báo cáo này giữ nguyên nguyên trạng biên bản kiểm toán tại thời điểm chốt Stage 7 (`batch_size=4`, `S2@64k = 83.171%`, unit test Stage 0–7 `38/40`). Sau đó: **(1)** lưu ý diff provenance giữa `4abbeee8...` (`sc203_colab_bundle_v8_t4_l4.zip`) và `9992eac1...` ở Mục 1.2/3.1 đã được **đóng dứt điểm** qua gói đồng hành `11_baseline_package_v1` trên Google Drive (chỉ khác 5 hàm hỗ trợ runtime/T4, không ảnh hưởng thuật toán/metric); **(2)** toàn bộ bảng kết quả cuối của bài báo (`batch_size=8`, `S2@64k = 83.267%`, Bảng 8, Stage 8B/8C, AD 2 Private & kiểm toán `ClassF1`) được tổng hợp tại **[`STAGE8_PAPER_CLOSURE_REPORT.md`](STAGE8_PAPER_CLOSURE_REPORT.md)** và **[`AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md`](AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md)**; danh mục SHA-256 15 artifact Stage 7 lưu tại [`../results/stage7_v3_optim/MANIFEST.csv`](../results/stage7_v3_optim/MANIFEST.csv).
+
 > **Ngày kiểm toán & đồng thẩm định:** 2026-12-07 · **Giao thức:** `sc203-stage7-v3.1-2026-12` · **Phần cứng thực thi:** `NVIDIA L4 (sm_89, tier=L4)` · **Phiên phản biện Codex:** `sc203_plan_bplus_v3_eval_v2` (`gpt-6.2-astra`, `reasoning_effort=high`, 8 lượt).
 >
 > **Kết quả gốc:** [`STAGE7_V3_OPTIM_REPORT.md`](../results/stage7_v3_optim/dev27/STAGE7_V3_OPTIM_REPORT.md) · [`STAGE7_POSTLOCK_REPORT.md`](../results/stage7_v3_optim/postlock/STAGE7_POSTLOCK_REPORT.md) · [`stage7_lock_v2_manifest.json`](../results/stage7_v3_optim/stage7_lock_v2_manifest.json) · [`stage7_dev27_decision.json`](../results/stage7_v3_optim/dev27/stage7_dev27_decision.json).

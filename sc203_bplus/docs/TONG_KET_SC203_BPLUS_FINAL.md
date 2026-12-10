@@ -1,5 +1,8 @@
 # TỔNG KẾT NGHIÊN CỨU SC203 — PIPELINE `SC203 B+ / v3` & TOÀN BỘ KẾT QUẢ (STAGE 0 $\rightarrow$ STAGE 6)
 
+> [!NOTE]
+> **Mốc lịch sử tài liệu (Stage 0–6):** Báo cáo tổng hợp này bảo toàn đầy đủ kết quả Stage 0 $\rightarrow$ Stage 6 (`B+` & `v3 2D-DCT-INT4`). Để xem nâng cấp **`lock_v2: S2`** (Stage 7), toàn bộ đối chứng Bảng 8 / Stage 8B / Stage 8C, kết quả server MVTec AD 2 Private và kiểm toán `ClassF1`, xem **[`STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md`](STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md)**, **[`STAGE8_PAPER_CLOSURE_REPORT.md`](STAGE8_PAPER_CLOSURE_REPORT.md)** và **[`AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md`](AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md)**.
+
 > **Phạm vi & Nguồn chuẩn:** Tài liệu tổng hợp toàn diện toàn bộ 7 giai đoạn thực nghiệm của nhánh chính [`sc203_bplus/`](../README.md), phản ánh **100% số liệu chính thức sau bản vá căn chỉnh mask center-crop MVTec AD (`5e811ba`)** và **bổ sung Stage 6 (Post-Blind Dev Mechanism & Rotation Ablation)**. Toàn bộ CSV/JSON và mã SHA-256 nguồn được lập danh mục tại [`../results/MANIFEST.csv`](../results/MANIFEST.csv) và đồng bộ hai chiều với Google Drive `SC203_FINAL_MODEL`.
 
 > [!NOTE]

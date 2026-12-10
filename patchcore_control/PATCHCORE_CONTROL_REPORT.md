@@ -1,5 +1,8 @@
 # Báo cáo Bảo chứng Mã nguồn & Đối chứng Hướng PatchCore (`patchcore_control/`)
 
+> [!NOTE]
+> **Mốc đối chiếu SC203 trong Bảng 3:** Các dòng `SC203 Subspace` trong bảng đối chứng dưới đây trích từ Stage 1 & Stage 3 (`B+` và `v3` gốc `2D-DCT-INT4`, MVTec-15 center-crop: `81.49%` @64 KiB, `81.60%` full). Với bản khóa cuối **`S2`** (`Left-DCT + GPTQ INT4`, Stage 7/8), MVTec-15 đạt `81.72%` @64 KiB / `81.76%` full (center-crop, `bs=8`) và `83.40%` @64 KiB (full-frame) — xem chi tiết tại [`../sc203_bplus/docs/STAGE8_PAPER_CLOSURE_REPORT.md`](../sc203_bplus/docs/STAGE8_PAPER_CLOSURE_REPORT.md).
+
 Tài liệu này ghi nhận kết quả thẩm định mã nguồn từ hai repository đối chứng hướng PatchCore (`MikaelVo639/patchcore-memory-allocation` và `MikaelVo639/patchcore-hybrid-agreement`), quá trình tích hợp và tái kiểm toán độc lập trên CPU trong repo chính `sc203-subspace-compression`, cùng bảng đối chứng trực diện giữa nhánh **PatchCore / Hybrid Agreement** và nhánh **SC203 Subspace (`B+` & `v3`)** trên cùng **15 lớp MVTec AD (1.725 ảnh test)**.
 
 ---

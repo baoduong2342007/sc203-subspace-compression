@@ -1,5 +1,8 @@
 # BÁO CÁO TÓM TẮT DỄ HIỂU — DỰ ÁN SC203 (`sc203_bplus`)
 
+> [!NOTE]
+> **Mốc lịch sử tài liệu (Stage 0–6):** Báo cáo này ghi nhận kết quả và khuyến nghị tính tới hết **Stage 6** (`SC203 B+` & `v3` gốc `2D-DCT-INT4`). Kể từ Stage 7–8, codec khóa chính thức cho nhánh 4-bit đã nâng cấp lên **`S2` (`Left-DCT + Leakage-aware GPTQ Packed INT4`, `+0 byte`)** và bổ sung đối chứng Bảng 8, Stage 8B/8C, `KolektorSDD2` cùng kết quả server chính thức MVTec AD 2 Private. Vui lòng xem số liệu chuẩn mới nhất tại **[`STAGE8_PAPER_CLOSURE_REPORT.md`](STAGE8_PAPER_CLOSURE_REPORT.md)** và **[`AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md`](AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md)**.
+
 > **Mục tiêu tài liệu:** Giải thích đơn giản, dễ hiểu cho mọi thành viên về: **(1)** bài toán đang giải, **(2)** **4 giả thuyết khoa học (`H1–H4`)**, **(3)** cách hoạt động của `SC203 B+`, `v3 DCT-INT4` & lý giải cơ chế từ **Stage 6**, và **(4)** toàn bộ kết quả chuẩn mới nhất sau bản vá căn chỉnh khung MVTec AD (`5e811ba`).
 
 ---
