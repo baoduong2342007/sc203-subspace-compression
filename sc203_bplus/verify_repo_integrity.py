@@ -238,6 +238,7 @@ def check_numbers_in_docs() -> Tuple[List[str], int]:
     bplus_readme_txt = (BPLUS_DIR / "README.md").read_text(encoding="utf-8")
     s8_report_txt = (BPLUS_DIR / "docs" / "STAGE8_PAPER_CLOSURE_REPORT.md").read_text(encoding="utf-8")
     cf1_report_txt = (BPLUS_DIR / "docs" / "AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md").read_text(encoding="utf-8")
+    pc_report_txt = (REPO_ROOT / "patchcore_control" / "PATCHCORE_CONTROL_REPORT.md").read_text(encoding="utf-8")
 
     def require_token(doc_name: str, doc_txt: str, token: str, reason: str):
         nonlocal checks_run
@@ -404,6 +405,11 @@ def check_numbers_in_docs() -> Tuple[List[str], int]:
     forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "10.000 lần", "Inconsistent dot-thousands separator")
     forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "1.093 q25", "Inconsistent dot-thousands separator")
     forbid_token("AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md", cf1_report_txt, "1.084", "Inconsistent dot-thousands separator")
+    forbid_token("AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md", cf1_report_txt, "42/42", "Stale Stage 0-6 manifest count (now 43/43)")
+    require_token("AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md", cf1_report_txt, "43/43 MATCH", "Current Stage 0-6 manifest count")
+    forbid_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "ở Mục 3.4", "Wrong section cross-ref for L4/CPU profiling (now Mục 3.5)")
+    require_token("STAGE8_PAPER_CLOSURE_REPORT.md", s8_report_txt, "ở Mục 3.5", "Correct section cross-ref for L4/CPU profiling")
+    forbid_token("PATCHCORE_CONTROL_REPORT.md", pc_report_txt, "42 SHA-256", "Stale Stage 0-6 SHA count")
     forbid_token("README.md", readme_txt, "sc203_colab_bundle_v6_stage6.zip", "Stale Stage 6 bundle claimed as current")
 
     return errors, checks_run
@@ -464,7 +470,13 @@ def check_markdown_links() -> Tuple[List[str], int, int]:
                 continue
             for m in link_re.finditer(line):
                 target = m.group(1).strip()
-                if target.startswith(("http://", "https://", "mailto:", "file://")):
+                if target.startswith(("http://", "https://", "mailto:")):
+                    continue
+                if target.startswith("file://"):
+                    checked_links += 1
+                    errors.append(
+                        f"[LINK] Forbidden local file:// link in {md.relative_to(REPO_ROOT).as_posix()}:{lineno} -> {target}"
+                    )
                     continue
                 checked_links += 1
                 if "#" in target:

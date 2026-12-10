@@ -14,9 +14,16 @@ OUT_ZIP = PKG_DIR / "sc203_colab_bundle.zip"
 
 def build_bundle() -> Path:
     files: list[tuple[Path, str]] = []
-    # Package sc203_bplus source, runners, and tests (exclude Colab notebooks/cells)
+    # Package sc203_bplus source, runners, and tests (exclude Colab notebooks/cells
+    # and local-only/post-Stage-8C repo verification & audit helpers so default build
+    # preserves the exact 57-file Stage 8C v7 Colab bundle file set).
+    excluded_names = {
+        "build_colab_bundle.py",
+        "verify_repo_integrity.py",
+        "audit_ad2_public_classf1.py",
+    }
     for p in sorted(PKG_DIR.rglob("*.py")):
-        if "__pycache__" in p.parts or "notebooks" in p.parts or p.name == "build_colab_bundle.py":
+        if "__pycache__" in p.parts or "notebooks" in p.parts or p.name in excluded_names:
             continue
         files.append((p, p.relative_to(ROOT).as_posix()))
 

@@ -71,7 +71,9 @@ Do cả hai bài nộp đều tạo mặt nạ nhị phân bằng ngưỡng phâ
 
 ## 6. Kiểm chứng Toàn vẹn Sau Cập nhật
 
-- **Stage 0–6 SHA-256 (`sc203_bplus/results/MANIFEST.csv`):** `42/42 MATCH` (không sửa đổi).
+- **Stage 0–6 SHA-256 (`sc203_bplus/results/MANIFEST.csv`):** `43/43 MATCH` (gồm `stage4_ad2_private_leaderboard_bplus_256k.json`).
+- **Stage 7 SHA-256 (`sc203_bplus/results/stage7_v3_optim/MANIFEST.csv`):** `15/15 MATCH` (kèm khóa kép `stage7_lock_v2_manifest.json`).
 - **Stage 8+8B+8C+AD2 SHA-256 (`sc203_bplus/results/stage8_paper_closure/MANIFEST.csv`):** `53/53 MATCH` (gồm `ad2_public_classf1_audit.json`).
+- **Kiểm toàn vẹn hợp nhất (`py sc203_bplus/verify_repo_integrity.py`):** `111/111` artifact duy nhất, `12/12` khóa Stage 4, đối chiếu số liệu & `0` link hỏng (`PASS`).
 - **Runner self-test (`audit_ad2_public_classf1.py --self-test`):** `PASS` (xác minh import lõi + `8/8` mốc tham chiếu `B+` & `S2` + công thức `ClassF1/FlagAll/SegF1`).
 - **Unit tests Stage 6–8C:** `52/52 PASS`.

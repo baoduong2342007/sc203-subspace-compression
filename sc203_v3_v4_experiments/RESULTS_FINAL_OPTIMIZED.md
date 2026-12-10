@@ -10,14 +10,14 @@
 
 Verified from [`outputs_v14_final_dev27/macro_summary.csv`](outputs_v14_final_dev27/macro_summary.csv) and [`outputs_v7_dev27/macro_summary.csv`](outputs_v7_dev27/macro_summary.csv). *(Note: local reruns of `INP-Former-B14` and `Dinomaly-B14` used shortened training budgets and are internal reference numbers only, not full-budget paper SOTA.)*
 
-| Method / Model | Bank Size (encoders excluded) | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev-27 AUPRO@5** | **SmallPRO@5** | **Pixel AP** | **I-AUROC** |
+| Method / Model | Bank Size (max raw SC3B, encoders excluded) | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev-27 AUPRO@5** | **SmallPRO@5** | **Pixel AP** | **I-AUROC** |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | *INP-Former-B14* (under-trained local ref) | trained | — | — | 79.47% | — | 56.70% | 98.20% |
 | *Dinomaly-B14* (under-trained local ref) | trained | — | — | 80.46% | — | 56.35% | 98.41% |
-| *RAD-DINOv3-B16* (local ref) | 891–2658 MiB | — | — | 81.32% | — | 60.52% | 97.82% |
+| *RAD-DINOv3-B16* (local ref) | 891–2,658 MiB | — | — | 81.32% | — | 60.52% | 97.82% |
 | *multiscale-subspace-v2-dual* (ref) | 560–580 KiB | — | — | 84.29% | — | 64.60% | 98.34% |
 | `V4_b59_int8_256k` | 255.55 KiB | 82.663% | 87.208% | 84.935% | 84.190% | 56.976% | 97.802% |
-| `V6_dual_l2_w25_256k` | 255.70 KiB | 82.670% | 87.298% | 84.984% | — | 60.471% | 97.717% |
+| `V6_dual_l2_w25_256k` | 252.39 KiB | 82.631% | 87.338% | 84.984% | 82.934% | 60.471% | 97.717% |
 | `V7_dual_v3b59_896_w45_256k` | 255.41 KiB | 84.199% | 88.168% | 86.183% | 84.923% | 61.108% | 97.926% |
 | `V14_final_singlepass_256k` *(0 TTA)* | 254.71 KiB | 86.128% | 88.403% | 87.265% | 85.728% | 64.084% | 98.718% |
 | `V14_final_autohflip_256k` (`w=0.48`) | 254.71 KiB | 86.159% | 88.403% | 87.281% | 85.741% | **64.121%** | 98.728% |
@@ -64,7 +64,7 @@ Verified from [`outputs_v14_final_dev27/bootstrap_verdicts.json`](outputs_v14_fi
 5. **Shift-Tolerant `14×14` `MaxCal` Positional Prototype Head (`3×3` window, `pos_mult=1.00, pos_w=0.65`):**
    - Automatically activates via normal-only `r2_shift` gate on rigidly aligned categories (`transistor`, `cable`, `pcb`), eliminating positional blindness without hurting unaligned textures.
 6. **Dual-Backbone `GlobalHeadV3(12, 8, 12)` (`v2_deep + v2_early + v3_deep` INT4 PCA residuals):**
-   - Drives **Dev-27 Image AUROC to `98.733%`** (7/15 MVTec classes at exact **100.0% I-AUROC**).
+   - Drives **Dev-27 Image AUROC to `98.733%`** (6/15 MVTec classes at exact **100.0% I-AUROC**, plus `carpet` at `99.96%`).
 7. **0-Byte Calibration-Gated Auto-Symmetry H-Flip TTA (`thresh=0.14`):**
    - Strictly normal-only symmetry test on held-out `calibration` (plus `pos_gate < 0.25`); activates on `tile`, `screw`, `wood` at 256 KiB (`+0.015 pp` `[+0.001, +0.031]`, **EQUIV** under the `±0.50 pp` margin while adding a second encoder pass on triggered classes).
 
@@ -73,7 +73,7 @@ Verified from [`outputs_v14_final_dev27/bootstrap_verdicts.json`](outputs_v14_fi
 ## 4. Per-Category Highlights (`V14_final_w55_autohflip_256k`, Dev-27)
 
 - **MVTec AD (15 classes — `86.209%` AUPRO@5, `98.733%` Dev I-AUROC):**
-  - `leather` `95.83%` (I-AUC `100.0%`), `hazelnut` `94.02%` (I-AUC `100.0%`), `pill` `92.97%` (`99.48%`), `carpet` `92.97%` (`100.0%`), `grid` `92.11%` (`99.83%`), `zipper` `89.72%` (`99.87%`), `wood` `89.68%` (`99.47%`), `screw` `87.80%` (`95.63%`), `metal_nut` `86.21%` (`100.0%`), `bottle` `85.82%` (`100.0%`), `capsule` `85.41%` (`96.05%`), `toothbrush` `81.99%` (`100.0%`), `tile` `80.75%` (`100.0%`), `cable` `78.57%` (`96.72%`), `transistor` `59.30%` (`99.54%`, AUPRO@30 `83.92%`).
+  - `leather` `95.83%` (I-AUC `100.0%`), `hazelnut` `94.02%` (I-AUC `100.0%`), `pill` `92.97%` (`99.48%`), `carpet` `92.97%` (`99.96%`), `grid` `92.11%` (`99.83%`), `zipper` `89.72%` (`99.87%`), `wood` `89.68%` (`99.47%`), `screw` `87.80%` (`95.63%`), `metal_nut` `86.21%` (`100.0%`), `bottle` `85.82%` (`100.0%`), `capsule` `85.41%` (`96.05%`), `toothbrush` `81.99%` (`100.0%`), `tile` `80.75%` (`100.0%`), `cable` `78.57%` (`96.72%`), `transistor` `59.30%` (`99.54%`, AUPRO@30 `83.92%`).
 - **VisA (12 classes — `88.417%` AUPRO@5):**
   - `macaroni1` `95.10%` (`98.34%`), `cashew` `95.00%` (`99.94%`), `candle` `94.99%` (`97.62%`), `macaroni2` `94.85%` (`92.75%`), `capsules` `94.77%` (`98.98%`), `pipe_fryum` `92.90%` (`99.78%`), `pcb1` `91.10%` (`98.13%`), `fryum` `84.63%` (`99.70%`), `chewinggum` `83.67%` (`99.80%`), `pcb3` `82.87%` (`98.06%`), `pcb2` `81.60%` (`98.09%`, AP `49.62%`), `pcb4` `69.52%` (`99.15%`).
 

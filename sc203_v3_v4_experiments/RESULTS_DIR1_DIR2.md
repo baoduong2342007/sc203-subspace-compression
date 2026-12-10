@@ -40,7 +40,7 @@
 | **`S2` 64k** | **`S2_gptq_64k` (GPTQ)** | **63.99 (63.99)** | **81.75%** | **84.86%** | **83.30%** | **81.90%** | **56.39%** | 97.34% | **0.0188** |
 | **`S2W` 64k** | **`S2W_4060_64k` (GPTQ + 40/60)** | **63.63 (63.63)** | **82.12%** | **85.21%** | **83.66%** | **82.58%** | **56.58%** | 97.29% | **0.0183** |
 
-### 1.2. Kiểm định Paired Image-Cluster Bootstrap (10.000 lần) — Hướng 1
+### 1.2. Kiểm định Paired Image-Cluster Bootstrap (10,000 lần) — Hướng 1
 
 | Contrast | MVTec Δ (pp) | VisA Δ (pp) | **Eq-Macro Δ (pp)** | **95% CI (pp)** | Đánh giá theo tiêu chí `SC203_OPTIMIZATION_PLAN` |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -80,10 +80,10 @@
 | Full | `V4_soft_s2_full` | 287.03 (340.28) | 82.24% | 87.19% | **84.71%** | 84.17% | 56.00% | 97.60% |
 | Full | `V4_global_full` | 334.19 (387.44) | 82.24% | 87.17% | **84.70%** | 84.27% | 55.77% | 97.67% |
 
-**Kiểm định Bootstrap (10.000 lần) — Hướng 2:**
+**Kiểm định Bootstrap (10,000 lần) — Hướng 2:**
 - `V4_b59_int8_256k` vs `B0_int8_256k`: **`+0.990 pp`** `95% CI [+0.774, +1.208]` (**WIN**).
 - `V4_soft_s2_256k` vs `B0_int8_256k`: **`+0.947 pp`** `95% CI [+0.702, +1.196]` (**WIN**), `SmallPRO@5` tăng **`+1.74 pp`** (`82.80% -> 84.54%`).
-- `V4_soft_blend_256k` vs `top_fp16_full` (1.701 KiB): **`+0.780 pp`** `95% CI [+0.548, +1.014]` (**WIN vượt cả baseline không nén gấp 7× bộ nhớ!**), `SmallPRO@5` đạt **`84.61%`** (**#1 toàn bảng**, `+1.43 pp` vs `top_fp16_full`).
+- `V4_soft_blend_256k` vs `top_fp16_full` (1,701 KiB): **`+0.780 pp`** `95% CI [+0.548, +1.014]` (**WIN vượt cả baseline không nén gấp 7× bộ nhớ!**), `SmallPRO@5` đạt **`84.61%`** (**#1 toàn bảng**, `+1.43 pp` vs `top_fp16_full`).
 - `V4_b59_s2_64k` (`63.6 KiB`) vs `C0_dct2d_64k` (`64.0 KiB`): **`+2.092 pp`** `95% CI [+1.782, +2.420]` (**WIN**), đồng thời vượt luôn `top_fp16_full` (`1,701 KiB`) **`+0.47 pp`** với dung lượng nhỏ hơn **`26.7×`**.
 
 ---

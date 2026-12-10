@@ -1,5 +1,8 @@
 # BÁO CÁO KIỂM TOÁN & TỔNG HỢP TOÀN DIỆN `SC203_FINAL_MODEL` (GOOGLE DRIVE $\leftrightarrow$ `sc203_bplus/` $\leftrightarrow$ CODEX REVIEW)
 
+> [!NOTE]
+> **Snapshot kiểm toán Stage 0–6 (2026-12-06):** Tài liệu này lưu nguyên trạng biên bản kiểm toán thời điểm chốt Stage 0–6 (`8` thư mục Drive, `42` artifact, bundle `v6`). Hiện kho đã mở rộng sang **11 thư mục Drive / 111 artifact duy nhất** (43 Stage 0–6 + 15 Stage 7 + 53 Stage 8/8B/8C/AD2), với kiểm toán & kết quả bài báo mới nhất tại [`STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md`](STAGE7_V3_OPTIM_REVIEW_AND_AUDIT.md), **[`STAGE8_PAPER_CLOSURE_REPORT.md`](STAGE8_PAPER_CLOSURE_REPORT.md)** và **[`AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md`](AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md)** (kiểm chứng tự động bằng `py sc203_bplus/verify_repo_integrity.py`).
+
 > **Ngày kiểm toán:** 2026-12-06 | **Kho Google Drive:** [`SC203_FINAL_MODEL`](https://drive.google.com/drive/folders/1cpKJ78CwmpLPKRYYzScuE_r3V0bmqAvN) (`8` thư mục) | **Kho Local đối chiếu:** [`sc203_bplus/`](../README.md) (hậu commit `13ca0a2`) | **Phiên phản biện Codex:** `sc203_final_model_drive_audit` (`gpt-6.2-astra`, 2 lượt thảo luận).
 
 ---
@@ -56,11 +59,11 @@ Toàn bộ kết quả thực nghiệm của mô hình chính **`SC203 B+` (`ada
 
 > **Quy ước kiểm toán số liệu:**
 > - **Dev-27 (15 MVTec AD + 12 VisA):** Tất cả chỉ số chính được tính theo **Equal-Dataset Macro** (`0.5 × MVTec-15 + 0.5 × VisA-12`); giá trị trung bình không trọng số trên 27 lớp (`unw27`) được ghi riêng khi cần đối chiếu % giảm dung lượng.
-> - **Phân tách `Δ quan sát CSV` vs `Boot Mean Δ`:** Theo [`metrics.py`](../metrics.py#L312-L495), giá trị CSV tính trực tiếp trên tập ảnh gốc với toàn bộ ngưỡng chính xác (`ExtendedLocalization`), còn `Boot Mean Δ` là trung bình qua 10.000 lượt resample multinomial theo cụm ảnh trên lưới quantile `512+128+64` (`paired_image_bootstrap`). Do hai phép tính thay đổi đồng thời cả mẫu ảnh lẫn lưới ngưỡng trên phiếm hàm tỉ số phi tuyến AUPRO@0.05, xuất hiện độ dịch mẫu hữu hạn `shift = Boot Mean Δ − Δ quan sát` cỡ `~0.001–0.05 pp`.
+> - **Phân tách `Δ quan sát CSV` vs `Boot Mean Δ`:** Theo [`metrics.py`](../metrics.py#L312-L495), giá trị CSV tính trực tiếp trên tập ảnh gốc với toàn bộ ngưỡng chính xác (`ExtendedLocalization`), còn `Boot Mean Δ` là trung bình qua 10,000 lượt resample multinomial theo cụm ảnh trên lưới quantile `512+128+64` (`paired_image_bootstrap`). Do hai phép tính thay đổi đồng thời cả mẫu ảnh lẫn lưới ngưỡng trên phiếm hàm tỉ số phi tuyến AUPRO@0.05, xuất hiện độ dịch mẫu hữu hạn `shift = Boot Mean Δ − Δ quan sát` cỡ `~0.001–0.05 pp`.
 
 ### 3.1. Stage 0 — Giao thức Khóa & Lịch sử Provenance Mã nguồn
 
-- **[`protocol_v3.json`](../results/protocol_v3.json)** (khóa `2026-12-04T09:10:55Z`): Phần cứng **NVIDIA L4** (`22.03 GiB` VRAM), metric chính **`aupro_05_all_regions`**, `10.000` resamples `paired_image_cluster_within_category`, biên tương đương **$\pm 0.50\text{ pp}$**. [`stage0_verified.json`](../results/stage0_verified.json): `PASS`, xác nhận SHA-256 `27/27` Dev manifest.
+- **[`protocol_v3.json`](../results/protocol_v3.json)** (khóa `2026-12-04T09:10:55Z`): Phần cứng **NVIDIA L4** (`22.03 GiB` VRAM), metric chính **`aupro_05_all_regions`**, `10,000` resamples `paired_image_cluster_within_category`, biên tương đương **$\pm 0.50\text{ pp}$**. [`stage0_verified.json`](../results/stage0_verified.json): `PASS`, xác nhận SHA-256 `27/27` Dev manifest.
 - **Lịch sử khóa mã nguồn trước và sau Blind:**
   - Từ `protocol_v3.json` (`09:10Z`) $\rightarrow$ [`stage4_lock_manifest_v1_pre_blind.json`](../results/legacy_snapshots/stage4_lock_manifest_v1_pre_blind.json) (`13:19Z`): cập nhật `metrics.py` (vá lưới quantile đuôi FPR), `subspace_codec.py`, `runners/stage2_reaudit_and_b59.py`, `runners/stage3_stage4_blind.py`.
   - Từ `v1_pre_blind` (`13:19Z`) $\rightarrow$ [`stage4_lock_manifest.json`](../results/stage4_lock_manifest.json) (`14:55:01Z`, `lock_manifest_sha256 = 293cae01...`): chỉ thay đổi `datasets_extra.py` và `runners/stage3_stage4_blind.py` trước khi chạy Blind (`14:55:13Z+`); toàn bộ lõi trích xuất đặc trưng và codec (`features.py`, `subspace_codec.py`, `ablation_heads.py`, `metrics.py`) **giữ nguyên hash**.

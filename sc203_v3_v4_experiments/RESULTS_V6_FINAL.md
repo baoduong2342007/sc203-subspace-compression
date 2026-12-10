@@ -1,12 +1,14 @@
-# Báo cáo Kết quả Thực nghiệm V6.1 trên Dev-27 (SC203 B+ / v3–v6)
+# Nhật ký Thực nghiệm V6.1 trên Dev-27 (Nhánh Thăm dò Đa Backbone, Tách khỏi Bài báo Chính)
+
+> **Scope Notice (Historical Dev-27 Milestone):** Đây là biên bản mốc trung gian **V6.1** của nhánh thăm dò đa backbone (`DINOv2 + DINOv3`, tách biệt khỏi bài báo chính 1-backbone `SC203 B+ / v3 (S2)`), chỉ đánh giá phát triển trên Dev-27 (chưa chạy external holdout). Xem bản tổng hợp mới nhất của nhánh này tại [`RESULTS_FINAL_OPTIMIZED.md`](RESULTS_FINAL_OPTIMIZED.md).
 
 - **Phạm vi đánh giá:** Toàn bộ **Dev-27** (`15` lớp `MVTec AD` tiền xử lý `center-crop` + `12` lớp `VisA` tiền xử lý `full-frame`), fitting thuần normal-only (`build` / `calibration`), zero data leakage.
-- **Phần cứng & môi trường:** NVIDIA RTX 5070 Laptop GPU (8 GiB VRAM), venv `D:\APCS\year 2\sc203 Scientific Method\test\cg-mix-experiment\.venv\Scripts\python.exe`, offline weights (`dinov2-base-reg4-block10-fp16.safetensors`, `dinov3-base-block12-fp16.safetensors`).
+- **Phần cứng & môi trường:** NVIDIA RTX 5070 Laptop GPU (8 GiB VRAM), trọng số offline (`dinov2-base-reg4-block10-fp16.safetensors`, `dinov3-base-block12-fp16.safetensors`).
 - **Tệp dữ liệu kiểm chứng:**
-  - [outputs_v6_dev27/macro_summary.csv](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v6_dev27/macro_summary.csv)
-  - [outputs_v6_dev27/per_category.csv](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v6_dev27/per_category.csv)
-  - [outputs_v6_dev27/bootstrap_verdicts.json](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v6_dev27/bootstrap_verdicts.json)
-  - Báo cáo Hướng 1 & Hướng 2 trước đó: [RESULTS_DIR1_DIR2.md](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/RESULTS_DIR1_DIR2.md)
+  - [`outputs_v6_dev27/macro_summary.csv`](outputs_v6_dev27/macro_summary.csv)
+  - [`outputs_v6_dev27/per_category.csv`](outputs_v6_dev27/per_category.csv)
+  - [`outputs_v6_dev27/bootstrap_verdicts.json`](outputs_v6_dev27/bootstrap_verdicts.json)
+  - Báo cáo Hướng 1 & Hướng 2 trước đó: [`RESULTS_DIR1_DIR2.md`](RESULTS_DIR1_DIR2.md)
 
 ---
 
@@ -51,7 +53,7 @@ Tất cả **6/6 cấu hình V6.1** đều đạt **100% tiêu chuẩn kỹ thu�
 
 ## 4. Kết quả Kiểm định Paired Image-Cluster Bootstrap (10,000 lần)
 
-Từ [bootstrap_verdicts.json](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v6_dev27/bootstrap_verdicts.json) (đơn vị: `pp` trên `AUPRO@5`):
+Từ [`bootstrap_verdicts.json`](outputs_v6_dev27/bootstrap_verdicts.json) (đơn vị: `pp` trên `AUPRO@5`):
 
 | Phép so sánh | Eq-Macro Δ (pp) | 95% CI (pp) | MVTec Δ (pp) [95% CI] | VisA Δ (pp) [95% CI] | Kết luận AUPRO@5 |
 |---|---:|---|---|---|---|
@@ -83,11 +85,11 @@ Từ [bootstrap_verdicts.json](file:///d:/APCS/year%202/sc203%20Scientific%20Met
 
 ## 6. Checkpoint Tạm dừng & Hướng Tiếp theo Khi Về Nhà
 
-Toàn bộ anomaly maps của Dev-27 đã được cache đầy đủ trên đĩa:
-- `d:\APCS\year 2\sc203 Scientific Method\test\sc203_v3_v4_experiments\outputs_dev27\maps_cache`
-- `d:\APCS\year 2\sc203 Scientific Method\test\sc203_v3_v4_experiments\outputs_v6_dev27\maps_cache`
+Toàn bộ anomaly maps của Dev-27 đã được cache cục bộ (gitignored) dưới:
+- `outputs_dev27/maps_cache`
+- `outputs_v6_dev27/maps_cache`
 
-Các hướng có thể chạy tiếp ngay khi bạn về nhà (không cần trích xuất lại feature cho các thử nghiệm fusion từ cache):
+Các hướng chạy tiếp theo ở thời điểm mốc V6.1 (không cần trích xuất lại feature cho các thử nghiệm fusion từ cache):
 1. **Score Calibration & Fusion trên cache (CPU/rất nhanh):** Thử chuẩn hóa phân phối per-scale (z-score / robust quantile theo normal calibration hoặc log-sum-exp / power-mean) trước khi trộn `DINOv2` + `DINOv3` để giữ nguyên **AUPRO@5 >= 85%** mà vẫn lấy thêm phần lớn mức tăng **`Pixel AP` (+5–7 pp)** và **`I-AUROC`** của `DINOv3`.
 2. **Thử `DINOv3 @ 896` (`56x56` tokens, khớp lưới `56x56` của `DINOv2 @ 784`)** nếu muốn loại bỏ độ trễ phân giải không gian giữa `48x48` và `56x56`.
-3. **Chốt cấu hình thắng cuộc & chạy Held-out Test** sau khi đóng băng siêu tham số trên Dev-27 (chọn cặp vô địch `<= 256 KiB` = `V6_dual_l2_w25_256k` hoặc fusion cải tiến, và `<= 64 KiB` = `V6_l2norm_s2_64k`).
+3. **Chốt cấu hình ứng viên & chạy Held-out Test** sau khi đóng băng siêu tham số trên Dev-27 (ứng viên `<= 256 KiB` = `V6_dual_l2_w25_256k` hoặc fusion cải tiến, và `<= 64 KiB` = `V6_l2norm_s2_64k`).

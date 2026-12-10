@@ -1,5 +1,8 @@
 # STAGE 3 & STAGE 4 — FINAL BLIND & ROBUSTNESS SUMMARY
 
+> [!NOTE]
+> **Snapshot Stage 3 & Stage 4 (hậu bản vá `5e811ba`):** Báo cáo này lưu nguyên trạng kết quả Stage 3C (`DINOv2-S/14`) và Stage 4 (`BTAD`, `MPDD`, `MVTec LOCO`, `MVTec AD 2 test_public`). Các kết quả mở rộng cho bản khóa cuối **`S2`** (`Left-DCT + GPTQ INT4`), đối chứng Bảng 8 ngoài (`RP-PCA Tight`, `Coreset-PQ/INT8`, `KolektorSDD2`), điểm server **MVTec AD 2 Private** và kiểm toán `ClassF1` được tổng hợp tại **[`STAGE8_PAPER_CLOSURE_REPORT.md`](STAGE8_PAPER_CLOSURE_REPORT.md)** và **[`AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md`](AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md)**.
+
 ## Stage 3C — Secondary Backbone DINOv2-S/14 (Equal-Dataset Macro: 0.5*MVTec + 0.5*VisA)
 | Model | Raw KiB (Mean / Max) | Top-Side Used | AUPRO@0.05 (%) | Pixel AP (%) | Image AUROC (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: |

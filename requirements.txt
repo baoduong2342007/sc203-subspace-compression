@@ -1,0 +1,17 @@
+# Core dependencies for SC203 (sc203_bplus + patchcore_control)
+numpy>=1.24
+scipy>=1.11
+Pillow>=10.0
+matplotlib>=3.7
+tifffile>=2023.7
+zstandard>=0.22
+pytest>=8.0
+
+# Deep learning / feature extraction (required for GPU runners & full test_sc203_bplus.py)
+torch>=2.2
+torchvision>=0.17
+timm>=1.0
+huggingface_hub>=0.23
+
+# Optional: exploratory multi-backbone track (sc203_v3_v4_experiments/)
+# safetensors>=0.4

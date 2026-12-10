@@ -15,8 +15,8 @@ Complete iterative optimization series (V4 → V14) strictly under the SC203 tra
   - **`+2.346 pp`** `95% CI [+2.077, +2.619]` vs `V4_b59_int8_256k` (`84.935%`, for `autohflip_256k` `87.281%`)
   - **`+3.204 pp`** `95% CI [+2.867, +3.547]` vs `top_fp16_full` (`84.069%`, ~1–2 MiB uncompressed)
 - **Dev-27 SmallPRO@5:** **`85.784%`** (`+0.86 pp` vs V7, `+1.59 pp` vs V4)
-- **Dev-27 Pixel AP:** **`64.121%`** (`V14_final_autohflip_256k`, `+3.01 pp` vs V7, `+7.15 pp` vs V4)
-- **Dev-27 Image AUROC:** **`98.733%`** (`+0.81 pp` vs V7; 7/15 MVTec classes at `100.0%`)
+- **Dev-27 Pixel AP:** **`64.082%`** (`64.121%` for `V14_final_autohflip_256k` at `w=0.48`, `+2.97 / +3.01 pp` vs V7, `+7.11 / +7.15 pp` vs V4)
+- **Dev-27 Image AUROC:** **`98.733%`** (`+0.81 pp` vs V7; 6/15 MVTec classes at `100.0%`, plus `carpet` at `99.96%`)
 
 ## Reproducing Locally
 Run from the repository root (`sc203-subspace-compression/`) so `sc203_bplus` is imported directly from the official root package:
@@ -25,4 +25,4 @@ $env:PYTHONPATH = ".;sc203_v3_v4_experiments"
 python sc203_v3_v4_experiments/test_v14_dev27.py
 python sc203_v3_v4_experiments/run_v14_dev27_final.py --scope dev27 --batch-size 4
 ```
-*(Requires offline encoder weights `dinov2-base-reg4-block10-fp16.safetensors`, `dinov3-base-block12-fp16.safetensors`, `wide-resnet50-layer1-layer2-fp16.safetensors`, raw MVTec AD / VisA datasets, and the 30 locked split manifests from `legacy_handoff/`.)*
+*(Requires `timm` + `safetensors`, offline encoder weights `dinov2-base-reg4-block10-fp16.safetensors`, `dinov3-base-block12-fp16.safetensors`, `wide-resnet50-layer1-layer2-fp16.safetensors`, raw MVTec AD / VisA datasets, and the 30 locked split manifests from `legacy_handoff/`. Note: running `pytest sc203_v3_v4_experiments/` locally without `timm` will fail collection on test modules importing `sc203_bplus.features`.)*

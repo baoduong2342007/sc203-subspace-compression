@@ -1,17 +1,19 @@
-# Báo cáo Kết quả Đột phá V7 trên Toàn bộ Dev-27 (SC203 B+ / v3–v7)
+# Nhật ký Thực nghiệm V7 trên Toàn bộ Dev-27 (Nhánh Thăm dò Đa Backbone, Tách khỏi Bài báo Chính)
+
+> **Scope Notice (Historical Dev-27 Milestone):** Đây là biên bản mốc trung gian **V7** của nhánh thăm dò đa backbone (`DINOv2 + DINOv3`, tách biệt khỏi bài báo chính 1-backbone `SC203 B+ / v3 (S2)`), chỉ đánh giá phát triển trên Dev-27 (chưa chạy external holdout). Xem bản tổng hợp mới nhất (`V14`) tại [`RESULTS_FINAL_OPTIMIZED.md`](RESULTS_FINAL_OPTIMIZED.md).
 
 - **Phạm vi đánh giá:** Toàn bộ **Dev-27** (`15` lớp `MVTec AD` tiền xử lý `center-crop` + `12` lớp `VisA` tiền xử lý `full-frame`), fitting thuần normal-only (`build` split), không dùng test images/masks trong bất kỳ khâu fit hay quantization nào.
-- **Môi trường & trọng số:** NVIDIA RTX 5070 Laptop GPU (8 GiB VRAM), venv `D:\APCS\year 2\sc203 Scientific Method\test\cg-mix-experiment\.venv\Scripts\python.exe`, trọng số offline `dinov2-base-reg4-block10-fp16.safetensors` và `dinov3-base-block12-fp16.safetensors`.
+- **Môi trường & trọng số:** NVIDIA RTX 5070 Laptop GPU (8 GiB VRAM), trọng số offline `dinov2-base-reg4-block10-fp16.safetensors` và `dinov3-base-block12-fp16.safetensors`.
 - **Tệp dữ liệu kiểm chứng:**
-  - Pilot 10 lớp V7: [outputs_v7_pilot10/macro_summary.csv](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v7_pilot10/macro_summary.csv), [outputs_v7_pilot10/per_category.csv](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v7_pilot10/per_category.csv)
-  - Dev-27 V7 chính thức: [outputs_v7_dev27/macro_summary.csv](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v7_dev27/macro_summary.csv), [outputs_v7_dev27/per_category.csv](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v7_dev27/per_category.csv), [outputs_v7_dev27/bootstrap_verdicts.json](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v7_dev27/bootstrap_verdicts.json)
-  - Các báo cáo giai đoạn trước: [RESULTS_DIR1_DIR2.md](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/RESULTS_DIR1_DIR2.md), [RESULTS_V6_FINAL.md](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/RESULTS_V6_FINAL.md)
+  - Pilot 10 lớp V7: [`outputs_v7_pilot10/macro_summary.csv`](outputs_v7_pilot10/macro_summary.csv), [`outputs_v7_pilot10/per_category.csv`](outputs_v7_pilot10/per_category.csv)
+  - Dev-27 V7 chính thức: [`outputs_v7_dev27/macro_summary.csv`](outputs_v7_dev27/macro_summary.csv), [`outputs_v7_dev27/per_category.csv`](outputs_v7_dev27/per_category.csv), [`outputs_v7_dev27/bootstrap_verdicts.json`](outputs_v7_dev27/bootstrap_verdicts.json)
+  - Các báo cáo giai đoạn trước: [`RESULTS_DIR1_DIR2.md`](RESULTS_DIR1_DIR2.md), [`RESULTS_V6_FINAL.md`](RESULTS_V6_FINAL.md)
 
 ---
 
 ## 1. Ý tưởng Cốt lõi của V7 (Kết hợp 3 Cải tiến & Kết quả Ablation trên Pilot-10)
 
-Từ phân tích thất bại của `V6_dual_l2_w45` (khi `DINOv3-B/16` dùng `blocks [5, 8, 11] @ 768 px` — tức lưới `48×48` bị pha trộn ngữ nghĩa ở `block 11` và lệch pha không gian với lưới `56×56` của `DINOv2 @ 784 px`), **V7** được kiểm chứng trên `pilot10` (`5 MVTec AD + 5 VisA` khó) với 3 thay đổi trong [run_v7_breakthrough.py](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/run_v7_breakthrough.py):
+Từ phân tích thất bại của `V6_dual_l2_w45` (khi `DINOv3-B/16` dùng `blocks [5, 8, 11] @ 768 px` — tức lưới `48×48` bị pha trộn ngữ nghĩa ở `block 11` và lệch pha không gian với lưới `56×56` của `DINOv2 @ 784 px`), **V7** được kiểm chứng trên `pilot10` (`5 MVTec AD + 5 VisA` khó) với 3 thay đổi trong [`run_v7_breakthrough.py`](run_v7_breakthrough.py):
 1. **DINOv3-B/16 Mid-Layers `b5..9 @ 896 px` + `matched_minor` scaling:** Dùng `blocks [5, 6, 7, 8, 9]` tại `896 px` cho lưới `56×56 = 3,136` tokens khớp **1:1** với `DINOv2-B/14 @ 784 px`, và chuẩn hóa phương sai dư phân tích theo đúng `m` vector riêng giữ lại (`sp.evals[dim - m : dim].sum()`). Trên `pilot10`, thay đổi này nâng `Dev AUPRO@5` từ `77.016%` (V6.1) lên **`78.771%`** (`+1.860 pp` so với `V4_b59_int8_256k` `76.912%`, riêng `tile +7.06 pp`, `wood +3.06 pp`, `pcb3 +3.04 pp`, `pcb4 +2.28 pp`, `pcb2 +1.97 pp`, `cable +1.94 pp`).
 2. **Regularized Minor Whitening (`beta=0.5, alpha=0.5`, `use_qr=False`):** Nạp trọng số Shrinkage Mahalanobis `(lam_j + 0.5*mean(lam_m))^(-0.5)` vào `SC3B` `extra_arrays`, bỏ bước QR lúc load để giữ đúng thứ tự vector riêng khớp trị riêng.
 3. **Held-out Calibration Z-Fusion (`zcal` / `zmax`):** Thử trên `pilot10` cho thấy ~hòa (`78.50–78.52%`) so với `matched_minor` scaling thuần túy (`78.50–78.77%`), nên được loại bỏ khi lên Dev-27 để giữ pipeline đơn giản, 0 tham số cal và encode nhanh hơn.
@@ -20,7 +22,7 @@ Từ phân tích thất bại của `V6_dual_l2_w45` (khi `DINOv3-B/16` dùng `b
 
 ## 2. Kiểm chứng Hợp lệ Toàn diện trên Dev-27 (`outputs_v7_dev27`)
 
-Tất cả **9/9 cấu hình** trong [macro_summary.csv](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v7_dev27/macro_summary.csv) đạt chuẩn:
+Tất cả **9/9 cấu hình** trong [`macro_summary.csv`](outputs_v7_dev27/macro_summary.csv) đạt chuẩn:
 - `n_cats = 27` (`15 MVTec AD + 12 VisA`)
 - `feasible_ok = 27 / 27`
 - `rank_def_cnt = 0`
@@ -57,13 +59,13 @@ Tất cả **9/9 cấu hình** trong [macro_summary.csv](file:///d:/APCS/year%20
 | V6.1 `64 KiB` Single DINOv2 | `V6_l2norm_s2_64k` | 63.97 KiB | 84.670% | 58.070% | 97.712% |
 | **V7 `64 KiB` (1/4 bộ nhớ)** | **`V7_dual_v3b59_896_w35_64k`** | **63.53 KiB** | **85.732%** | **61.156%** | **97.929%** |
 | **V7 `128 KiB` (1/2 bộ nhớ)** | **`V7_dual_v3b59_896_w35_128k`** | **127.62 KiB** | **85.977%** | 60.974% | **98.014%** |
-| **V7 `256 KiB` Vô địch** | **`V7_dual_v3b59_896_w45_256k`** | **237.74 KiB** | **86.183%** | **61.108%** | **97.926%** |
+| **V7 `256 KiB` cao nhất (mốc V7)** | **`V7_dual_v3b59_896_w45_256k`** | **237.74 KiB** | **86.183%** | **61.108%** | **97.926%** |
 
 ---
 
 ## 5. Kiểm định Paired Image-Cluster Bootstrap (10,000 lần) trên Dev-27
 
-Từ [bootstrap_verdicts.json](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/outputs_v7_dev27/bootstrap_verdicts.json) (đơn vị `pp` trên `AUPRO@5`):
+Từ [`bootstrap_verdicts.json`](outputs_v7_dev27/bootstrap_verdicts.json) (đơn vị `pp` trên `AUPRO@5`):
 
 | Phép so sánh | Eq-Macro Δ (pp) | 95% CI (pp) | MVTec Δ [95% CI] | VisA Δ [95% CI] | Kết luận |
 |---|---:|---|---|---|---|
@@ -82,7 +84,7 @@ Từ [bootstrap_verdicts.json](file:///d:/APCS/year%202/sc203%20Scientific%20Met
 
 ---
 
-## 6. Kết luận Kiến trúc Khuyến nghị
+## 6. Kết luận Mốc V7 (Dev-27)
 
-1. **Cấu hình Vô địch Chính (`<= 256 KiB`):** `V7_dual_v3b59_896_w45_256k` (hoặc kết hợp thêm `whiten_beta=0.5` như `V7_dual_v3b59_whiten_w35_256k`) — đạt **`86.183%` Dev AUPRO@5**, **`84.923%` SmallPRO@5**, **`61.108%` Pixel AP**, **`97.926%` I-AUROC** với **`237.74 KiB` Eq** (vượt `V4_b59` `+1.242 pp` và vượt `B0_int8_256k` `> +2.16 pp`).
-2. **Cấu hình Siêu nhẹ Tốt nhất (`<= 64 KiB`):** `V7_dual_v3b59_896_w35_64k` — chỉ **`63.53 KiB`**, đạt **`85.732%` Dev AUPRO@5**, **`61.156%` Pixel AP**, **`97.929%` I-AUROC**, vượt `V4_b59_int8_256k` (256 KiB) tới `+0.797 pp` và vượt `top_fp16_full` tới `+1.653 pp`.
+1. **Cấu hình chính mốc V7 (`<= 256 KiB`):** `V7_dual_v3b59_896_w45_256k` (hoặc kết hợp thêm `whiten_beta=0.5` như `V7_dual_v3b59_whiten_w35_256k`) — đạt **`86.183%` Dev AUPRO@5**, **`84.923%` SmallPRO@5**, **`61.108%` Pixel AP**, **`97.926%` I-AUROC** với **`237.74 KiB` Eq** (vượt `V4_b59` `+1.242 pp` và vượt `B0_int8_256k` `> +2.16 pp`).
+2. **Cấu hình siêu nhẹ mốc V7 (`<= 64 KiB`):** `V7_dual_v3b59_896_w35_64k` — chỉ **`63.53 KiB`**, đạt **`85.732%` Dev AUPRO@5**, **`61.156%` Pixel AP**, **`97.929%` I-AUROC**, vượt `V4_b59_int8_256k` (256 KiB) tới `+0.797 pp` và vượt `top_fp16_full` tới `+1.653 pp`.

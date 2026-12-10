@@ -16,7 +16,7 @@ Pipeline nền tảng (họ **SubspaceAD / PCA**) làm 3 bước:
 2. Dùng **PCA** trên tập ảnh tốt để tìm "không gian bình thường" giữ lại **99% phương sai** ($\tau = 0.99$).
 3. Khi kiểm tra ảnh mới: ô nào **nằm lệch ra ngoài không gian bình thường** nhiều nhất $\Rightarrow$ ô đó có khả năng là **vết lỗi**.
 
-**Vấn đề thực tế:** Với DINOv2, không gian bình thường chiếm khoảng **540–630 chiều** $\Rightarrow$ mỗi loại sản phẩm tốn tới **~1.700 KiB (~1,7 MB)** ở dạng `FP16`. Khi chạy trên thiết bị biên chỉ cho phép **256 KiB** hoặc **64 KiB/sản phẩm**, cách lưu truyền thống phải cắt bỏ phần lớn số chiều nên chất lượng định vị tụt mạnh.
+**Vấn đề thực tế:** Với DINOv2, không gian bình thường chiếm khoảng **540–630 chiều** $\Rightarrow$ mỗi loại sản phẩm tốn tới **~1,700 KiB (~1.66 MiB)** ở dạng `FP16`. Khi chạy trên thiết bị biên chỉ cho phép **256 KiB** hoặc **64 KiB/sản phẩm**, cách lưu truyền thống phải cắt bỏ phần lớn số chiều nên chất lượng định vị tụt mạnh.
 
 ---
 
@@ -36,7 +36,7 @@ Pipeline nền tảng (họ **SubspaceAD / PCA**) làm 3 bước:
 
 ## 3. Kết quả 4 Giả thuyết & Kiểm định Mở rộng (Hậu bản vá `5e811ba`)
 
-> **Thước đo chính:** **`AUPRO@0.05`** (đo khả năng khoanh vùng lỗi khi giới hạn báo nhầm nền $\le 5\%$). Kiểm định **paired bootstrap 10.000 lần** với biên tương đương **$\pm 0.50\text{ pp}$**. *(Số liệu Dev dùng equal-dataset macro `0.5 × MVTec AD + 0.5 × VisA` sau khi vá căn chỉnh center-crop mask cho MVTec AD.)*
+> **Thước đo chính:** **`AUPRO@0.05`** (đo khả năng khoanh vùng lỗi khi giới hạn báo nhầm nền $\le 5\%$). Kiểm định **paired bootstrap 10,000 lần** với biên tương đương **$\pm 0.50\text{ pp}$**. *(Số liệu Dev dùng equal-dataset macro `0.5 × MVTec AD + 0.5 × VisA` sau khi vá căn chỉnh center-crop mask cho MVTec AD.)*
 
 ### Kết quả chính trên Dev-27 (15 MVTec AD + 12 VisA)
 - **`H1` (Full-Rank `B+` vs `top-INT8` / `top-FP16`):** **PASS TUYỆT ĐỐI.**

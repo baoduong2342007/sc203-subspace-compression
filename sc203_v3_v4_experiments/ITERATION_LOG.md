@@ -31,7 +31,7 @@ Mục tiêu: Phân tích tận gốc vì sao điểm benchmark còn chưa cao, l
 
 - **Mục tiêu:** Giải quyết trực tiếp điểm nghẽn #1, #2, #3, #4, #5 trong đúng ngân sách `<= 256 KiB` uncompressed `SC3B` bằng cách nén `S_minor` + `S_top (c=48)` bằng `S2` INT4 Left-DCT, nén `K=256` K-Means centers bằng `INT8`, cộng chuẩn hóa `q50/q90` không gian `14×14` trên held-out `calibration`, và `multi_quantile` / `imgcal` / `GlobalHeadV2` (blocks `1,3` + `5..9`).
 - **Tập sàng lọc nhanh (`pilot10`):** `5` lớp `MVTec AD` khó (`transistor`, `tile`, `cable`, `screw`, `wood`) + `5` lớp `VisA` khó (`pcb4`, `pcb3`, `pcb2`, `chewinggum`, `cashew`).
-- **Trạng thái:** Đang triển khai [run_v8_unified.py](file:///d:/APCS/year%202/sc203%20Scientific%20Method/test/sc203_v3_v4_experiments/run_v8_unified.py).
+- **Trạng thái:** Đang triển khai [`run_v8_unified.py`](run_v8_unified.py).
 
 ### Kết quả Benchmark Lần lặp 1 (V8 `pilot10`, `outputs_v8_pilot10/macro_summary.csv`)
 - Kiểm tra hợp lệ: **9/9 arms** đạt `n_cats = 10`, `feasible_ok = 10/10`, `rank_def_cnt = 0`, `raw_kib_max <= 255.49 KiB <= 256 KiB`.
@@ -228,7 +228,7 @@ Mục tiêu: Phân tích tận gốc vì sao điểm benchmark còn chưa cao, l
 
 ## Lần lặp 7 (V14 — 0-Byte Heavy-Tail Calibration + Smooth Spike Cap + Lean CNN Budget `aw=0.08` + Higher Gated `w_cnn` + Auto-HFlip)
 
-- **Mục tiêu:** Giải phóng hoàn toàn tiềm năng của đường cong đơn điệu `a=0.0, w_cnn=0.28 → 0.38/0.48` bằng chuẩn hóa đuôi nặng **0-byte** `spread = max(q90 - q50, (q99.5 - q50) / 2.5)` trên tập `calibration`, kiểm chứng trả lại cột cho ViT (`aw_cnn=0.08`) và kết hợp `Auto-HFlip`, hướng tới **`80.8%–81.0%+`** trên `pilot10` trước khi chốt nhà vô địch cuối cùng lên toàn bộ **Dev-27 (27/27 lớp + 10.000 bootstrap)**.
+- **Mục tiêu:** Giải phóng hoàn toàn tiềm năng của đường cong đơn điệu `a=0.0, w_cnn=0.28 → 0.38/0.48` bằng chuẩn hóa đuôi nặng **0-byte** `spread = max(q90 - q50, (q99.5 - q50) / 2.5)` trên tập `calibration`, kiểm chứng trả lại cột cho ViT (`aw_cnn=0.08`) và kết hợp `Auto-HFlip`, hướng tới **`80.8%–81.0%+`** trên `pilot10` trước khi chốt nhà vô địch cuối cùng lên toàn bộ **Dev-27 (27/27 lớp + 10,000 bootstrap)**.
 
 
 ### Kết quả thực nghiệm V14 (`pilot10` — `outputs_v14_pilot10/macro_summary.csv`, `10/10` feasible, `0` rank_def, `<= 254.71 KiB`)
@@ -254,19 +254,19 @@ Mục tiêu: Phân tích tận gốc vì sao điểm benchmark còn chưa cao, l
 
 ---
 
-## Xác nhận cuối cùng trên toàn bộ Dev-27 (27/27 lớp: 15 MVTec AD + 12 VisA + 10.000 Paired Image-Cluster Bootstrap)
+## Xác nhận cuối cùng trên toàn bộ Dev-27 (27/27 lớp: 15 MVTec AD + 12 VisA + 10,000 Paired Image-Cluster Bootstrap)
 
-- Kết hợp 3 thắng lợi cộng dồn sạch nhất từ V14 (`w48_t16` + `All-4 Heavy-Tail QCal` + `0-Byte Auto-HFlip`) chạy kiểm định toàn diện trên **Dev-27** (`run_v14_dev27_final.py`) ở 3 mức ngân sách raw `SC3B`: **`256 KiB`** (single-pass & auto-HFlip), **`128 KiB`**, và **`64 KiB`**, kèm 10.000 paired bootstrap so với `V4_b59_int8_256k`, `V6_dual_l2_w25_256k`, `V7_dual_v3b59_896_w45_256k`, `V7_128k`, `V7_64k`, `B0_int8_256k`, và `top_fp16_full`.
+- Kết hợp 3 thắng lợi cộng dồn sạch nhất từ V14 (`w48_t16` + `All-4 Heavy-Tail QCal` + `0-Byte Auto-HFlip`) chạy kiểm định toàn diện trên **Dev-27** (`run_v14_dev27_final.py`) ở 3 mức ngân sách raw `SC3B`: **`256 KiB`** (single-pass & auto-HFlip), **`128 KiB`**, và **`64 KiB`**, kèm 10,000 paired bootstrap so với `V4_b59_int8_256k`, `V6_dual_l2_w25_256k`, `V7_dual_v3b59_896_w45_256k`, `V7_128k`, `V7_64k`, `B0_int8_256k`, và `top_fp16_full`.
 
 
-### Kết quả xác nhận cuối cùng trên toàn bộ **Dev-27 (27/27 lớp + 10.000 Paired Image-Cluster Bootstrap)**
+### Kết quả xác nhận cuối cùng trên toàn bộ **Dev-27 (27/27 lớp + 10,000 Paired Image-Cluster Bootstrap)**
 Nguồn kiểm chứng: `outputs_v14_final_dev27/macro_summary.csv`, `outputs_v14_final_dev27/per_category.csv`, `outputs_v14_final_dev27/bootstrap_verdicts.json`. Toàn bộ 5 cấu hình đạt `27/27` feasible, `0` rank_def.
 
 | Cấu hình (`SC3B` raw uncompressed) | Max KiB | MVTec AUPRO@5 | VisA AUPRO@5 | **Dev-27 AUPRO@5** | **SmallPRO@5** | **Pixel AP** | **I-AUROC** |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `top_fp16_full` (uncompressed FP16) | ~1–2 MiB | 81.84% | 86.31% | 84.07% | — | — | — |
 | `V4_b59_int8_256k` | 255.55 | 82.663% | 87.208% | 84.935% | 84.190% | 56.976% | 97.802% |
-| `V6_dual_l2_w25_256k` | 255.7 | 82.67% | 87.30% | 84.984% | — | 60.471% | 97.717% |
+| `V6_dual_l2_w25_256k` | 252.39 | 82.631% | 87.338% | 84.984% | 82.934% | 60.471% | 97.717% |
 | `V7_dual_v3b59_896_w45_256k` (vô địch cũ) | 255.41 | 84.199% | 88.168% | 86.183% | 84.923% | 61.108% | 97.926% |
 | `V14_final_singlepass_256k` (single-pass) | 254.71 | 86.128% | 88.403% | 87.265% | 85.728% | 64.084% | 98.718% |
 | `V14_final_autohflip_256k` (`w=0.48, t=1.6`) | 254.71 | 86.159% | 88.403% | 87.281% | 85.741% | **64.121%** | 98.728% |
@@ -274,7 +274,7 @@ Nguồn kiểm chứng: `outputs_v14_final_dev27/macro_summary.csv`, `outputs_v1
 | `V14_final_autohflip_128k` (2× nhỏ hơn) | 126.15 | 85.390% | 86.794% | 86.092% | 84.134% | 62.605% | 98.212% |
 | `V14_final_autohflip_64k` (4× nhỏ hơn) | 61.88 | 84.689% | 86.326% | 85.507% | 83.660% | 61.476% | 97.783% |
 
-- **10.000 Paired Image-Cluster Bootstrap (Dev-27 Equal-Dataset Macro AUPRO@5):**
+- **10,000 Paired Image-Cluster Bootstrap (Dev-27 Equal-Dataset Macro AUPRO@5):**
   - `V14_w55_autohflip_256k` vs `V7_w45_256k`: **`+1.135 pp`** `95% CI [+0.911, +1.365]` (MVTec **`+2.005 pp`** `[+1.662, +2.360]`, VisA `+0.264 pp`)
   - `V14_autohflip_256k` vs `V6_w25_256k`: **`+2.277 pp`** `95% CI [+1.935, +2.621]`
   - `V14_autohflip_256k` vs `V4_b59_256k`: **`+2.346 pp`** `95% CI [+2.077, +2.619]`
