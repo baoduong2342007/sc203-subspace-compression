@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unified repository integrity verifier for SC203 (main branch).
 
-Verifies four acceptance gates and exits non-zero if any check fails:
+Verifies five acceptance gates and exits non-zero if any check fails:
 1. Three official disjoint result MANIFESTs (Stage 0-6: 43, Stage 7: 15, Stage 8: 53 = 111 unique official payloads)
    plus the companion RTX 5050 replication MANIFEST (Baseline Package v1: 24 unique payloads):
    exact set equality against actual files on disk, byte sizes, SHA-256 digests, and unique drive_paths.
@@ -11,6 +11,8 @@ Verifies four acceptance gates and exits non-zero if any check fails:
    published text in README.md, sc203_bplus/README.md, STAGE8_PAPER_CLOSURE_REPORT.md,
    and AD2_CLASSF1_AUDIT_AND_CLEANUP_REPORT.md (plus absence of known stale/erroneous strings).
 4. Zero broken internal Markdown links (relative paths and #heading anchors) across active docs.
+5. Model Registry & 3-tier provenance coverage: valid schema, sync between model_registry.json and
+   MODEL_REGISTRY.md, and zero orphan/ambiguous identifiers across all active result CSVs.
 """
 
 from __future__ import annotations
@@ -519,8 +521,48 @@ def check_markdown_links() -> Tuple[List[str], int, int]:
     return errors, len(md_files), checked_links
 
 
+def check_model_registry() -> Tuple[List[str], Dict[str, int]]:
+    errors: List[str] = []
+    stats: Dict[str, int] = {"models": 0, "csv_files": 0, "identifiers": 0, "orphans": 0}
+
+    reg_json_path = BPLUS_DIR / "model_registry.json"
+    reg_md_path = REPO_ROOT / "MODEL_REGISTRY.md"
+    if not reg_json_path.exists():
+        errors.append(f"[REGISTRY] Missing {reg_json_path.relative_to(REPO_ROOT).as_posix()}")
+        return errors, stats
+    if not reg_md_path.exists():
+        errors.append(f"[REGISTRY] Missing {reg_md_path.relative_to(REPO_ROOT).as_posix()}")
+        return errors, stats
+
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from sc203_bplus import model_registry as mr
+
+    reg = mr.load_registry(reg_json_path)
+    stats["models"] = len(reg.get("models", []))
+    for verr in mr.validate_registry(reg):
+        errors.append(f"[REGISTRY] Schema error: {verr}")
+
+    cov = mr.audit_repo_csv_coverage(REPO_ROOT, reg)
+    stats["csv_files"] = cov["csv_files_scanned"]
+    stats["identifiers"] = cov["unique_identifiers"]
+    stats["orphans"] = cov["orphan_count"]
+    for tok, srcs in sorted(cov["orphans"].items()):
+        errors.append(f"[REGISTRY] Orphan CSV identifier {tok!r} (e.g. {srcs[0]})")
+    for tok, info in sorted(cov["ambiguous"].items()):
+        errors.append(f"[REGISTRY] Ambiguous CSV identifier {tok!r} -> {info['matched_ids']}")
+
+    md_txt = reg_md_path.read_text(encoding="utf-8")
+    for m in reg.get("models", []):
+        cname = m["canonical_name"]
+        if cname not in md_txt:
+            errors.append(f"[REGISTRY] Canonical model {cname!r} missing from MODEL_REGISTRY.md")
+
+    return errors, stats
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify SC203 repository integrity (manifests, locks, numbers, links).")
+    parser = argparse.ArgumentParser(description="Verify SC203 repository integrity (manifests, locks, numbers, links, registry).")
     parser.add_argument(
         "--require-figures",
         action="store_true",
@@ -533,7 +575,7 @@ def main() -> int:
     m_errs, m_counts = check_manifests(require_figures=args.require_figures)
     all_errors.extend(m_errs)
     print(
-        f"[1/4] MANIFESTs: Official (Stage 0-6={m_counts.get('Stage 0-6', 0)}, "
+        f"[1/5] MANIFESTs: Official (Stage 0-6={m_counts.get('Stage 0-6', 0)}, "
         f"Stage 7={m_counts.get('Stage 7', 0)}, Stage 8={m_counts.get('Stage 8', 0)} -> {m_counts.get('official_declared', 0)}) + "
         f"Companion (Baseline Pkg v1={m_counts.get('Baseline Pkg v1', 0)}) "
         f"(total unique={m_counts.get('total_declared', 0)}, verified on disk={m_counts.get('verified_on_disk', 0)}, "
@@ -543,15 +585,23 @@ def main() -> int:
 
     l_errs = check_locks()
     all_errors.extend(l_errs)
-    print(f"[2/4] Provenance locks (Stage 4 12/12 core + Stage 7 lock_v2 dual SHA-256) -> {'PASS' if not l_errs else f'FAIL ({len(l_errs)})'}")
+    print(f"[2/5] Provenance locks (Stage 4 12/12 core + Stage 7 lock_v2 dual SHA-256) -> {'PASS' if not l_errs else f'FAIL ({len(l_errs)})'}")
 
     n_errs, n_checks = check_numbers_in_docs()
     all_errors.extend(n_errs)
-    print(f"[3/4] Raw CSV/JSON -> Published Docs numerical audit ({n_checks} assertions) -> {'PASS' if not n_errs else f'FAIL ({len(n_errs)})'}")
+    print(f"[3/5] Raw CSV/JSON -> Published Docs numerical audit ({n_checks} assertions) -> {'PASS' if not n_errs else f'FAIL ({len(n_errs)})'}")
 
     k_errs, n_md, n_links = check_markdown_links()
     all_errors.extend(k_errs)
-    print(f"[4/4] Internal Markdown links & anchors ({n_md} files, {n_links} links) -> {'PASS' if not k_errs else f'FAIL ({len(k_errs)})'}")
+    print(f"[4/5] Internal Markdown links & anchors ({n_md} files, {n_links} links) -> {'PASS' if not k_errs else f'FAIL ({len(k_errs)})'}")
+
+    r_errs, r_stats = check_model_registry()
+    all_errors.extend(r_errs)
+    print(
+        f"[5/5] Model Registry & 3-Tier Provenance Coverage ({r_stats['models']} models, "
+        f"{r_stats['csv_files']} CSVs, {r_stats['identifiers']} IDs, {r_stats['orphans']} orphans) -> "
+        f"{'PASS' if not r_errs else f'FAIL ({len(r_errs)})'}"
+    )
 
     if all_errors:
         print("\nFAILURES:", file=sys.stderr)

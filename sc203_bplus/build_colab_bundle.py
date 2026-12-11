@@ -26,6 +26,8 @@ COMMON_EXCLUDED_NAMES = {
     "build_colab_bundle.py",
     "verify_repo_integrity.py",
     "audit_ad2_public_classf1.py",
+    "model_registry.py",
+    "test_model_registry.py",
 }
 STAGE8_BASELINES_ONLY_RELPATHS = {
     "baselines/__init__.py",

@@ -1,0 +1,1048 @@
+{
+  "schema_version": "1.0",
+  "project": "SC203",
+  "canonical_prefix": "SC203-",
+  "tiers": {
+    "tier1_main_paper": {
+      "label": "Tầng 1: Bài báo chính 1-backbone (Của bạn)",
+      "description": "Mô hình 1-backbone DINOv2 đề xuất chính thức, nhánh ablation nội bộ và cơ chế chứng minh Stage 9."
+    },
+    "tier2_team_other": {
+      "label": "Tầng 2: Nhánh phụ & Tiền nhiệm Nhóm / Đồng đội",
+      "description": "Các nhánh mở rộng đa backbone, tái lập đồng hành cross-GPU và tiền nhiệm Gen 0-2 của nhóm; tách khỏi luận điểm 1-backbone chính."
+    },
+    "tier3_external_literature": {
+      "label": "Tầng 3: Đối thủ & Baseline Ngoài (Của người ta)",
+      "description": "Tái triển khai công bằng cùng đặc trưng (3A), đối chứng thượng nguồn khác hệ (3B), và các benchmark trainable cũ bị cắt ngân sách (3C RED-FLAG)."
+    }
+  },
+  "status_badges": {
+    "CORE": {
+      "color": "green",
+      "label": "[CORE] Đề xuất chính bài báo",
+      "description": "Mô hình 1-backbone đề xuất chính thức, đã qua kiểm toán đa vòng & khóa SHA-256."
+    },
+    "ABLATION": {
+      "color": "yellow",
+      "label": "[ABLATION] Tiền thân & Ablation nội bộ",
+      "description": "Tiền thân hoặc nhánh ablation nội bộ, chỉ dùng để chứng minh từng thành phần thiết kế."
+    },
+    "MECHANISM": {
+      "color": "yellow",
+      "label": "[MECHANISM] Cơ chế Stage 9",
+      "description": "Chạy kiểm chứng cơ chế hậu QR (Stage 9); MECHANISM_ONLY, không thay thế mô hình CORE."
+    },
+    "TEAM-SEPARATE": {
+      "color": "orange",
+      "label": "[TEAM-SEPARATE] Nhánh phụ / Tiền nhiệm nhóm",
+      "description": "Mô hình của đồng đội hoặc thế hệ cũ trong dự án SC203; tách khỏi bài báo chính 1-backbone."
+    },
+    "EXT-FAIR": {
+      "color": "blue",
+      "label": "[EXT-FAIR] Đối thủ ngoài cùng đặc trưng",
+      "description": "Re-implementation chuẩn công thức trên cùng đặc trưng DINOv2; dùng được trong Bảng 8 chính với ghi chú đúng giả định triển khai."
+    },
+    "EXT-REF-ONLY": {
+      "color": "purple",
+      "label": "[EXT-REF-ONLY] Tham chiếu hệ thống khác hệ",
+      "description": "Chạy từ code thượng nguồn nhưng khác backbone/độ phân giải; chỉ dùng làm bảng tham chiếu bối cảnh."
+    },
+    "RED-FLAG": {
+      "color": "red",
+      "label": "[RED-FLAG / DO-NOT-CITE] Cảnh báo không chuẩn gốc",
+      "description": "Chạy cắt ngân sách huấn luyện hoặc lỗi sụp cấu hình; TUYỆT ĐỐI KHÔNG trích vào bài báo chính."
+    }
+  },
+  "models": [
+    {
+      "id": "sc203_int4",
+      "canonical_name": "SC203-INT4",
+      "tier": "tier1_main_paper",
+      "subtier": "1A",
+      "status_badge": "CORE",
+      "paper_allowed": true,
+      "faithfulness_notes": "Chuẩn khóa chính thức (`lock_v2: S2`, <=64-156 KiB). Lưu ý độ nhạy số học 4-bit theo batch/GPU: `83.27%` (Stage 8 `bs=8`) vs `83.17%` (Stage 7 `bs=4`, `+0.096 pp`); MVTec AD 2 private chỉ đánh giá `AU-PRO@0.05` & `SegF1` (không dùng `ClassF1`).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "S2",
+        "S2_gptq_int4",
+        "S2_gptq_int4_64k",
+        "S2_gptq4",
+        "S2_gptq",
+        "S2_64k",
+        "S2_128k",
+        "S2_full",
+        "H_lambda_1.0_S2",
+        "SC203_S2_64",
+        "SC203 S2 (GPTQ INT4)",
+        "minor_S2",
+        "adaptive_S2"
+      ],
+      "alias_patterns": [
+        "^S2_(?:gptq4|gptq)_(?:16k|32k|64k|128k|256k|512k|full)$",
+        "^(?:early_1_4|mid_5_8|late_8_11)__S2_(?:64k|full)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/subspace_codec.py",
+        "sc203_bplus/runners/stage7_v3_optim.py",
+        "sc203_bplus/runners/stage8_paper_closure.py"
+      ],
+      "drive_paths": [
+        "09_stage7_v3_optim/",
+        "10_stage8_paper_closure/"
+      ]
+    },
+    {
+      "id": "sc203_int8",
+      "canonical_name": "SC203-INT8",
+      "tier": "tier1_main_paper",
+      "subtier": "1A",
+      "status_badge": "CORE",
+      "paper_allowed": true,
+      "faithfulness_notes": "Chuẩn khóa Stage 4 (`12/12` file lõi SHA-256, <=256 KiB). Ghi chú trung thực ngoại lệ MVTec AD 2 `test_public` (`H2@256`: detector-shift của `top@256` tăng AUPRO ở vùng `<0.2%` nhưng tụt Pixel AP).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "SC203 B+",
+        "B+",
+        "B0",
+        "Bplus_int8",
+        "Bplus_256k",
+        "Bplus_64k",
+        "Bplus_full",
+        "int8",
+        "SC203-BPlus-256KiB",
+        "SC203 B+ (INT8)"
+      ],
+      "alias_patterns": [
+        "^B0(?:_(?:int8_)?(?:16k|32k|64k|128k|256k|512k|full))$",
+        "^Bplus_int8_(?:16k|32k|64k|128k|256k|512k|full|N(?:16|64|128)(?:_(?:64k|256k|full))?)$",
+        "^(?:real_|b59_)?(?:adaptive|minor)_int8_(?:rankprop_)?(?:16k|32k|64k|128k|256k|512k|full)(?:_qr[01])?$",
+        "^SC203 B\\+ \\(INT8\\) N_build=(?:16|64|128)$",
+        "^SC203 B\\+ \\(B/14 · adaptive_int8_(?:64k|128k|256k|full)\\)$",
+        "^(?:early_1_4|mid_5_8|late_8_11)__Bplus_full$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/subspace_codec.py",
+        "sc203_bplus/runners/stage1_stage2_dev.py",
+        "sc203_bplus/runners/stage3_stage4_blind.py"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "05_submissions_mvtec_ad2/",
+        "10_stage8_paper_closure/"
+      ]
+    },
+    {
+      "id": "sc203_int4_rtn",
+      "canonical_name": "SC203-INT4-RTN",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Bản 4-bit tiền nhiệm (2D-DCT + RTN, trước Left-DCT và GPTQ). Dùng làm mốc ablation chứng minh đóng góp của xoay trái (`C1`) và tối ưu GPTQ (`S2 > C1 > C0`).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "SC203 v3",
+        "C0",
+        "C0_dct4",
+        "C0_2ddct_int4",
+        "dct2d_rtn_C0",
+        "int4_dct_2d",
+        "adaptive_dct_int4_full",
+        "SC203 v3 C0 (2D-DCT INT4)"
+      ],
+      "alias_patterns": [
+        "^C0(?:_(?:dct4|dct2d))?_(?:16k|32k|64k|128k|256k|512k|full|N(?:16|64|128)(?:_(?:64k|full))?)$",
+        "^(?:real_|b59_)?adaptive_int4_dct_(?:rankprop_)?(?:64k|128k|256k|512k|full)(?:_qr[01])?$",
+        "^SC203 v3 C0 \\(2D-DCT INT4\\) N_build=(?:16|128)$",
+        "^SC203 v3 \\(B/14 · adaptive_int4_dct_(?:64k|full)\\)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/subspace_codec.py",
+        "sc203_bplus/runners/stage6_v3_geometry_ablation.py"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "04_stage6_v3_geometry/",
+        "09_stage7_v3_optim/"
+      ]
+    },
+    {
+      "id": "sc203_int4_leftrtn",
+      "canonical_name": "SC203-INT4-LeftRTN",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Nhánh Left-DCT + RTN INT4 (`C1`). Chứng minh xoay trực giao trái dọc trục chiều D đạt hiệu quả dàn đều ngoại lai tương đương 2D-DCT mà mã hóa nhanh hơn, làm bước đệm trước GPTQ (`S2`).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "C1",
+        "C1_left_dct_rtn",
+        "C1_dctL4",
+        "C1_rtn",
+        "H_lambda_0.0_C1",
+        "minor_C1",
+        "adaptive_C1",
+        "int4_dct_left",
+        "C1 left-DCT INT4"
+      ],
+      "alias_patterns": [
+        "^C1(?:_(?:dctL4|dctL))?_(?:64k|128k|full)$",
+        "^(?:early_1_4|mid_5_8|late_8_11)__C1_64k$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/runners/stage6_v3_geometry_ablation.py",
+        "sc203_bplus/runners/stage7_v3_optim.py"
+      ],
+      "drive_paths": [
+        "04_stage6_v3_geometry/",
+        "09_stage7_v3_optim/",
+        "10_stage8_paper_closure/"
+      ]
+    },
+    {
+      "id": "sc203_int4_raw",
+      "canonical_name": "SC203-INT4-Raw",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Ablation lượng tử hóa 4-bit không xoay (`Raw4` / `raw_rtn` / `raw_gptq`), chứng minh vai trò thiết yếu của phép xoay trực giao trái trong bảo toàn phổ sau QR.",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "Raw4",
+        "int4_raw",
+        "raw_rtn",
+        "raw_gptq",
+        "minor_raw_rtn",
+        "Raw INT4 (minor)"
+      ],
+      "alias_patterns": [
+        "^(?:b59_)?adaptive_int4_raw_(?:64k|128k|256k|512k|full)(?:_qr[01])?$",
+        "^int4_raw_(?:64k|128k|256k|512k|full)$",
+        "^(?:early_1_4|mid_5_8|late_8_11)__minor_raw_rtn$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/subspace_codec.py",
+        "sc203_bplus/runners/stage8_paper_closure.py"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "04_stage6_v3_geometry/",
+        "10_stage8_paper_closure/"
+      ]
+    },
+    {
+      "id": "sc203_int4_mseclip",
+      "canonical_name": "SC203-INT4-MSEClip",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Nhánh ablation kẹp thang/clip (`S1` MSE clipping, `S1_diagH_clip`, `H_lambda_0.5`, `dct2d_gptq`) dùng tách biệt đóng góp của bước clip với bước lan truyền lỗi bù GPTQ đầy đủ (`S2`).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "S1",
+        "S1_clip4",
+        "S1_mse_clip",
+        "S1_diagH_clip",
+        "S1_plus_S2",
+        "H_lambda_0.5",
+        "dct2d_gptq",
+        "S1 clip INT4"
+      ],
+      "alias_patterns": [
+        "^S1(?:_(?:clip4|mseclip))?_(?:64k|128k|full)$",
+        "^(?:S1H_hclip|S2H_gptq_hclip|S2Q_gptq_qrcd|S2W_4060)_(?:64k|128k|full)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/runners/stage7_v3_optim.py",
+        "sc203_bplus/runners/stage8_paper_closure.py"
+      ],
+      "drive_paths": [
+        "09_stage7_v3_optim/",
+        "10_stage8_paper_closure/"
+      ]
+    },
+    {
+      "id": "sc203_int4_weighted_lw",
+      "canonical_name": "SC203-INT4-WeightedLW",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Biến thể A4 trọng số hóa phổ Ledoit-Wolf trên nhánh minor (`S2_weighted_minor_lw`). Tương đương về AUPRO với `SC203-INT4 (S2)` trên Dev-27 @64k (`-0.082 pp` EQUIV).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "S2_weighted_minor_lw",
+        "lw_minor",
+        "lw_minor_64k",
+        "lw_minor_full",
+        "Eigen-weighted minor"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8_paper_closure.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "sc203_single_scale",
+      "canonical_name": "SC203-INT4-Single784/392",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Ablation đơn thang `A8` (`784` hoặc `392`). Guardrail bắt buộc: `single_784_S2` nhỉnh hơn dual-scale trên Dev-27 @64k (`83.71%` vs `83.27%`, class `p=0.294` INCONC) nhưng thua dual-scale trên MPDD (`85.85% vs 87.47%`), LOCO (`40.00% vs 42.28%`) và KolektorSDD2 (`93.14% vs 94.62%`).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (single-scale 392 or 784)",
+      "legacy_aliases": [
+        "single_784_S2",
+        "single_392_S2",
+        "S2_784only",
+        "S2_392only",
+        "S2 784-only",
+        "S2 392-only"
+      ],
+      "alias_patterns": [
+        "^single_(?:392|784)_(?:Bplus|S2|top_fp16|top_int8)$",
+        "^S2_(?:392|784)only_(?:32k|64k|128k|full)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8_paper_closure.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "sc203_top_int4",
+      "canonical_name": "SC203-Top-INT4",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Ablation `A5` áp dụng công bằng cùng bộ mã hóa Left-DCT + S1/S2 lên phía `top`. Trên DINOv2-B/14 @64k, `SC203-INT4` (minor) thắng `+2.03..+2.42 pp`; riêng trên WRN50 và CLIP ở 64k, nhánh `top` thắng `minor` (ranh giới trung thực).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 / WRN50 / CLIP B/16",
+      "legacy_aliases": [
+        "SC203-Top-INT4-*",
+        "top_left_dct_rtn",
+        "top_left_dct_s1",
+        "top_left_dct_s2",
+        "top_S2",
+        "Top + S2 (fair top)",
+        "top_int4_dct",
+        "top_int4_dct_full",
+        "top_int4_raw",
+        "top_int4_raw_full"
+      ],
+      "alias_patterns": [
+        "^top_S2_(?:16k|32k|64k|128k|256k|full)$",
+        "^(?:early_1_4|mid_5_8|late_8_11)__top_s1_64k$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8_cross_family.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "sc203_s14",
+      "canonical_name": "SC203-S14",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Thử nghiệm khả năng co giãn sang backbone nhỏ `DINOv2-S/14-reg4` (`D=384`, `B+ full = 69.8 KiB`, `S2` xuống tới `32 KiB`).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-S/14-reg4 (392+784)",
+      "legacy_aliases": [
+        "SC203-*-S14",
+        "S/14 + S2",
+        "S/14 B+ (INT8)"
+      ],
+      "alias_patterns": [
+        "^s14_.+$",
+        "^SC203 (?:B\\+|v3) \\(S/14 · .+\\)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/runners/stage3_stage4_blind.py",
+        "sc203_bplus/runners/stage8_paper_closure.py"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "sc203_internal_controls",
+      "canonical_name": "SC203-Internal-Controls",
+      "tier": "tier1_main_paper",
+      "subtier": "1B",
+      "status_badge": "ABLATION",
+      "paper_allowed": true,
+      "faithfulness_notes": "Nhóm đối chứng nội bộ thiết kế (`B1` no-QR, `M0-M5` head-free vs ablation heads, `haar_left4`, `int4_dct_right`, `minor_fp32_same_rank` oracle không lượng tử, `minor_fp16`, `Bplus_strided`, `gamma/actorder/micro-controls`).",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4",
+      "legacy_aliases": [
+        "B1",
+        "B+ strided minor",
+        "Bplus_strided",
+        "Haar-left INT4",
+        "haar_left4",
+        "int4_haar_left",
+        "int4_dct_right",
+        "FP32 minor, same cols",
+        "fp32_full",
+        "fp32_matched",
+        "fp32_s0_full",
+        "fp32_sM_minor256",
+        "fp32_sT_top256",
+        "fp32_same_rank_128k",
+        "minor_fp32_same_rank",
+        "top_fp32_same_rank",
+        "top_fp32_matched",
+        "minor_fp16",
+        "twoscale_fp16_adaptive"
+      ],
+      "alias_patterns": [
+        "^B1(?:_noqr)?_(?:64k|128k|256k|full)$",
+        "^M5_.+$",
+        "^(?:Bplus_strided|minor_strided_int8)_(?:128k|256k)$",
+        "^haar_left4_(?:64k|full)$",
+        "^fp32_matched_(?:64k|128k|full)$",
+        "^top_fp32_matched_(?:64k|128k|full)$",
+        "^fp32_s[MT]_(?:minor|top)_(?:64k|128k|256k)$",
+        "^(?:adaptive|minor)_fp16_(?:64k|128k|256k|512k|full)$",
+        "^S2_(?:gamma_[0-9.]+|order_(?:asc|desc|natural)|64k_(?:box3|gaussian|mtop|none)_.+)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/ablation_heads.py",
+        "sc203_bplus/runners/stage6_v3_geometry_ablation.py",
+        "sc203_bplus/runners/stage8_paper_closure.py"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "04_stage6_v3_geometry/",
+        "09_stage7_v3_optim/",
+        "10_stage8_paper_closure/"
+      ]
+    },
+    {
+      "id": "sc203_int4_dplo",
+      "canonical_name": "SC203-INT4-DPLO",
+      "tier": "tier1_main_paper",
+      "subtier": "1C",
+      "status_badge": "MECHANISM",
+      "paper_allowed": "reference_only",
+      "faithfulness_notes": "`MECHANISM_ONLY` — KHÔNG thay thế `SC203-INT4 (S2)` và chưa mở holdout `Stage 9E`. Dùng làm bằng chứng `S2` đã tiệm cận bão hòa lượng tử hóa (`16-128 KiB`); trên CLIP bị rollback 100% do `S2` khởi tạo có `sigma_min = 0.154 < 0.50`.",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "S3",
+        "S3_DPLO",
+        "S3_DPLO_GPTQ_sw2",
+        "DPLO_pm1_sw2",
+        "DPLO_RTN",
+        "DPLO_col_graddesc",
+        "minor_S3_DPLO"
+      ],
+      "alias_patterns": [
+        "^S3_DPLO.*$",
+        "^DPLO_.+$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/stage9_dplo.py",
+        "sc203_bplus/runners/stage9_dplo_suite.py",
+        "sc203_bplus/docs/STAGE9_DPLO_REPORT.md"
+      ],
+      "drive_paths": [
+        "12_stage9_dplo/"
+      ]
+    },
+    {
+      "id": "sc203_int4_proj",
+      "canonical_name": "SC203-INT4-Proj",
+      "tier": "tier1_main_paper",
+      "subtier": "1C",
+      "status_badge": "MECHANISM",
+      "paper_allowed": "reference_only",
+      "faithfulness_notes": "`MECHANISM_ONLY` — 1-pass GPTQ trên ma trận chiếu vuông góc `P_perp Sigma P_perp` (0 ms overhead). Mới chạy Pilot8 trên Stage 9B (`+0.57 pp` @16k, `+0.50 pp` @32k), chưa đánh giá full Dev-27 hoặc holdout.",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "Projected_S2"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage9_dplo.py",
+        "sc203_bplus/docs/STAGE9_DPLO_REPORT.md"
+      ],
+      "drive_paths": [
+        "12_stage9_dplo/stage9b_pilot/"
+      ]
+    },
+    {
+      "id": "sc203_int4_cdsur",
+      "canonical_name": "SC203-INT4-CDSur",
+      "tier": "tier1_main_paper",
+      "subtier": "1C",
+      "status_badge": "MECHANISM",
+      "paper_allowed": "reference_only",
+      "faithfulness_notes": "`MECHANISM_ONLY` — Đối chứng công bằng equal-compute coordinate descent (`CD_Surrogate`) tối ưu hàm mục tiêu thay thế không QR trong Stage 9B/9C.",
+      "owner": "Truong Quang Bao Duong",
+      "backbone": "DINOv2-B/14-reg4 / WRN50-2",
+      "legacy_aliases": [
+        "CD_Surrogate",
+        "minor_CD_Surrogate"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage9_dplo.py",
+        "sc203_bplus/docs/STAGE9_DPLO_REPORT.md"
+      ],
+      "drive_paths": [
+        "12_stage9_dplo/"
+      ]
+    },
+    {
+      "id": "sc203_trihybrid",
+      "canonical_name": "SC203-TriHybrid",
+      "tier": "tier2_team_other",
+      "subtier": "2A",
+      "status_badge": "TEAM-SEPARATE",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO PHẠM VI: Ghép 3 backbone (`DINOv2 + DINOv3 + WRN50`, ~309 MiB encoder), chỉnh siêu tham số trên `pilot10` & `w=0.55` trên Dev-27, CHƯA chạy tập holdout ngoài. Tuyệt đối tách khỏi bài báo chính 1-backbone.",
+      "owner": "Dong doi (MikaelVo639)",
+      "backbone": "DINOv2-B/14 + DINOv3-B/16 + WideResNet50 (~309 MiB encoders)",
+      "legacy_aliases": [
+        "V14_final_w55_autohflip_256k",
+        "V14_final_autohflip_256k",
+        "V14_final_autohflip_128k",
+        "V14_final_autohflip_64k",
+        "V14_final_singlepass_256k"
+      ],
+      "alias_patterns": [
+        "^V(?:4|5|51|6|7|8|9|10|11|12|13|14)_.+$"
+      ],
+      "repo_paths": [
+        "sc203_v3_v4_experiments/README.md",
+        "sc203_v3_v4_experiments/RESULTS_FINAL_OPTIMIZED.md"
+      ],
+      "drive_paths": []
+    },
+    {
+      "id": "sc203_companion_rtx5050",
+      "canonical_name": "SC203-Companion-RTX5050",
+      "tier": "tier2_team_other",
+      "subtier": "2B",
+      "status_badge": "TEAM-SEPARATE",
+      "paper_allowed": "reference_only",
+      "faithfulness_notes": "Gói tái lập đồng hành PR #2 trên RTX 5050 (đã qua 2 vòng audit Gemini, 18/18 sửa). Lưu ý Cross-GPU: arm chạy trên RTX 5050 lệch nhẹ so với L4 (`+0.10 pp` ở `S2@64k`); chỉ dùng CI ghép cặp cùng lượt chạy.",
+      "owner": "Dong doi (simble2k)",
+      "backbone": "DINOv2-B/14-reg4 (replicated on RTX 5050)",
+      "legacy_aliases": [
+        "baseline_package_v1",
+        "stage8_baselines_rtx5050"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/results/baseline_package_v1/README.md",
+        "sc203_bplus/results/baseline_package_v1/AUDIT_GEMINI.md"
+      ],
+      "drive_paths": [
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "sc203_gen0_alloc",
+      "canonical_name": "SC203-Gen0-Alloc",
+      "tier": "tier2_team_other",
+      "subtier": "2C",
+      "status_badge": "TEAM-SEPARATE",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO LỊCH SỬ: Thế hệ Gen 0 (Repo 1 `patchcore-memory-allocation@657a6bd`, ResNet18 Pilot v2). Kết quả tiền bản vá center-crop MVTec `5e811ba`; chỉ lưu bảo chứng âm tính có kiểm soát.",
+      "owner": "Nhom / MikaelVo639",
+      "backbone": "ResNet18 (L2+3) @ 224",
+      "legacy_aliases": [
+        "Pilot v2"
+      ],
+      "alias_patterns": [
+        "^(?:raw|fixed|joint|whitened_joint) · (?:256|512) KiB$"
+      ],
+      "repo_paths": [
+        "legacy_handoff/test/patchcore-memory-allocation/",
+        "patchcore_control/results/pilot_v2_allocation_repro.csv"
+      ],
+      "drive_paths": [
+        "08_backups_and_legacy/"
+      ]
+    },
+    {
+      "id": "sc203_gen1_hybrid",
+      "canonical_name": "SC203-Gen1-Hybrid",
+      "tier": "tier2_team_other",
+      "subtier": "2C",
+      "status_badge": "TEAM-SEPARATE",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO LỊCH SỬ: Thế hệ Gen 1 (Repo 2 `patchcore-hybrid-agreement@f9bacbe`, WRN50-2 + DINOv2-S/14). Tiền bản vá `5e811ba`; `hybrid-agreement` từng chọn tham số trên tập test MVTec AD nên chỉ mang tính thăm dò.",
+      "owner": "Nhom / MikaelVo639",
+      "backbone": "WRN50-2 @ 224 + DINOv2-S/14 @ 392",
+      "legacy_aliases": [
+        "HAC",
+        "Hybrid Mid",
+        "Hybrid Deep",
+        "Hybrid Wide",
+        "Mix-DINO",
+        "Mix-All",
+        "Mix-Fine",
+        "CG-Mix",
+        "dino-two",
+        "hybrid-agreement",
+        "hybrid-compact-mid",
+        "hybrid-compact-deep",
+        "hybrid-wide",
+        "int4-full · trần 512 KiB",
+        "int4-full · trần 1024 KiB",
+        "standard:11:0.0 · top-16"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "legacy_handoff/models/",
+        "legacy_handoff/test/patchcore-hybrid-agreement/",
+        "patchcore_control/PATCHCORE_CONTROL_REPORT.md"
+      ],
+      "drive_paths": [
+        "08_backups_and_legacy/"
+      ]
+    },
+    {
+      "id": "sc203_gen2_multiscale",
+      "canonical_name": "SC203-Gen2-Multiscale",
+      "tier": "tier2_team_other",
+      "subtier": "2C",
+      "status_badge": "TEAM-SEPARATE",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO LỊCH SỬ: Thế hệ Gen 2 (`Multiscale-Subspace v1/v2`, `PA1-PA4`, `v1_btad`, `v2_256`). Tiền nhiệm trước khi chuẩn hóa sang `sc203_bplus`; số liệu cũ trong `legacy_handoff/` là tiền bản vá `5e811ba`.",
+      "owner": "Nhom SC203",
+      "backbone": "DINOv2-B/14-reg4 (pre-Stage 1 prototypes)",
+      "legacy_aliases": [
+        "Multiscale-Subspace v1",
+        "Multiscale-Subspace v2",
+        "PA1",
+        "PA2",
+        "PA3",
+        "PA4",
+        "v1_btad",
+        "v1_nested128_fixed",
+        "v2_256",
+        "v2_nested128_fixed",
+        "v2_nested256_fixed",
+        "v2_noblur"
+      ],
+      "alias_patterns": [
+        "^v2_(?:alpha[0-9.]+_ctx[01]|global_(?:deep|full))$"
+      ],
+      "repo_paths": [
+        "legacy_handoff/README.md",
+        "sc203_bplus/results/stage1_v1_v2_fixed.csv",
+        "sc203_bplus/results/stage2_v2_ablation.csv"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "08_backups_and_legacy/"
+      ]
+    },
+    {
+      "id": "subspacead_fp16",
+      "canonical_name": "SubspaceAD-FP16",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Giả định triển khai bắt buộc ghi chú: đây là bản *adapted 2-scale `392+784`* trên DINOv2-B/14 (`top_fp16`), không phải số copy từ paper gốc.",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "top_fp16",
+        "twoscale_fp16_top",
+        "Top FP16 (reference)",
+        "SC203 B+ Ref (B/14 · top_fp16_full)"
+      ],
+      "alias_patterns": [
+        "^(?:b59_)?top_fp16_(?:64k|128k|256k|512k|full)$",
+        "^(?:early_1_4|mid_5_8|late_8_11)__top_fp16_full$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/subspace_codec.py",
+        "sc203_bplus/stage8_baselines.py"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "top_pca_int8",
+      "canonical_name": "Top-PCA-INT8",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Bản nén INT8 phía `top` của SubspaceAD-style PCA (`top_int8`) dùng đối chứng trực tiếp `H1` & `H2` dưới cùng đặc trưng DINOv2.",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "top_int8",
+        "Top INT8"
+      ],
+      "alias_patterns": [
+        "^(?:real_|b59_)?top_int8_(?:64k|128k|256k|512k|full|N(?:16|64|128)(?:_(?:256k|full))?)(?:_qr[01])?$",
+        "^Top INT8 N_build=(?:16|128)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/subspace_codec.py",
+        "sc203_bplus/runners/stage1_stage2_dev.py"
+      ],
+      "drive_paths": [
+        "03_results/",
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "rp_pca_fp16",
+      "canonical_name": "RP-PCA-FP16",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Báo cáo đủ cả bản khóa gốc (`rp_pca_fp16`, `28.88 KiB` @64k) lẫn bản vá Stage 8C `RP-PCA Tight` (`rp_pca_tight_fp16`, `63.47 KiB` @64k): bản Tight vá triệt để lỗi under-spending và được hưởng ké `adaptive_side` + QR.",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "rp_pca_fp16",
+        "rp_pca_tight_fp16"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8c_patch.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/session1_table8_dev27/",
+        "10_stage8_paper_closure/session5_stage8c_patch/"
+      ]
+    },
+    {
+      "id": "full_mahalanobis_lw",
+      "canonical_name": "Full-Mahalanobis-LW",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Lưu ý giả định triển khai: đây là *global patch Mahalanobis* với co cụm Ledoit-Wolf (`1.13 MiB`/lớp, FP32), KHÔNG gọi là PaDiM spatial gốc.",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "full_mahalanobis_lw",
+        "maha_lw",
+        "maha_lw_fixed",
+        "Mahalanobis (LW, full)"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8_baselines.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "diag_gaussian_lw",
+      "canonical_name": "Diag-Gaussian-LW",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Mức sàn Gaussian chéo (`A2`: chỉ lưu `mu` và phương sai đường chéo `diag_lw`, `6.36 KiB`, loại tương quan liên chiều).",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "diag_lw",
+        "diag_gauss",
+        "diag_gauss_fixed",
+        "Diagonal Gaussian"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8_baselines.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "mean_only",
+      "canonical_name": "Mean-Only",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Mức sàn tối giản (`A1`: chỉ lưu trung bình `mu`, `||x - mu||^2`, `3.21 KiB`).",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "mean_only",
+        "mean_only_fixed",
+        "Mean-only ||x-mu||^2"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8_baselines.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "coreset_knn_pq",
+      "canonical_name": "Coreset-FP16 / INT8 / PQ",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Bắt buộc ghi rõ 3 giả định: dùng **1-NN thuần** (không có *b=9 re-weighting* của PatchCore), `max_pool=131,072` token, và PQ cố định `M=32`, codebook **FP16** (`K in {16,32,64}`).",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "coreset_fp16",
+        "coreset_int8",
+        "coreset_int8_64k",
+        "coreset_pq_K16",
+        "coreset_pq_K16_64k",
+        "coreset_pq_K32",
+        "coreset_pq_K64",
+        "coreset1pct_knn",
+        "coreset1pct_knn_fixed",
+        "rand10pct_knn",
+        "rand10pct_knn_fixed",
+        "Coreset 1% kNN",
+        "Random 10% kNN"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "sc203_bplus/stage8_baselines.py",
+        "sc203_bplus/runners/stage8_baselines.py"
+      ],
+      "drive_paths": [
+        "10_stage8_paper_closure/",
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "kmeans_int8_1nn",
+      "canonical_name": "KMeans-INT8-1NN",
+      "tier": "tier3_external_literature",
+      "subtier": "3A",
+      "status_badge": "EXT-FAIR",
+      "paper_allowed": true,
+      "faithfulness_notes": "DÙNG ĐƯỢC CHO BẢNG 8 CHÍNH — Memory-bank lượng tử hóa k-means + INT8 chấm bằng **1-NN thuần** trên cùng đặc trưng DINOv2 trong gói tái lập `11_baseline_package_v1/`.",
+      "owner": "Doi thu ngoai (tai cai dat cong bang)",
+      "backbone": "DINOv2-B/14-reg4 (392+784, blocks 5..8)",
+      "legacy_aliases": [
+        "kmeans_knn",
+        "k-means kNN (INT8)"
+      ],
+      "alias_patterns": [
+        "^kmeans_knn_(?:16k|32k|64k|128k|256k)$"
+      ],
+      "repo_paths": [
+        "sc203_bplus/runners/stage8_baselines.py",
+        "sc203_bplus/results/baseline_package_v1/"
+      ],
+      "drive_paths": [
+        "11_baseline_package_v1/"
+      ]
+    },
+    {
+      "id": "upstream_patchcore",
+      "canonical_name": "PatchCore",
+      "tier": "tier3_external_literature",
+      "subtier": "3B",
+      "status_badge": "EXT-REF-ONLY",
+      "paper_allowed": "reference_only",
+      "faithfulness_notes": "CHỈ DÙNG LÀM BẢNG THAM CHIẾU HỆ THỐNG (10 biến thể: Original 10%/1%, Anomalib 2.7.0, Lite PCA32, Streaming Mahal, SoftPatch, MobileNetV3, ASO, PQ): khác hoàn toàn backbone & độ phân giải (`WRN50/MobileNet @ 224` vs `DINOv2-B/14 @ 392+784`). Không dùng để claim mức chênh AUPRO đến từ thuật toán nén.",
+      "owner": "Doi thu ngoai (tai chay code tac gia / Anomalib 2.7.0)",
+      "backbone": "WideResNet50-2 / MobileNetV2 / MobileNetV3-S @ 224",
+      "legacy_aliases": [
+        "PatchCore",
+        "PatchCore Original · Amazon FP32 10%",
+        "PatchCore Original · Amazon FP32 1%",
+        "Anomalib PatchCore 2.7.0",
+        "Lite PatchCore tác giả · Unified PCA32",
+        "Mahalanobis PatchCore tác giả · Streaming",
+        "SoftPatch tác giả · LOF, ảnh build sạch",
+        "Lightweight PatchCore tác giả · MobileNetV3-Small",
+        "ASO PatchCore · công thức bài báo",
+        "PatchCore-Lite · Product Quantization"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "patchcore_control/PATCHCORE_CONTROL_REPORT.md",
+        "patchcore_control/results/patchcore_vs_sc203_mvtec15.csv"
+      ],
+      "drive_paths": []
+    },
+    {
+      "id": "upstream_anomalydino",
+      "canonical_name": "AnomalyDINO",
+      "tier": "tier3_external_literature",
+      "subtier": "3B",
+      "status_badge": "EXT-REF-ONLY",
+      "paper_allowed": "reference_only",
+      "faithfulness_notes": "CHỈ DÙNG LÀM BẢNG THAM CHIẾU HỆ THỐNG: chạy từ code tác giả trên `DINOv2-S/14 @ 392` (`227,596.66 KiB` bank), khác backbone/độ phân giải với `SC203-INT4/INT8` (`DINOv2-B/14 @ 392+784`).",
+      "owner": "Doi thu ngoai (tai chay code tac gia)",
+      "backbone": "DINOv2-S/14 @ 392",
+      "legacy_aliases": [
+        "AnomalyDINO",
+        "AnomalyDINO · Full-shot S/14"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "patchcore_control/PATCHCORE_CONTROL_REPORT.md",
+        "patchcore_control/results/patchcore_vs_sc203_mvtec15.csv",
+        "sc203_bplus/results/baseline_package_v1/tables/table1b_literature_mvtec15.csv"
+      ],
+      "drive_paths": []
+    },
+    {
+      "id": "redflag_dinomaly",
+      "canonical_name": "Dinomaly",
+      "tier": "tier3_external_literature",
+      "subtier": "3C",
+      "status_badge": "RED-FLAG",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO ĐỎ — CẤM TRÍCH VÀO BÀI BÁO CHÍNH: chạy trong script chặng cũ `legacy_handoff/test/sota-competitors-benchmark/run_trainable_sota.py` — cắt VisA còn `max_per_cat=300`, chỉ train `3,500 steps` trên cache `bfloat16` không có augmentation.",
+      "owner": "Doi thu ngoai (script chang cu bi cat ngan sach)",
+      "backbone": "DINOv2 ViT-B/14 (trainable reconstruction, truncated legacy run)",
+      "legacy_aliases": [
+        "Dinomaly",
+        "dinomaly"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "legacy_handoff/test/sota-competitors-benchmark/run_trainable_sota.py"
+      ],
+      "drive_paths": []
+    },
+    {
+      "id": "redflag_inp_former",
+      "canonical_name": "INP-Former",
+      "tier": "tier3_external_literature",
+      "subtier": "3C",
+      "status_badge": "RED-FLAG",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO ĐỎ — CẤM TRÍCH VÀO BÀI BÁO CHÍNH: chạy trong script chặng cũ `legacy_handoff/test/sota-competitors-benchmark/run_trainable_sota.py` — cắt VisA còn `max_per_cat=300`, chỉ train `3,500 steps` trên cache `bfloat16` không có augmentation.",
+      "owner": "Doi thu ngoai (script chang cu bi cat ngan sach)",
+      "backbone": "DINOv2 (trainable INP-Former, truncated legacy run)",
+      "legacy_aliases": [
+        "INP-Former",
+        "inp_former",
+        "inp-former"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "legacy_handoff/test/sota-competitors-benchmark/run_trainable_sota.py"
+      ],
+      "drive_paths": []
+    },
+    {
+      "id": "redflag_rd4ad",
+      "canonical_name": "RD4AD",
+      "tier": "tier3_external_literature",
+      "subtier": "3C",
+      "status_badge": "RED-FLAG",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO ĐỎ — CẤM TRÍCH VÀO BÀI BÁO CHÍNH: chạy trong script chặng cũ `legacy_handoff/test/sota-competitors-benchmark/run_trainable_sota.py` — cắt ngân sách chỉ còn `60 ep / 400 steps` trên VisA.",
+      "owner": "Doi thu ngoai (script chang cu bi cat ngan sach)",
+      "backbone": "WideResNet50-2 (reverse distillation, truncated legacy run)",
+      "legacy_aliases": [
+        "RD4AD",
+        "rd4ad"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "legacy_handoff/test/sota-competitors-benchmark/run_trainable_sota.py"
+      ],
+      "drive_paths": []
+    },
+    {
+      "id": "redflag_supersimplenet",
+      "canonical_name": "SuperSimpleNet",
+      "tier": "tier3_external_literature",
+      "subtier": "3C",
+      "status_badge": "RED-FLAG",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO ĐỎ — CẤM TRÍCH VÀO BÀI BÁO CHÍNH: vòng train tự viết trong `legacy_handoff/.../run_trainable_sota.py` (`80 ep / cap 1,000 steps`, `adapt_cls_features=False`) khiến mô hình sụp hoàn toàn trên `mvtec/screw` (`46.34%` I-AUROC).",
+      "owner": "Doi thu ngoai (script chang cu bi loi cau hinh)",
+      "backbone": "WideResNet50-2 (custom broken loop, legacy run)",
+      "legacy_aliases": [
+        "SuperSimpleNet",
+        "supersimplenet"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "legacy_handoff/test/sota-competitors-benchmark/run_trainable_sota.py"
+      ],
+      "drive_paths": []
+    },
+    {
+      "id": "redflag_rad_dinov3",
+      "canonical_name": "RAD-DINOv3",
+      "tier": "tier3_external_literature",
+      "subtier": "3C",
+      "status_badge": "RED-FLAG",
+      "paper_allowed": false,
+      "faithfulness_notes": "CẢNH BÁO ĐỎ — CẤM TRÍCH VÀO BÀI BÁO CHÍNH: chạy trong chặng đối chứng cũ `legacy_handoff/test/sota-competitors-benchmark/run_training_free_sota.py` (tiền bản vá `5e811ba`, không thuộc giao thức Stage 0-9).",
+      "owner": "Doi thu ngoai (script chang cu)",
+      "backbone": "DINOv3 (legacy pre-fix benchmark)",
+      "legacy_aliases": [
+        "RAD-DINOv3",
+        "rad_dinov3",
+        "rad-dinov3"
+      ],
+      "alias_patterns": [],
+      "repo_paths": [
+        "legacy_handoff/test/sota-competitors-benchmark/run_training_free_sota.py"
+      ],
+      "drive_paths": []
+    }
+  ]
+}

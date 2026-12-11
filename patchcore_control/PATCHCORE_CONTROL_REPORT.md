@@ -56,6 +56,12 @@ Trích từ [`results/pilot_v2_allocation_repro.csv`](results/pilot_v2_allocatio
 
 ## 3. Kết quả đối chứng chính thức trên 15 lớp MVTec AD (1,725 ảnh test)
 
+> [!IMPORTANT]
+> **Phân tầng nguồn gốc các dòng trong Bảng 3 (xem [`../MODEL_REGISTRY.md`](../MODEL_REGISTRY.md)):**
+> - `Upstream PatchCore` & `Upstream Baseline` (`AnomalyDINO`) = **`Tầng 3B [EXT-REF-ONLY]`** — tái chạy code thượng nguồn trên backbone/độ phân giải khác (`WRN50/MobileNet @ 224` hoặc `DINOv2-S/14 @ 392`); **chỉ dùng làm bảng tham chiếu hệ thống**, không tuyên bố chênh lệch AUPRO hoàn toàn do thuật toán nén.
+> - `Repo 1 Ext (Alloc v2)` & `Repo 2 (WRN INT4 / DINOv2 INT4 / Hybrid)` = **`Tầng 2C [TEAM-SEPARATE]`** (`SC203-Gen0-Alloc` / `SC203-Gen1-Hybrid`, tiền nhiệm nhóm trước `sc203_bplus`).
+> - `SC203 Subspace` = **`Tầng 1A/1B [CORE / ABLATION]`** (`SC203-INT8`, `SC203-INT4-RTN`; bản khóa cuối **`SC203-INT4 (S2)`** lưu tại Stage 7/8).
+
 Bảng dưới đây xuất trực tiếp từ [`results/patchcore_vs_sc203_mvtec15.csv`](results/patchcore_vs_sc203_mvtec15.csv), đặt cạnh nhau **đối chứng PatchCore thượng nguồn**, **mở rộng Allocation v2**, **nén bank WRN50 / Hybrid Agreement (Repo 2)** và **SC203 Subspace `B+` / `v3` hậu bản vá `5e811ba`** trên cùng 15 lớp MVTec AD:
 
 | Nhánh / Track | Cấu hình | Backbone | Độ phân giải | Seeds | Bank (KiB) | Nén vs PC-10% | `SmallPRO@5` (%) | `AUPRO@5` (%) | `AUPRO@30` (%) | `I-AUROC` (%) | $\Delta$ `PRO@5` vs PC-10% (pp) |

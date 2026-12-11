@@ -6,6 +6,9 @@
 
 ## 0. Kết luận Điều hành (Executive Verdict)
 
+> [!IMPORTANT]
+> **Phân tầng Registry (`../../MODEL_REGISTRY.md`):** **`Tầng 1C [MECHANISM]`** — Các biến thể Stage 9 gồm **`SC203-INT4-DPLO`** (`S3` / `S3_DPLO*` / `DPLO_*`), **`SC203-INT4-Proj`** (`Projected_S2`), và **`SC203-INT4-CDSur`** (`CD_Surrogate`) đều mang trạng thái **`MECHANISM_ONLY`**: **KHÔNG thay thế `SC203-INT4 (S2)` (`1A [CORE]`)** và chưa mở tập holdout `Stage 9E`.
+
 - **Phán quyết chính thức cho `S3 / DPLO` (khởi tạo từ `S2`):** **`MECHANISM_ONLY`** (không thay thế `S2`, không mở tập holdout `Stage 9E`).
 - **4 phát hiện khoa học cốt lõi (đều có giá trị trực tiếp cho bài báo SC203):**
   1. **`S2` (GPTQ INT4) đã bão hòa gần 100% khoảng trống lượng tử hóa trên DINOv2 ở mọi mức ngân sách từ `16 KiB` đến `128 KiB`** (`Stage 9-0`, 27/27 lớp):

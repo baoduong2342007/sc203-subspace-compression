@@ -1,5 +1,10 @@
 # `legacy_handoff/` — Lưu trữ Tiền nhiệm (Chặng 0–3) & Manifest Khóa Gốc
 
+> [!WARNING]
+> **Phân tầng Registry & Cảnh báo Độ chuẩn (`../MODEL_REGISTRY.md`):**
+> - **Nhánh tiền nhiệm nhóm — `Tầng 2C [TEAM-SEPARATE]` (`SC203-Gen0-Alloc`, `SC203-Gen1-Hybrid`, `SC203-Gen2-Multiscale`):** Toàn bộ số liệu trong `legacy_handoff/` là **tiền bản vá center-crop MVTec `5e811ba`**; `hybrid-agreement` từng chọn tham số trên tập test MVTec AD (chỉ mang tính thăm dò).
+> - **CẢNH BÁO ĐỎ — `Tầng 3C [RED-FLAG / DO-NOT-CITE]` đối với `test/sota-competitors-benchmark/`:** Các kết quả trainable/benchmark cũ (`Dinomaly`, `INP-Former`, `RD4AD`, `SuperSimpleNet`, `RAD-DINOv3`) **TUYỆT ĐỐI KHÔNG dùng để claim trong bài báo chính** vì chạy cắt ngân sách (`max_per_cat=300` trên VisA, `3,500` hoặc `400` steps, cached `bfloat16` không augmentation) hoặc lỗi cấu hình (`SuperSimpleNet` với `adapt_cls_features=False`, sụp hoàn toàn trên `mvtec/screw = 46.34%` I-AUROC). Xem chi tiết tại [`../MODEL_REGISTRY.md`](../MODEL_REGISTRY.md).
+
 > **Lưu ý cấu trúc quan trọng:** Tuyệt đối giữ nguyên cấu trúc thư mục bên trong `legacy_handoff/test/` (không đổi tên hoặc di chuyển các thư mục manifest), vì [`sc203_bplus/build_colab_bundle.py`](../sc203_bplus/build_colab_bundle.py) đọc trực tiếp **30 manifest khóa gốc** (15 MVTec AD + 12 VisA + 3 BTAD) từ đây.
 
 Thư mục này lưu giữ toàn bộ lịch sử nghiên cứu tiền nhiệm dẫn tới kiến trúc `SC203 B+ / v3` ở [`sc203_bplus/`](../sc203_bplus/README.md):

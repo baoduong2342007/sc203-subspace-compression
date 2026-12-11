@@ -1,4 +1,9 @@
-# SC203 V4 → V14 Exploratory Multi-Backbone Experiments (Dev-27 Only)
+# SC203 V4 → V14 Exploratory Multi-Backbone Experiments (`SC203-TriHybrid`)
+
+> [!WARNING]
+> **Phân tầng Registry: `Tầng 2A [TEAM-SEPARATE]` — `SC203-TriHybrid` (`V4 → V14`, chủ sở hữu: `MikaelVo639`)**
+> - **Tách biệt hoàn toàn khỏi bài báo chính 1-backbone (`SC203-INT4 (S2)` & `SC203-INT8 (B+)` trong [`sc203_bplus/`](../sc203_bplus/README.md)).**
+> - **Cảnh báo phạm vi:** Ghép 3 backbone (`DINOv2 + DINOv3 + WideResNet50`, tổng ~309 MiB encoder), chỉnh siêu tham số trên `pilot10 ⊂ Dev-27` và chọn `w=0.55` trên Dev-27; **CHƯA đánh giá bất kỳ tập holdout ngoài nào**. Xem [`../MODEL_REGISTRY.md`](../MODEL_REGISTRY.md).
 
 > **Scope Notice:** Dev-27 exploratory multi-backbone track (`DINOv2 + DINOv3 + WideResNet50`), separate from the single-backbone `SC203 B+ / v3 (S2)` main paper. Hyperparameters were iterated on `pilot10 ⊂ Dev-27`, `w=0.55` was selected on Dev-27, and **no external holdout has been evaluated yet**.
 

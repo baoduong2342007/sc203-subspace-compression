@@ -107,6 +107,13 @@ Tham chiếu trực tiếp tới bản thảo làm việc tiền-Stage 7/8 lưu 
 | **≤ 16 KiB** | **`S2_gptq_int4`** / `C1` / `B+` / `top_s1` | 15.71 | **76.71** / 70.25 / 67.16 / 68.67 | 76.41 | 77.01 | 93.52 | 72.48 | 51.01 | 95.60 |
 | **Floor (A1/A2)** | `mean_only` (`3.21 KiB`) / `diag_lw` (`6.36 KiB`) | 3.21 / 6.36 | 36.81 / 31.45 | 37.77 / 33.65 | 35.85 / 29.25 | 73.59 / 70.38 | 38.42 / 33.54 | 12.15 / 11.39 | 58.11 / 56.47 |
 
+> [!IMPORTANT]
+> **4 Giả định Triển khai Bắt buộc Ghi chú cho Các Đối thủ `Tầng 3A [EXT-FAIR]` trong Bảng 8 (xem [`../../MODEL_REGISTRY.md`](../../MODEL_REGISTRY.md)):**
+> 1. **`SubspaceAD-FP16` (`top_fp16`):** Là bản *adapted 2-scale `392+784`* trên DINOv2-B/14-reg4 (blocks `5..8`), không phải số copy nguyên văn từ bài báo gốc.
+> 2. **`RP-PCA-FP16` Tight (`rp_pca_tight_fp16`, Stage 8C):** Đã vá triệt để lỗi under-spending ngân sách của bản gốc (`28.88 → 63.47 KiB` @64k) bằng binary search $d_{\text{rp}}$, và được hưởng ké `adaptive_side` + QR.
+> 3. **`Full-Mahalanobis-LW` (`full_mahalanobis_lw`):** Là *global patch Mahalanobis* với co cụm Ledoit–Wolf trên toàn patch (`1.13 MiB`/lớp) — **KHÔNG gọi là PaDiM spatial gốc**.
+> 4. **`Coreset-FP16 / INT8 / PQ` (`coreset_*`):** Chạy **1-NN thuần** trên cùng đặc trưng DINOv2 (không dùng *b=9 re-weighting* của PatchCore), `max_pool=131,072` token, và PQ cố định `M=32`, codebook **FP16** (`K ∈ {16,32,64}`).
+
 ### 2.2. Đối chiếu Hai tầng Suy luận Thống kê (Image-Cluster Bootstrap vs Class-Level BCa & Sign-Flip)
 
 *Quy ước:* Dấu trừ luôn là `A − B` (đơn vị: điểm phần trăm `pp`). Cột `Δ_obs` là chênh lệch trực tiếp từ CSV equal-macro; `Δ_boot` là trung bình 10,000 lần image-cluster bootstrap; `Shift = Δ_boot − Δ_obs` là độ dịch bootstrap quan sát (gồm sai số hữu hạn mẫu của tỷ số AUPRO và nhiễu Monte Carlo). Biên tương đương `±0.50 pp`. `W/T/L` đếm số lớp trong 27 lớp thắng (`> +0.50`), hòa (`[-0.50, +0.50]`), thua (`< −0.50`).
